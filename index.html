@@ -3,32 +3,210 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Visualisation (Vega-Lite)</title>
+  <title>European Ecotourism Intelligence</title>
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
   <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-    .chart-container { padding: 16px; border: 1px solid #ddd; border-radius: 8px; }
+    :root {
+      --forest: #173D32;
+      --beige: #E8E4D8;
+      --sage: #A8B99A;
+      --offwhite: #F7F7F2;ß
+      --dark: #0F2820;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--offwhite); color: var(--forest); line-height: 1.5; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: var(--forest); color: var(--offwhite); position: sticky; top: 0; z-index: 10; }
+    .logo { font-weight: 700; letter-spacing: 2px; font-size: 18px; }
+    nav a { color: var(--offwhite); text-decoration: none; margin: 0 14px; font-size: 14px; opacity: .85; }
+    nav a:hover { opacity: 1; }
+    .meta { display: flex; gap: 16px; font-size: 13px; opacity: .8; }
+    .hero { position: relative; height: 70vh; display: flex; align-items: center; padding: 0 48px; background: linear-gradient(180deg, rgba(23,61,50,.3), rgba(23,61,50,.7)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80') center/cover; color: var(--offwhite); }
+    .hero h1 { font-size: clamp(40px,6vw,72px); line-height: 1.05; max-width: 720px; }
+    .hero p { max-width: 560px; margin-top: 18px; opacity: .9; font-size: 18px; }
+    section { padding: 72px 48px; }
+    section h2 { font-size: 32px; margin-bottom: 8px; }
+    section .sub { color: #5a6b63; margin-bottom: 32px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
+    .kpi { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(23,61,50,.06); }
+    .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #7a8a82; }
+    .kpi .val { font-size: 36px; font-weight: 700; color: var(--forest); margin-top: 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(23,61,50,.06); }
+    .chart { min-height: 320px; }
+    footer { background: var(--forest); color: var(--offwhite); padding: 48px; display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 24px; }
+    footer h4 { margin-bottom: 10px; }
+    footer a { color: var(--sage); text-decoration: none; display: block; margin: 4px 0; font-size: 14px; }
+    @media (max-width: 768px) { .grid2 { grid-template-columns: 1fr; } header { padding: 16px 20px; } section { padding: 48px 20px; } .hero { padding: 0 20px; } }
   </style>
 </head>
 <body>
-  <h1>Data Visualisation</h1>
-  <div class="charts">
-    <div class="chart-container"><h2>Bar Chart</h2><div id="bar"></div></div>
-    <div class="chart-container"><h2>Line Chart</h2><div id="line"></div></div>
-    <div class="chart-container"><h2>Pie Chart</h2><div id="pie"></div></div>
-    <div class="chart-container"><h2>Scatter Plot</h2><div id="scatter"></div></div>
-    <div class="chart-container"><h2>Area Chart</h2><div id="area"></div></div>
+  <header>
+    <div class="logo">ECOINTELLIGENCE</div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#biodiversity">Biodiversity</a>
+      <a href="#tourism">Tourism</a>
+      <a href="#investment">Investment</a>
+    </nav>
+    <div class="meta"><span>2026-12-03</span><span>Europe</span></div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Discover Europe's Natural Potential.</h1>
+      <p>A professional ecotourism business intelligence platform combining biodiversity observations with tourism demand to reveal Europe's most valuable natural destinations.</p>
+    </div>
   </div>
 
+  <section id="overview">
+    <h2>KPI Dashboard</h2>
+    <p class="sub">Key indicators across the analysed European regions.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Total Species</div><div class="val">12,847</div></div>
+      <div class="kpi"><div class="label">Bird Observations</div><div class="val">3.2M</div></div>
+      <div class="kpi"><div class="label">Tourist Arrivals</div><div class="val">418M</div></div>
+      <div class="kpi"><div class="label">Regions Analysed</div><div class="val">47</div></div>
+    </div>
+  </section>
+
+  <section id="biodiversity">
+    <h2>Biodiversity Analysis</h2>
+    <p class="sub">Species observations and distribution across Europe.</p>
+    <div class="grid2">
+      <div class="card"><h3>Top Observed Bird Species</h3><div class="chart" id="birds"></div></div>
+      <div class="card"><h3>Species by Country</h3><div class="chart" id="country"></div></div>
+    </div>
+  </section>
+
+  <section id="tourism">
+    <h2>Tourism & Seasonality</h2>
+    <p class="sub">Monthly trends and regional capacity.</p>
+    <div class="grid2">
+      <div class="card"><h3>Monthly Tourist Arrivals</h3><div class="chart" id="tourismLine"></div></div>
+      <div class="card"><h3>Bird Observations by Season</h3><div class="chart" id="season"></div></div>
+    </div>
+  </section>
+
+  <section id="investment">
+    <h2>Investment Opportunities</h2>
+    <p class="sub">Biodiversity vs tourism potential by region.</p>
+    <div class="grid2">
+      <div class="card"><h3>Biodiversity vs Tourism</h3><div class="chart" id="scatter"></div></div>
+      <div class="card"><h3>Top 5 Ecotourism Regions</h3><div class="chart" id="top5"></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><h4>Data Sources</h4><a href="#">GBIF</a><a href="#">Eurostat</a></div>
+    <div><h4>Methodology</h4><a href="#">Approach</a><a href="#">Indicators</a></div>
+    <div><h4>About</h4><a href="#">Project</a><a href="#">Contact</a></div>
+  </footer>
+
   <script>
-    vegaEmbed('#bar', 'data/bar.json', { actions: false });
-    vegaEmbed('#line', 'data/line.json', { actions: false });
-    vegaEmbed('#pie', 'data/pie.json', { actions: false });
-    vegaEmbed('#scatter', 'data/scatter.json', { actions: false });
-    vegaEmbed('#area', 'data/area.json', { actions: false });
+    const forest = '#173D32', sage = '#A8B99A', beige = '#E8E4D8';
+    const embedOpts = { actions: false };
+
+    vegaEmbed('#birds', {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+      data: { values: [
+        { species: 'Common Chaffinch', obs: 42000 },
+        { species: 'European Robin', obs: 38000 },
+        { species: 'Great Tit', obs: 35000 },
+        { species: 'Blackbird', obs: 31000 },
+        { species: 'House Sparrow', obs: 27000 }
+      ]},
+      mark: 'bar',
+      encoding: {
+        y: { field: 'species', type: 'nominal', sort: '-x' },
+        x: { field: 'obs', type: 'quantitative', title: 'Observations' },
+        color: { value: forest }
+      }
+    }, embedOpts);
+
+    vegaEmbed('#country', {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+      data: { values: [
+        { country: 'Germany', species: 420 },
+        { country: 'France', species: 390 },
+        { country: 'Spain', species: 460 },
+        { country: 'Italy', species: 410 },
+        { country: 'Poland', species: 330 }
+      ]},
+      mark: 'bar',
+      encoding: {
+        x: { field: 'country', type: 'nominal' },
+        y: { field: 'species', type: 'quantitative', title: 'Species' },
+        color: { value: sage }
+      }
+    }, embedOpts);
+
+    vegaEmbed('#tourismLine', {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+      data: { values: [
+        { month: 'Jan', arrivals: 22 }, { month: 'Feb', arrivals: 24 },
+        { month: 'Mar', arrivals: 28 }, { month: 'Apr', arrivals: 35 },
+        { month: 'May', arrivals: 42 }, { month: 'Jun', arrivals: 55 },
+        { month: 'Jul', arrivals: 68 }, { month: 'Aug', arrivals: 70 },
+        { month: 'Sep', arrivals: 50 }, { month: 'Oct', arrivals: 38 },
+        { month: 'Nov', arrivals: 26 }, { month: 'Dec', arrivals: 24 }
+      ]},
+      mark: { type: 'line', point: true, color: forest },
+      encoding: {
+        x: { field: 'month', type: 'ordinal' },
+        y: { field: 'arrivals', type: 'quantitative', title: 'Arrivals (M)' }
+      }
+    }, embedOpts);
+
+    vegaEmbed('#season', {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+      data: { values: [
+        { season: 'Spring', obs: 1.2 }, { season: 'Summer', obs: 0.9 },
+        { season: 'Autumn', obs: 1.1 }, { season: 'Winter', obs: 0.6 }
+      ]},
+      mark: 'bar',
+      encoding: {
+        x: { field: 'season', type: 'nominal' },
+        y: { field: 'obs', type: 'quantitative', title: 'Observations (M)' },
+        color: { value: sage }
+      }
+    }, embedOpts);
+
+    vegaEmbed('#scatter', {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+      data: { values: [
+        { biodiversity: 420, tourism: 35, region: 'Bavaria' },
+        { biodiversity: 460, tourism: 48, region: 'Catalonia' },
+        { biodiversity: 390, tourism: 42, region: 'Provence' },
+        { biodiversity: 410, tourism: 38, region: 'Tuscany' },
+        { biodiversity: 330, tourism: 28, region: 'Masuria' },
+        { biodiversity: 440, tourism: 52, region: 'Tyrol' }
+      ]},
+      mark: 'point',
+      encoding: {
+        x: { field: 'biodiversity', type: 'quantitative', title: 'Biodiversity Index' },
+        y: { field: 'tourism', type: 'quantitative', title: 'Tourism Score' },
+        color: { field: 'region', type: 'nominal' }
+      }
+    }, embedOpts);
+
+    vegaEmbed('#top5', {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+      data: { values: [
+        { region: 'Tyrol', score: 88 },
+        { region: 'Catalonia', score: 82 },
+        { region: 'Bavaria', score: 76 },
+        { region: 'Tuscany', score: 74 },
+        { region: 'Provence', score: 71 }
+      ]},
+      mark: 'bar',
+      encoding: {
+        y: { field: 'region', type: 'nominal', sort: '-x' },
+        x: { field: 'score', type: 'quantitative', title: 'Potential Score' },
+        color: { value: forest }
+      }
+    }, embedOpts);
   </script>
 </body>
 </html>
