@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "protected_areas.schema.json",
+  "title": "Protected area indicator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["region_code", "geo_level", "reference_year", "source"],
+  "properties": {
+    "region_code": { "type": "string", "minLength": 1 },
+    "geo_level": { "type": "string", "enum": ["national", "nuts2", "county"] },
+    "protected_area_km2": { "type": ["number", "null"], "minimum": 0 },
+    "land_area_km2": { "type": ["number", "null"], "minimum": 0 },
+    "protected_area_share": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "designation_types": { "type": ["array", "string", "null"], "items": { "type": "string" } },
+    "reference_year": { "type": "integer" },
+    "source": { "const": "EEA" },
+    "method_note": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bird_observations.schema.json",
+  "title": "Bird observation (GBIF-derived)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["gbif_id", "scientific_name", "latitude", "longitude", "observation_date", "year", "month", "source"],
+  "properties": {
+    "gbif_id": { "type": "string", "minLength": 1 },
+    "species": { "type": ["string", "null"] },
+    "scientific_name": { "type": "string", "minLength": 1 },
+    "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+    "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+    "observation_date": { "type": "string", "format": "date" },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "region_code": { "type": ["string", "null"], "description": "NUTS 2 code when matched" },
+    "county_code": { "type": ["string", "null"] },
+    "source": { "const": "GBIF" },
+    "license": { "type": ["string", "null"] },
+    "issue_flags": { "type": "array", "items": { "type": "string" }, "default": [] }
+  }
+}

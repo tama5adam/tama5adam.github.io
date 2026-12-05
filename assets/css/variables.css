@@ -1,0 +1,71 @@
+:root {
+  --forest: #173D32;
+  --forest-dark: #0F2820;
+  --forest-light: #1E4D40;
+  --sage: #A8B99A;
+  --sage-light: #C4D4B8;
+  --sage-dark: #8AA07A;
+  --beige: #E8E4D8;
+  --beige-dark: #D4D0C0;
+  --offwhite: #F7F7F2;
+  --white: #FFFFFF;
+  --text-primary: #173D32;
+  --text-secondary: #4A5D54;
+  --text-muted: #7A8A82;
+  --border-light: #E0DDD0;
+  --shadow-sm: 0 1px 3px rgba(23,61,50,0.06);
+  --shadow-md: 0 4px 16px rgba(23,61,50,0.08);
+  --shadow-lg: 0 8px 32px rgba(23,61,50,0.10);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --sidebar-width: 280px;
+  --sidebar-collapsed: 64px;
+  --toolbar-height: 56px;
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Dark theme: explicit toggle (.dark on <html>) or system preference when no explicit light choice */
+:root.dark {
+  --forest: #2A5A4E;
+  --forest-dark: #1E3D35;
+  --forest-light: #3D7A6B;
+  --sage: #B8C9A8;
+  --sage-light: #D4E4C8;
+  --sage-dark: #9AB08A;
+  --beige: #2D2D2A;
+  --beige-dark: #3A3A36;
+  --offwhite: #1A1A18;
+  --white: #222220;
+  --text-primary: #E8E4D8;
+  --text-secondary: #C4D4B8;
+  --text-muted: #9AA098;
+  --border-light: #3A3A36;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --forest: #2A5A4E;
+    --forest-dark: #1E3D35;
+    --forest-light: #3D7A6B;
+    --sage: #B8C9A8;
+    --sage-light: #D4E4C8;
+    --sage-dark: #9AB08A;
+    --beige: #2D2D2A;
+    --beige-dark: #3A3A36;
+    --offwhite: #1A1A18;
+    --white: #222220;
+    --text-primary: #E8E4D8;
+    --text-secondary: #C4D4B8;
+    --text-muted: #9AA098;
+    --border-light: #3A3A36;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  }
+}

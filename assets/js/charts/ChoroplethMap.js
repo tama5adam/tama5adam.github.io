@@ -1,0 +1,291 @@
+// SVG Choropleth Map (Romania-focused)
+import { registerChart } from './ChartBase.js';
+import { CONFIG } from '../config.js';
+
+const COUNTY_TO_NUTS3 = {
+  'BN':'RO112','BH':'RO111','CJ':'RO113','MM':'RO114','SM':'RO115','SJ':'RO116',
+  'AB':'RO121','BV':'RO122','CV':'RO123','HR':'RO124','MS':'RO125','SB':'RO126',
+  'BC':'RO211','BT':'RO213','IS':'RO213','NT':'RO214','SV':'RO215','VS':'RO216', // BT/IS share? fix below
+  'BR':'RO221','BZ':'RO222','CT':'RO223','GL':'RO224','TL':'RO225','VN':'RO226',
+  'AG':'RO311','CL':'RO312','DB':'RO313','GR':'RO314','IL':'RO315','PH':'RO316','TR':'RO317',
+  'B':'RO321','IF':'RO322',
+  'DJ':'RO411','GJ':'RO412','MH':'RO413','OT':'RO414','VL':'RO415',
+  'AR':'RO421','CS':'RO422','HD':'RO423','TM':'RO424'
+};
+// Correct NUTS3 mapping (Eurostat 2021): RO211=Bacau, RO212=Botosani, RO213=Iasi, RO214=Neamt, RO215=Suceava, RO216=Vaslui
+const NUTS3_BY_COUNTY = {
+  'BH':'RO111','BN':'RO112','CJ':'RO113','MM':'RO114','SM':'RO115','SJ':'RO116',
+  'AB':'RO121','BV':'RO122','CV':'RO123','HR':'RO124','MS':'RO125','SB':'RO126',
+  'BC':'RO211','BT':'RO212','IS':'RO213','NT':'RO214','SV':'RO215','VS':'RO216',
+  'BR':'RO221','BZ':'RO222','CT':'RO223','GL':'RO224','TL':'RO225','VN':'RO226',
+  'AG':'RO311','CL':'RO312','DB':'RO313','GR':'RO314','IL':'RO315','PH':'RO316','TR':'RO317',
+  'B':'RO321','IF':'RO322',
+  'DJ':'RO411','GJ':'RO412','MH':'RO413','OT':'RO414','VL':'RO415',
+  'AR':'RO421','CS':'RO422','HD':'RO423','TM':'RO424'
+};
+const COUNTY_BY_NUTS3 = Object.fromEntries(Object.entries(NUTS3_BY_COUNTY).map(([k,v])=>[v,k]));
+
+function project([lon, lat], b, w, h, pad) {
+  const minX=b.minLon, maxX=b.maxLon, minY=b.minLat, maxY=b.maxLat;
+  const midLat = (minY+maxY)/2 * Math.PI/180;
+  const bw=(maxX-minX)*Math.cos(midLat), bh=(maxY-minY);
+  const scale = Math.min((w-pad*2)/bw, (h-pad*2)/bh);
+  const cx = (minX+maxX)/2, cy=(minY+maxY)/2;
+  const x = (lon-cx)*Math.cos(midLat)*scale + w/2;
+  const y = (cy-lat)*scale + h/2;
+  return [x,y];
+}
+function geomToPath(geom, b, w, h, pad){
+  const polys = geom.type==='Polygon' ? [geom.coordinates] : geom.coordinates;
+  return polys.map(poly => poly.map(ring => {
+    return ring.map((pt,i)=> (i?'L':'M') + project(pt,b,w,h,pad).map(n=>n.toFixed(1)).join(',')).join(' ') + ' Z';
+  }).join(' ')).join(' ');
+}
+function boundsOf(geojson){
+  let minLon=Infinity,minLat=Infinity,maxLon=-Infinity,maxLat=-Infinity;
+  const walk=c=>{ if(typeof c[0]==='number'){ if(c[0]<minLon)minLon=c[0]; if(c[0]>maxLon)maxLon=c[0]; if(c[1]<minLat)minLat=c[1]; if(c[1]>maxLat)maxLat=c[1]; } else c.forEach(walk); };
+  geojson.features.forEach(f=>walk(f.geometry.coordinates));
+  return {minLon,minLat,maxLon,maxLat};
+}
+
+export class ChoroplethMap {
+  constructor(containerId, options = {}) {
+    this.canvasId = containerId;
+    this.options = options;
+    this.data = null;
+    this.birdData = null;
+    this.currentIndicator = 'biodiversityIndex';
+    this.currentYear = CONFIG.YEARS[CONFIG.YEARS.length - 1];
+    this.level = 'nuts2';
+    this.geojson = null;
+    this.zoom = 1;
+    this.pan = {x:0,y:0};
+    this.selectedRegion = null;
+  }
+
+  async init(geojsonUrl, level = 'nuts2') {
+    this.showLoader();
+    this.level = level;
+    const url = geojsonUrl || ({ national: '/data/boundaries/romania-national.geojson', nuts2: '/data/boundaries/romania-nuts2.geojson', county: '/data/boundaries/romania-counties.geojson' }[level] || '/data/boundaries/romania-nuts2.geojson');
+    try { await this.loadGeojson(url); } catch(e) { console.warn(e.message); }
+    this.hideLoader();
+    registerChart(this.canvasId, this);
+    window.addEventListener('resize', () => this.render(this.data));
+    if (this.data) this.render(this.data);
+  }
+
+  async loadGeojson(url) {
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('GeoJSON not found: '+url);
+    this.geojson = await res.json();
+  }
+
+  async setGeographicLevel(level) {
+    const urls = {
+      national: '/data/boundaries/romania-national.geojson',
+      nuts2: '/data/boundaries/romania-nuts2.geojson',
+      county: '/data/boundaries/romania-counties.geojson'
+    };
+    this.level = level;
+    this.zoom = 1; this.pan={x:0,y:0};
+    try {
+      await this.loadGeojson(urls[level] || urls.nuts2);
+      this.render(this.data);
+    } catch(e) {
+      console.warn(e.message);
+    }
+  }
+
+  setBirdData(birdData) { this.birdData = birdData; }
+  setYear(year){ this.currentYear = year; this.updateYearStyles(); }
+  setIndicator(ind){ this.currentIndicator = ind; this.render(this.data); }
+  setSelectedRegion(code){ this.selectedRegion = code; this.render(this.data); }
+
+  getRegionIdForFeature(feature) {
+    const p = feature.properties;
+    if (this.level === 'national') return 'RO';
+    if (this.level === 'nuts2') return p.NUTS_ID;
+    return COUNTY_BY_NUTS3[p.NUTS_ID] || p.CNTR_CODE || p.NUTS_ID;
+  }
+
+  getValueForFeature(feature){
+    const meta = this.getIndicatorMeta();
+    const row = this.getRowForFeature(feature);
+    const ctx = { year: this.currentYear, level: this.level, regionCode: this.getRegionIdForFeature(feature), birdData: this.birdData, dashboardData: this.data };
+    if (meta && typeof meta.dataAccessor === 'function') {
+      const v = meta.dataAccessor(row, ctx);
+      return (v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+    }
+    if (!row) return null;
+    const v = row[this.currentIndicator];
+    return (v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+  }
+
+  getRowForFeature(feature) {
+    const p = feature.properties;
+    if(this.level==='national'){
+      return this.data?.national?.[this.currentYear] || null;
+    }
+    if(this.level==='nuts2'){
+      return this.data?.nuts2?.[p.NUTS_ID]?.years?.[this.currentYear] || null;
+    }
+    const nuts3 = p.NUTS_ID;
+    const countyCode = COUNTY_BY_NUTS3[nuts3] || p.CNTR_CODE;
+    return this.data?.counties?.[countyCode]?.[this.currentYear] || null;
+  }
+
+  getNameForFeature(feature){
+    const p=feature.properties;
+    if(this.level==='county'){
+      const countyCode = COUNTY_BY_NUTS3[p.NUTS_ID];
+      const meta = CONFIG.COUNTIES.find(c=>c.code===countyCode);
+      return meta?.name || p.NAME_LATN || p.NUTS_ID;
+    }
+    return p.NAME_LATN || p.NUTS_ID || 'Romania';
+  }
+
+  getColorScale(){
+    const vals=[];
+    const meta = this.getIndicatorMeta();
+    const read = (row, level, regionCode, year) => {
+      const ctx = { year, level, regionCode, birdData: this.birdData, dashboardData: this.data };
+      if (meta && typeof meta.dataAccessor === 'function') {
+        const v = meta.dataAccessor(row, ctx);
+        return (v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+      }
+      if (!row) return null;
+      const v = row[this.currentIndicator];
+      return (v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+    };
+    if(this.level==='national'){
+      CONFIG.YEARS.forEach(y=>{ const v=read(this.data?.national?.[y], 'national', 'RO', y); if(v!=null) vals.push(v); });
+    } else if(this.level==='nuts2'){
+      Object.entries(this.data?.nuts2||{}).forEach(([code,r])=>CONFIG.YEARS.forEach(y=>{ const v=read(r.years?.[y], 'nuts2', code, y); if(v!=null) vals.push(v); }));
+    } else {
+      Object.entries(this.data?.counties||{}).forEach(([code,c])=>CONFIG.YEARS.forEach(y=>{ const v=read(c[y], 'county', code, y); if(v!=null) vals.push(v); }));
+    }
+    if(!vals.length) return {min:0,max:1, hasData:false};
+    return {min:Math.min(...vals), max:Math.max(...vals), hasData:true};
+  }
+  colorFor(v){
+    const {min,max,hasData}=this.getColorScale();
+    if (!hasData || v == null || !Number.isFinite(v)) return getComputedStyle(document.documentElement).getPropertyValue('--border-light').trim() || '#D8D8D2';
+    const t = max===min?0.5:(v-min)/(max-min);
+    const seq = ['#EDF3EC','#D8E6D6','#BDD3B8','#98BC9A','#72A282','#4E876C','#2F6A56','#173D32'];
+    const idx=Math.min(Math.max(Math.floor(t*(seq.length-1)),0),seq.length-1);
+    return seq[idx];
+  }
+
+  updateYearStyles() {
+    const container = document.getElementById(this.canvasId);
+    if (!container || !this.geojson) { if (this.data) this.render(this.data); return; }
+    const paths = container.querySelectorAll('path[data-id]');
+    if (!paths.length) { this.render(this.data); return; }
+    paths.forEach(p => {
+      const id = p.getAttribute('data-id');
+      const f = this.geojson.features.find(ff => (ff.properties.NUTS_ID || ff.properties.NAME_LATN) === id);
+      if (!f) return;
+      const val = this.getValueForFeature(f);
+      p.setAttribute('fill', this.colorFor(val));
+      p.setAttribute('data-val', val == null ? '' : String(val));
+    });
+    this.renderLegend();
+  }
+
+  render(data){
+    this.data=data;
+    const container=document.getElementById(this.canvasId);
+    if(!container || !this.geojson) return;
+    const w = container.clientWidth || 800;
+    const h = Math.max(420, Math.min(600, container.clientHeight || 520));
+    container.style.height = h+'px';
+    const b = boundsOf(this.geojson);
+    const pad = 30;
+    const paths = this.geojson.features.map(f=>{
+      const val=this.getValueForFeature(f);
+      const name=this.getNameForFeature(f);
+      const id = f.properties.NUTS_ID || name;
+      const d = geomToPath(f.geometry,b,w,h,pad);
+      const fill=this.colorFor(val);
+      const selId = (this.selectedRegion === 'ALL' || this.selectedRegion === 'RO') ? null : this.selectedRegion;
+      const sel = selId && (id===selId || (this.level==='county' && COUNTY_BY_NUTS3[id]===selId) || (this.level==='national' && selId==='RO'));
+      const stroke = sel ? 'var(--forest-dark)' : 'var(--white)';
+      const sw = sel ? 2.2 : 1;
+      const op = (this.selectedRegion && !sel && this.level!=='national') ? '0.72' : '1';
+      return `<path d="${d}" data-id="${id}" data-name="${name}" data-val="${val}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}" style="cursor:pointer;transition:fill .8s ease, opacity .2s ease, stroke-width .2s ease"></path>`;
+    }).join('');
+    container.innerHTML = `
+      <div style="position:relative;width:100%;height:100%;background:linear-gradient(180deg,var(--offwhite),var(--beige));border-radius:8px;overflow:hidden;">
+        <div style="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:5;">
+          <button id="${this.canvasId}-zin" style="width:28px;height:28px;border:1px solid var(--border-light);background:var(--white);color:var(--text-primary);border-radius:4px;cursor:pointer">+</button>
+          <button id="${this.canvasId}-zout" style="width:28px;height:28px;border:1px solid var(--border-light);background:var(--white);color:var(--text-primary);border-radius:4px;cursor:pointer">−</button>
+          <button id="${this.canvasId}-zreset" style="width:28px;height:28px;border:1px solid var(--border-light);background:var(--white);color:var(--text-primary);border-radius:4px;cursor:pointer;font-size:10px">⟲</button>
+        </div>
+        <svg id="${this.canvasId}-svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
+          <g id="${this.canvasId}-g" transform="translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})">${paths}</g>
+        </svg>
+        <div id="${this.canvasId}-tip" style="position:absolute;pointer-events:none;background:var(--forest-dark);color:var(--offwhite);padding:8px 10px;border-radius:6px;font-size:12px;display:none;z-index:10;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.2)"></div>
+        <div id="${this.canvasId}-legend" style="position:absolute;left:12px;bottom:12px;background:color-mix(in srgb, var(--white) 92%, transparent);padding:8px 10px;border-radius:6px;font-size:11px;color:var(--text-primary);border:1px solid var(--border-light)"></div>
+      </div>`;
+    const svg=container.querySelector('svg');
+    const tip=container.querySelector(`#${this.canvasId}-tip`);
+    const g=container.querySelector(`#${this.canvasId}-g`);
+    container.querySelectorAll('path').forEach(p=>{
+      p.addEventListener('mousemove',(e)=>{
+        p.style.opacity='0.75';
+        const r=container.getBoundingClientRect();
+        tip.style.display='block';
+        tip.style.left=(e.clientX-r.left+12)+'px';
+        tip.style.top=(e.clientY-r.top-10)+'px';
+        const meta = this.getIndicatorMeta();
+        const raw = p.dataset.val;
+        const value = raw === '' ? null : Number(raw);
+        tip.innerHTML = `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}`;
+      });
+      p.addEventListener('mouseleave',()=>{ p.style.opacity='1'; tip.style.display='none'; });
+    });
+    container.querySelector(`#${this.canvasId}-zin`).onclick=()=>{ this.zoom=Math.min(4,this.zoom*1.25); g.setAttribute('transform',`translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})`); };
+    container.querySelector(`#${this.canvasId}-zout`).onclick=()=>{ this.zoom=Math.max(1,this.zoom/1.25); g.setAttribute('transform',`translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})`); };
+    container.querySelector(`#${this.canvasId}-zreset`).onclick=()=>{ this.zoom=1;this.pan={x:0,y:0}; this.render(this.data); };
+    this.renderLegend();
+    this.hideLoader();
+  }
+
+  getIndicatorMeta(){
+    return CONFIG.INDICATORS.find(i=>i.key===this.currentIndicator) || { key:this.currentIndicator, label:this.currentIndicator, unit:'', legendTitle:this.currentIndicator, format:v=>v };
+  }
+
+  formatValue(v){
+    const meta = this.getIndicatorMeta();
+    if (v == null || !Number.isFinite(v)) return 'n/a';
+    if (meta.format) return meta.format(v);
+    if (Math.abs(v) >= 1000) return Math.round(v).toLocaleString();
+    return Number(v).toFixed(1);
+  }
+
+  renderLegend(){
+    const el=document.getElementById(`${this.canvasId}-legend`);
+    if(!el) return;
+    const {min,max,hasData}=this.getColorScale();
+    const meta = this.getIndicatorMeta();
+    const label = meta.legendTitle || meta.label || this.currentIndicator;
+    const unit = meta.unit ? ` <span style="font-weight:400;color:var(--text-muted)">(${meta.unit})</span>` : '';
+    if (!hasData) {
+      const reason = meta.mapAvailable === false ? (meta.unavailableReason || 'No validated data available.') : 'No data available for this selection.';
+      el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.6;color:#6A7A72">${reason}</div><div style="margin-top:6px"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#D8D8D2;display:inline-block;border-radius:2px"></span>n/a</span></div>`;
+      return;
+    }
+    const steps=5;
+    const items=[];
+    for(let i=0;i<steps;i++){
+      const v=min + (max-min)*i/(steps-1);
+      items.push(`<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><span style="width:12px;height:12px;background:${this.colorFor(v)};display:inline-block;border-radius:2px"></span>${this.formatValue(v)}</span>`);
+    }
+    const note = (meta.supportedLevels && !meta.supportedLevels.includes(this.level)) ? '<div style="margin-top:6px;color:#6A7A72">County level not supported for this indicator.</div>' : '';
+    el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.7">${items.join('')}</div>${note}`;
+  }
+
+  showLoader(){ const l=document.getElementById(`${this.canvasId}-loader`); if(l) l.classList.remove('hidden'); }
+  hideLoader(){ const l=document.getElementById(`${this.canvasId}-loader`); if(l) l.classList.add('hidden'); }
+  resize(){ this.render(this.data); }
+}

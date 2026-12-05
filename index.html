@@ -3,210 +3,292 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>European Ecotourism Intelligence</title>
-  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-  <style>
-    :root {
-      --forest: #173D32;
-      --beige: #E8E4D8;
-      --sage: #A8B99A;
-      --offwhite: #F7F7F2;ß
-      --dark: #0F2820;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--offwhite); color: var(--forest); line-height: 1.5; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: var(--forest); color: var(--offwhite); position: sticky; top: 0; z-index: 10; }
-    .logo { font-weight: 700; letter-spacing: 2px; font-size: 18px; }
-    nav a { color: var(--offwhite); text-decoration: none; margin: 0 14px; font-size: 14px; opacity: .85; }
-    nav a:hover { opacity: 1; }
-    .meta { display: flex; gap: 16px; font-size: 13px; opacity: .8; }
-    .hero { position: relative; height: 70vh; display: flex; align-items: center; padding: 0 48px; background: linear-gradient(180deg, rgba(23,61,50,.3), rgba(23,61,50,.7)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80') center/cover; color: var(--offwhite); }
-    .hero h1 { font-size: clamp(40px,6vw,72px); line-height: 1.05; max-width: 720px; }
-    .hero p { max-width: 560px; margin-top: 18px; opacity: .9; font-size: 18px; }
-    section { padding: 72px 48px; }
-    section h2 { font-size: 32px; margin-bottom: 8px; }
-    section .sub { color: #5a6b63; margin-bottom: 32px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
-    .kpi { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(23,61,50,.06); }
-    .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #7a8a82; }
-    .kpi .val { font-size: 36px; font-weight: 700; color: var(--forest); margin-top: 6px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(23,61,50,.06); }
-    .chart { min-height: 320px; }
-    footer { background: var(--forest); color: var(--offwhite); padding: 48px; display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 24px; }
-    footer h4 { margin-bottom: 10px; }
-    footer a { color: var(--sage); text-decoration: none; display: block; margin: 4px 0; font-size: 14px; }
-    @media (max-width: 768px) { .grid2 { grid-template-columns: 1fr; } header { padding: 16px 20px; } section { padding: 48px 20px; } .hero { padding: 0 20px; } }
-  </style>
+  <title>ECOINTELLIGENCE — European Ecotourism Intelligence</title>
+  <meta name="description" content="Business Intelligence dashboard for biodiversity, protected areas and tourism in Romania">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <meta name="theme-color" content="#173D32">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <div class="logo">ECOINTELLIGENCE</div>
-    <nav>
-      <a href="#overview">Overview</a>
-      <a href="#biodiversity">Biodiversity</a>
-      <a href="#tourism">Tourism</a>
-      <a href="#investment">Investment</a>
-    </nav>
-    <div class="meta"><span>2026-12-03</span><span>Europe</span></div>
+  <header class="toolbar" id="toolbar">
+    <div class="toolbar-left">
+      <a href="#" class="logo" id="sidebarToggle" aria-label="Toggle sidebar">◀</a>
+      <div class="toolbar-divider"></div>
+      <a href="#" class="logo" style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/icons/favicon.svg" alt="" width="28" height="28" style="display:block;border-radius:7px;">
+        <span>ECOINTELLIGENCE</span>
+      </a>
+      <div class="toolbar-divider"></div>
+      <label style="font-size:12px;color:#6A7A72">Analysis level
+      <select class="toolbar-select" id="levelSelect" aria-label="Analysis level">
+        <option value="national">National</option>
+        <option value="nuts2" selected>NUTS 2 Regions</option>
+        <option value="county">Counties</option>
+      </select></label>
+      <label style="font-size:12px;color:#6A7A72">Geographic selection
+      <select class="toolbar-select" id="regionSelect" aria-label="Select region"></select></label>
+      <button class="toolbar-btn" id="resetFiltersBtn" title="Reset filters">Reset filters</button>
+    </div>
+    <div class="toolbar-right">
+      <div class="year-control" aria-label="Year selector">
+        <button class="toolbar-btn year-play" id="yearPlayBtn" aria-label="Play year timeline" title="Play">▶</button>
+        <div class="year-control-main">
+          <div class="year-control-label">Year <strong id="yearValueLabel">2025</strong></div>
+          <input type="range" id="yearSlider" class="year-slider" min="2022" max="2025" step="1" value="2025" aria-label="Select year">
+          <div class="year-ticks" id="yearTicks">
+            <span data-year="2022">2022</span><span data-year="2023">2023</span><span data-year="2024">2024</span><span data-year="2025">2025</span>
+          </div>
+        </div>
+      </div>
+      <button class="toolbar-btn" id="exportBtn" aria-label="Export data" title="Export current view">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export</span>
+      </button>
+      <button class="toolbar-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">🌙</button>
+    </div>
   </header>
 
-  <div class="hero">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigation</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="biodiversity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+          <span>Biodiversity</span>
+        </button>
+        <button class="nav-item" data-view="tourism">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Tourism</span>
+        </button>
+        <button class="nav-item" data-view="investment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Investment</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Time Period</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+        Use the year slider in the top toolbar to explore 2022–2025.
+        <div style="margin-top:6px;color:var(--forest);font-weight:600;">Selected year: <span id="sidebarYearValue">2025</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Map Indicator</div>
+      <div class="filter-group">
+        <div class="filter-row">
+          <label for="indicatorSelect">Indicator</label>
+          <select class="select" id="indicatorSelect" aria-label="Select map indicator"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Legend</div>
+      <div class="legend" id="sidebarLegend"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Data Sources</div>
+      <div style="font-size: 12px; color: var(--text-muted); line-height: 1.8;">
+        <div><strong>MOCK DATA</strong> — Simulated for demonstration</div>
+        <div style="margin-top: 8px; font-size: 11px;">
+          Future integration:<br>
+          • GBIF (species occurrences)<br>
+          • Eurostat (tourism statistics)<br>
+          • EEA (protected areas)
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="pageTitle">Overview</h1>
+        <p class="page-subtitle" id="pageSubtitle">Key indicators across Romania's development regions</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-secondary btn-sm" id="refreshBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <!-- SINGLE CHART GRID - All 7 visualizations always present -->
+    <section class="chart-grid" id="chartGrid">
+      <!-- Row 1: Choropleth (full width) -->
+      <article class="chart-card full-width" id="cardChoropleth">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title" id="choroplethTitle">Regional Biodiversity Map</h2>
+            <p class="chart-subtitle" id="choroplethSubtitle">NUTS 2 regions — choropleth by selected indicator</p>
+          </div>
+          <div class="chart-actions">
+            <button class="chart-btn" id="mapFullscreen" title="Fullscreen">⛶</button>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <div id="choroplethMap" class="choropleth-map"></div>
+          <div class="chart-loader" id="choroplethMap-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <!-- Row 2: Scatter + Multi-line -->
+      <article class="chart-card" id="cardScatter">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Biodiversity vs Tourism</h2>
+            <p class="chart-subtitle">Regional trade-offs and opportunities</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="scatterPlot"></canvas>
+          <div class="chart-loader" id="scatterPlot-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <article class="chart-card" id="cardMultiLine">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Tourism Growth</h2>
+            <p class="chart-subtitle">Yearly arrivals by region (2022–2025)</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="multiLineChart"></canvas>
+          <div class="chart-loader" id="multiLineChart-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <!-- Row 3: Bubble + Heatmap -->
+      <article class="chart-card" id="cardBubble">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Protected Areas vs Tourism</h2>
+            <p class="chart-subtitle">Bubble size = biodiversity index</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="bubbleChart"></canvas>
+          <div class="chart-loader" id="bubbleChart-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <article class="chart-card" id="cardHeatmap">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Monthly Tourism Seasonality</h2>
+            <p class="chart-subtitle">Overnight stays by NUTS 2 region and month (mock data)</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="heatmapCalendar"></canvas>
+          <div class="chart-loader" id="heatmapCalendar-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <!-- Row 4: Horizontal Bar + Correlation Matrix -->
+      <article class="chart-card" id="cardHorizontalBar">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Investment Ranking</h2>
+            <p class="chart-subtitle">Composite ecotourism potential score</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="horizontalBar"></canvas>
+          <div class="chart-loader" id="horizontalBar-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <article class="chart-card" id="cardCorrelation">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Correlation Matrix</h2>
+            <p class="chart-subtitle">Indicator interdependencies</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="correlationMatrix"></canvas>
+          <div class="chart-loader" id="correlationMatrix-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <article class="chart-card full-width" id="cardBirdIntel" style="display:none;">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Bird Biodiversity Intelligence</h2>
+            <p class="chart-subtitle">Simulated bird observation records (demo only; not GBIF). Observations ≠ population size.</p>
+          </div>
+        </header>
+        <div style="padding:16px; display:grid; grid-template-columns: 1.2fr 1fr; gap:16px;">
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Bird species seasonality (monthly recorded observations)</div>
+            <div style="height:320px; position:relative;"><canvas id="birdSeasonality"></canvas></div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Species explorer (select a species)</div>
+            <div id="birdSpeciesList" style="display:grid; grid-template-columns:1fr; gap:8px; max-height:320px; overflow:auto;"></div>
+          </div>
+        </div>
+        <div id="birdSpeciesDetail" style="padding:0 16px 16px 16px; font-size:13px; color:var(--text-secondary);"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
     <div>
-      <h1>Discover Europe's Natural Potential.</h1>
-      <p>A professional ecotourism business intelligence platform combining biodiversity observations with tourism demand to reveal Europe's most valuable natural destinations.</p>
+      <h4>Data Sources</h4>
+      <a href="#">GBIF — Global Biodiversity Information Facility</a>
+      <a href="#">Eurostat — Tourism Statistics</a>
+      <a href="#">EEA — European Environment Agency</a>
+      <a href="#">GISCO — NUTS Boundaries</a>
     </div>
-  </div>
-
-  <section id="overview">
-    <h2>KPI Dashboard</h2>
-    <p class="sub">Key indicators across the analysed European regions.</p>
-    <div class="kpis">
-      <div class="kpi"><div class="label">Total Species</div><div class="val">12,847</div></div>
-      <div class="kpi"><div class="label">Bird Observations</div><div class="val">3.2M</div></div>
-      <div class="kpi"><div class="label">Tourist Arrivals</div><div class="val">418M</div></div>
-      <div class="kpi"><div class="label">Regions Analysed</div><div class="val">47</div></div>
+    <div>
+      <h4>Methodology</h4>
+      <a href="#">Indicator Definitions</a>
+      <a href="#">Aggregation Methods</a>
+      <a href="#">Data Quality Notes</a>
     </div>
-  </section>
-
-  <section id="biodiversity">
-    <h2>Biodiversity Analysis</h2>
-    <p class="sub">Species observations and distribution across Europe.</p>
-    <div class="grid2">
-      <div class="card"><h3>Top Observed Bird Species</h3><div class="chart" id="birds"></div></div>
-      <div class="card"><h3>Species by Country</h3><div class="chart" id="country"></div></div>
+    <div>
+      <h4>About the Project</h4>
+      <a href="#">Project Overview</a>
+      <a href="#">Technical Documentation</a>
+      <a href="#">Contact & Feedback</a>
     </div>
-  </section>
-
-  <section id="tourism">
-    <h2>Tourism & Seasonality</h2>
-    <p class="sub">Monthly trends and regional capacity.</p>
-    <div class="grid2">
-      <div class="card"><h3>Monthly Tourist Arrivals</h3><div class="chart" id="tourismLine"></div></div>
-      <div class="card"><h3>Bird Observations by Season</h3><div class="chart" id="season"></div></div>
+    <div>
+      <h4>Disclaimer</h4>
+      <a href="#" style="color: var(--sage-light); pointer-events: none;">MOCK DATA — Simulated for demonstration purposes only. Do not use for real decision-making.</a>
     </div>
-  </section>
-
-  <section id="investment">
-    <h2>Investment Opportunities</h2>
-    <p class="sub">Biodiversity vs tourism potential by region.</p>
-    <div class="grid2">
-      <div class="card"><h3>Biodiversity vs Tourism</h3><div class="chart" id="scatter"></div></div>
-      <div class="card"><h3>Top 5 Ecotourism Regions</h3><div class="chart" id="top5"></div></div>
-    </div>
-  </section>
-
-  <footer>
-    <div><h4>Data Sources</h4><a href="#">GBIF</a><a href="#">Eurostat</a></div>
-    <div><h4>Methodology</h4><a href="#">Approach</a><a href="#">Indicators</a></div>
-    <div><h4>About</h4><a href="#">Project</a><a href="#">Contact</a></div>
   </footer>
 
-  <script>
-    const forest = '#173D32', sage = '#A8B99A', beige = '#E8E4D8';
-    const embedOpts = { actions: false };
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.0/dist/chartjs-chart-matrix.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-    vegaEmbed('#birds', {
-      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-      data: { values: [
-        { species: 'Common Chaffinch', obs: 42000 },
-        { species: 'European Robin', obs: 38000 },
-        { species: 'Great Tit', obs: 35000 },
-        { species: 'Blackbird', obs: 31000 },
-        { species: 'House Sparrow', obs: 27000 }
-      ]},
-      mark: 'bar',
-      encoding: {
-        y: { field: 'species', type: 'nominal', sort: '-x' },
-        x: { field: 'obs', type: 'quantitative', title: 'Observations' },
-        color: { value: forest }
-      }
-    }, embedOpts);
-
-    vegaEmbed('#country', {
-      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-      data: { values: [
-        { country: 'Germany', species: 420 },
-        { country: 'France', species: 390 },
-        { country: 'Spain', species: 460 },
-        { country: 'Italy', species: 410 },
-        { country: 'Poland', species: 330 }
-      ]},
-      mark: 'bar',
-      encoding: {
-        x: { field: 'country', type: 'nominal' },
-        y: { field: 'species', type: 'quantitative', title: 'Species' },
-        color: { value: sage }
-      }
-    }, embedOpts);
-
-    vegaEmbed('#tourismLine', {
-      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-      data: { values: [
-        { month: 'Jan', arrivals: 22 }, { month: 'Feb', arrivals: 24 },
-        { month: 'Mar', arrivals: 28 }, { month: 'Apr', arrivals: 35 },
-        { month: 'May', arrivals: 42 }, { month: 'Jun', arrivals: 55 },
-        { month: 'Jul', arrivals: 68 }, { month: 'Aug', arrivals: 70 },
-        { month: 'Sep', arrivals: 50 }, { month: 'Oct', arrivals: 38 },
-        { month: 'Nov', arrivals: 26 }, { month: 'Dec', arrivals: 24 }
-      ]},
-      mark: { type: 'line', point: true, color: forest },
-      encoding: {
-        x: { field: 'month', type: 'ordinal' },
-        y: { field: 'arrivals', type: 'quantitative', title: 'Arrivals (M)' }
-      }
-    }, embedOpts);
-
-    vegaEmbed('#season', {
-      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-      data: { values: [
-        { season: 'Spring', obs: 1.2 }, { season: 'Summer', obs: 0.9 },
-        { season: 'Autumn', obs: 1.1 }, { season: 'Winter', obs: 0.6 }
-      ]},
-      mark: 'bar',
-      encoding: {
-        x: { field: 'season', type: 'nominal' },
-        y: { field: 'obs', type: 'quantitative', title: 'Observations (M)' },
-        color: { value: sage }
-      }
-    }, embedOpts);
-
-    vegaEmbed('#scatter', {
-      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-      data: { values: [
-        { biodiversity: 420, tourism: 35, region: 'Bavaria' },
-        { biodiversity: 460, tourism: 48, region: 'Catalonia' },
-        { biodiversity: 390, tourism: 42, region: 'Provence' },
-        { biodiversity: 410, tourism: 38, region: 'Tuscany' },
-        { biodiversity: 330, tourism: 28, region: 'Masuria' },
-        { biodiversity: 440, tourism: 52, region: 'Tyrol' }
-      ]},
-      mark: 'point',
-      encoding: {
-        x: { field: 'biodiversity', type: 'quantitative', title: 'Biodiversity Index' },
-        y: { field: 'tourism', type: 'quantitative', title: 'Tourism Score' },
-        color: { field: 'region', type: 'nominal' }
-      }
-    }, embedOpts);
-
-    vegaEmbed('#top5', {
-      $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-      data: { values: [
-        { region: 'Tyrol', score: 88 },
-        { region: 'Catalonia', score: 82 },
-        { region: 'Bavaria', score: 76 },
-        { region: 'Tuscany', score: 74 },
-        { region: 'Provence', score: 71 }
-      ]},
-      mark: 'bar',
-      encoding: {
-        y: { field: 'region', type: 'nominal', sort: '-x' },
-        x: { field: 'score', type: 'quantitative', title: 'Potential Score' },
-        color: { value: forest }
-      }
-    }, embedOpts);
-  </script>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

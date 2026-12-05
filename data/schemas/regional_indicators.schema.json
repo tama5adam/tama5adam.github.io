@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "regional_indicators.schema.json",
+  "title": "Final regional indicator (frontend-ready)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["region_code", "geo_level", "region_name", "year", "calculation_version"],
+  "properties": {
+    "region_code": { "type": "string", "minLength": 1 },
+    "geo_level": { "type": "string", "enum": ["national", "nuts2", "county"] },
+    "region_name": { "type": "string" },
+    "year": { "type": "integer" },
+    "total_species": { "type": ["integer", "null"], "minimum": 0 },
+    "total_observations": { "type": ["integer", "null"], "minimum": 0 },
+    "protected_area_share": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "tourist_arrivals": { "type": ["number", "null"], "minimum": 0 },
+    "overnight_stays": { "type": ["number", "null"], "minimum": 0 },
+    "accommodation_capacity": { "type": ["number", "null"], "minimum": 0 },
+    "population": { "type": ["number", "null"], "minimum": 0 },
+    "tourism_intensity": { "type": ["number", "null"], "minimum": 0 },
+    "biodiversity_index": { "type": ["number", "null"] },
+    "data_quality": { "type": ["object", "null"] },
+    "calculation_version": { "type": "string" }
+  }
+}
