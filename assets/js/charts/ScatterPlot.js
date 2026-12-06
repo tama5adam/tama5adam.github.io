@@ -1,35 +1,55 @@
 // Scatter Plot: Biodiversity vs Tourism
-import { ChartBase, registerChart } from './ChartBase.js';
+import { ChartBase } from './ChartBase.js';
 import { CONFIG } from '../config.js';
 import { regionColor, colorWithAlpha, formatAxisNumber } from './chartTheme.js';
 
 export class ScatterPlot extends ChartBase {
   constructor(canvasId, options = {}) {
     super(canvasId, options);
+    this.currentLevel = 'nuts2';
+    this.currentRegion = 'ALL';
+  }
+
+  setView(level, regionCode) {
+    this.currentLevel = level || 'nuts2';
+    this.currentRegion = regionCode || 'ALL';
+  }
+
+  _items(data) {
+    const year = this.currentYear || CONFIG.YEARS[CONFIG.YEARS.length - 1];
+    if (this.currentLevel === 'county') {
+      return (data?.countyMetadata || CONFIG.COUNTIES).map(meta => {
+        const row = data?.counties?.[meta.code]?.[year];
+        if (!row) return null;
+        return { code: meta.code, name: meta.name, row, color: '#5A9A88' };
+      }).filter(Boolean);
+    }
+    return Object.entries(data?.nuts2 || {}).map(([code, region]) => {
+      const row = region?.years?.[year];
+      if (!row) return null;
+      return { code, name: region.name, row, color: regionColor(code) };
+    }).filter(Boolean);
   }
 
   buildData(data) {
     const year = this.currentYear || CONFIG.YEARS[CONFIG.YEARS.length - 1];
-    const regions = data.nuts2 || {};
     const t = this.getTheme();
-    const points = [];
+    const items = this._items(data);
+    const selected = this.currentRegion;
+    const hasSelection = this.currentLevel === 'county' && selected && selected !== 'ALL';
 
-    Object.entries(regions).forEach(([code, region]) => {
-      const yearData = region.years[year];
-      if (!yearData) return;
-      const color = regionColor(code);
-      points.push({
-        x: yearData.biodiversityIndex,
-        y: yearData.totalArrivals / 1000,
-        year,
-        region: code,
-        name: region.name,
-        protectedArea: yearData.protectedAreaPct,
-        growth: yearData.tourismGrowth,
-        arrivals: yearData.totalArrivals,
-        _color: color
-      });
-    });
+    const points = items.map(it => ({
+      x: it.row.biodiversityIndex,
+      y: it.row.totalArrivals / 1000,
+      year,
+      region: it.code,
+      name: it.name,
+      protectedArea: it.row.protectedAreaPct,
+      growth: it.row.tourismGrowth,
+      arrivals: it.row.totalArrivals,
+      _color: hasSelection && it.code === selected ? '#D97745' : it.color,
+      _selected: hasSelection ? it.code === selected : true
+    }));
 
     // Subtle trendline (linear regression) for analytical context.
     let trend = [];
@@ -45,21 +65,27 @@ export class ScatterPlot extends ChartBase {
       trend = [{x:minX, y: intercept + slope*minX}, {x:maxX, y: intercept + slope*maxX}];
     }
 
-    const datasets = points.map(p => ({
-      label: p.name,
-      data: [p],
-      backgroundColor: colorWithAlpha(p._color, 0.72),
-      borderColor: t.dark ? colorWithAlpha('#F7F7F2', 0.28) : colorWithAlpha('#FFFFFF', 0.95),
-      borderWidth: 1.5,
-      pointRadius: 7,
-      pointHoverRadius: 10,
-      pointHoverBorderWidth: 2.5,
-      pointHoverBorderColor: p._color,
-      pointHoverBackgroundColor: p._color,
-      hoverBackgroundColor: p._color,
-      showLine: false,
-      parsing: false
-    }));
+    const datasets = points.map(p => {
+      const muted = hasSelection && !p._selected;
+      const base = muted ? colorWithAlpha('#9AA7A1', 0.25) : colorWithAlpha(p._color, 0.72);
+      const border = muted ? colorWithAlpha('#9AA7A1', 0.35) : (t.dark ? colorWithAlpha('#F7F7F2', 0.28) : colorWithAlpha('#FFFFFF', 0.95));
+      return {
+        label: p.name,
+        data: [p],
+        backgroundColor: base,
+        borderColor: border,
+        borderWidth: p._selected && hasSelection ? 2 : 1.5,
+        pointRadius: p._selected && hasSelection ? 9 : (muted ? 4.5 : 7),
+        pointHoverRadius: p._selected && hasSelection ? 11 : 9,
+        pointHoverBorderWidth: 2.5,
+        pointHoverBorderColor: p._color,
+        pointHoverBackgroundColor: p._color,
+        hoverBackgroundColor: p._color,
+        order: p._selected && hasSelection ? 1 : 2,
+        showLine: false,
+        parsing: false
+      };
+    });
 
     if (trend.length) {
       datasets.push({
@@ -137,5 +163,3 @@ export class ScatterPlot extends ChartBase {
     if (this.data) this.render(this.data, { animate: true });
   }
 }
-
-registerChart('scatterPlot', new ScatterPlot('scatterPlot'));

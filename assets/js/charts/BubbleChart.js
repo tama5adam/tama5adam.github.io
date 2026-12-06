@@ -1,42 +1,72 @@
 // Bubble Chart: Protected Areas vs Tourism vs Biodiversity
-import { ChartBase, registerChart } from './ChartBase.js';
+import { ChartBase } from './ChartBase.js';
 import { CONFIG } from '../config.js';
 import { regionColor, colorWithAlpha, formatAxisNumber } from './chartTheme.js';
 
 export class BubbleChart extends ChartBase {
-  constructor(canvasId, options = {}) { super(canvasId, options); }
+  constructor(canvasId, options = {}) {
+    super(canvasId, options);
+    this.currentLevel = 'nuts2';
+    this.currentRegion = 'ALL';
+  }
+
+  setView(level, regionCode) {
+    this.currentLevel = level || 'nuts2';
+    this.currentRegion = regionCode || 'ALL';
+  }
+
+  _items(data) {
+    const year = this.currentYear || CONFIG.YEARS[CONFIG.YEARS.length - 1];
+    if (this.currentLevel === 'county') {
+      return (data?.countyMetadata || CONFIG.COUNTIES).map(meta => {
+        const row = data?.counties?.[meta.code]?.[year];
+        if (!row) return null;
+        return { code: meta.code, name: meta.name, row, color: '#5A9A88' };
+      }).filter(Boolean);
+    }
+    return Object.entries(data?.nuts2 || {}).map(([code, region]) => {
+      const row = region?.years?.[year];
+      if (!row) return null;
+      return { code, name: region.name, row, color: regionColor(code) };
+    }).filter(Boolean);
+  }
 
   buildData(data) {
     const year = this.currentYear || CONFIG.YEARS[CONFIG.YEARS.length - 1];
-    const regions = data.nuts2 || {};
     const t = this.getTheme();
-    const datasets = [];
+    const items = this._items(data);
+    const selected = this.currentRegion;
+    const hasSelection = this.currentLevel === 'county' && selected && selected !== 'ALL';
 
-    Object.entries(regions).forEach(([code, region]) => {
-      const yearData = region.years[year];
-      if (!yearData) return;
-      const color = regionColor(code);
-      const r = Math.max(6, Math.min(26, (yearData.biodiversityIndex / 100) * 28));
-      datasets.push({
-        label: region.name,
+    const datasets = items.map(it => {
+      const yearData = it.row;
+      const isSelected = hasSelection ? it.code === selected : true;
+      const muted = hasSelection && !isSelected;
+      const color = muted ? '#9AA7A1' : it.color;
+      const rBase = Math.max(6, Math.min(26, (yearData.biodiversityIndex / 100) * 28));
+      const r = muted ? Math.max(4, rBase * 0.7) : (isSelected && hasSelection ? rBase * 1.15 : rBase);
+      return {
+        label: it.name,
         data: [{
           x: yearData.protectedAreaPct,
           y: yearData.totalArrivals / 1000,
           r,
-          region: code,
-          name: region.name,
+          region: it.code,
+          name: it.name,
           biodiversity: yearData.biodiversityIndex,
           protectedArea: yearData.protectedAreaPct,
           arrivals: yearData.totalArrivals,
-          growth: yearData.tourismGrowth
+          growth: yearData.tourismGrowth,
+          year
         }],
-        backgroundColor: colorWithAlpha(color, 0.55),
-        borderColor: colorWithAlpha(color, 0.95),
-        borderWidth: 1.5,
+        backgroundColor: muted ? colorWithAlpha(color, 0.18) : colorWithAlpha(color, 0.55),
+        borderColor: muted ? colorWithAlpha(color, 0.35) : colorWithAlpha(color, 0.95),
+        borderWidth: isSelected && hasSelection ? 2 : 1.5,
         hoverBorderWidth: 2,
-        hoverBackgroundColor: colorWithAlpha(color, 0.75),
+        hoverBackgroundColor: colorWithAlpha(it.color, 0.75),
+        order: isSelected && hasSelection ? 1 : 2,
         parsing: false
-      });
+      };
     });
 
     return { datasets, year };
@@ -45,7 +75,6 @@ export class BubbleChart extends ChartBase {
   getChartConfig(chartData) {
     const { datasets, year } = chartData;
     const t = this.getTheme(); const c = t.colors;
-    // Size legend proxy via a dummy invisible dataset note in tooltip/footer not needed; keep simple.
     return {
       type: 'bubble',
       data: { datasets },
@@ -62,10 +91,11 @@ export class BubbleChart extends ChartBase {
               label: (context) => {
                 const d = context.raw;
                 return [
-                  `Protected area: ${d.protectedArea.toFixed(1)}%`,
-                  `Tourist arrivals: ${d.arrivals.toLocaleString('en-RO')}`,
-                  `Biodiversity index: ${d.biodiversity.toFixed(1)} (bubble size)`,
-                  `YoY growth: ${d.growth >= 0 ? '+' : ''}${d.growth.toFixed(1)}%`
+                  `Protected area: ${Number(d.protectedArea).toFixed(1)}%`,
+                  `Tourist arrivals: ${Number(d.arrivals).toLocaleString('en-RO')}`,
+                  `Biodiversity index: ${Number(d.biodiversity).toFixed(1)} (bubble size)`,
+                  `YoY growth: ${Number(d.growth) >= 0 ? '+' : ''}${Number(d.growth).toFixed(1)}%`,
+                  `Year: ${d.year ?? year}`
                 ];
               }
             }
@@ -94,5 +124,3 @@ export class BubbleChart extends ChartBase {
 
   setYear(year) { this.currentYear = year; if (this.data) this.render(this.data, { animate: true }); }
 }
-
-registerChart('bubbleChart', new BubbleChart('bubbleChart'));

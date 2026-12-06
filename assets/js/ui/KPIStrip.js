@@ -1,5 +1,6 @@
 // KPI Strip Component
 import { CONFIG, formatCompact } from '../config.js';
+import { getEipiForRegion, getTopEipiRegion } from '../utils/eipi.js';
 
 export class KPIStrip {
   constructor() {
@@ -44,6 +45,9 @@ export class KPIStrip {
       investment: ['eipi','topRegion','biodiversityPotential','conservation']
     };
     const set = kpiSets[view] || kpiSets.overview;
+    const eipiLevel = (level === 'county') ? 'county' : 'nuts2';
+    const eipiEntry = getEipiForRegion(data, targetYear, (level === 'national' || regionCode === 'ALL' || regionCode === 'RO') ? 'RO' : regionCode, eipiLevel);
+    const topEipi = getTopEipiRegion(data, targetYear, eipiLevel);
     const kpiDefs = {
       arrivals: { label: 'Tourist Arrivals', value: regionData.totalArrivals, format: formatCompact, delta: prevData ? ((regionData.totalArrivals / prevData.totalArrivals) - 1) * 100 : null, deltaLabel: 'YoY' },
       overnight: { label: 'Overnight Stays', value: regionData.totalOvernightStays, format: formatCompact, delta: prevData ? ((regionData.totalOvernightStays / prevData.totalOvernightStays) - 1) * 100 : null, deltaLabel: 'YoY' },
@@ -56,8 +60,8 @@ export class KPIStrip {
       protected: { label: 'Protected Area Share', value: regionData.protectedAreaPct, format: v => v.toFixed(1) + '%', delta: null, deltaLabel: '' },
       capacity: { label: 'Accommodation Capacity', value: regionData.accommodationCapacity || Math.round(regionData.totalArrivals*0.1), format: formatCompact, delta: null, deltaLabel: '' },
       stay: { label: 'Avg Stay (nights)', value: regionData.avgStayDuration || 2.5, format: v => v.toFixed(1), delta: null, deltaLabel: '' },
-      eipi: { label: 'EIPI Score', value: (regionData.biodiversityIndex*0.4 + regionData.protectedAreaPct*0.35 + (regionData.tourismGrowth||0)*0.25), format: v => v.toFixed(1), delta: null, deltaLabel: '' },
-      topRegion: { label: 'Top Investment Region', value: 0, format: () => 'RO32', delta: null, deltaLabel: '' },
+      eipi: { label: 'EIPI Score', value: eipiEntry?.score ?? null, format: v => v == null ? 'n/a' : v.toFixed(1), delta: null, deltaLabel: '' },
+      topRegion: { label: 'Top Investment Region', value: topEipi?.name ?? '—', format: v => v ?? '—', delta: null, deltaLabel: '' },
       biodiversityPotential: { label: 'Biodiversity Potential', value: regionData.biodiversityIndex, format: v => v.toFixed(1), delta: null, deltaLabel: '' },
       conservation: { label: 'Conservation Value', value: regionData.protectedAreaPct, format: v => v.toFixed(1) + '%', delta: null, deltaLabel: '' }
     };

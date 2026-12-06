@@ -47,3 +47,15 @@
 /* Compact map (half-size) for Tourism/Investment */
 .chart-card.map-compact .chart-canvas { height: 220px; min-height: 180px; }
 .chart-card.map-compact .choropleth-map { min-height: 180px; height: 100%; }
+
+/* Heatmap/correlation: readable, but keep normal chart-card flow (no fixed canvas heights/overflow). */
+#cardHeatmap .chart-canvas { min-height: 360px; }
+#cardCorrelation .chart-canvas { min-height: 400px; }
+#cardHorizontalBar .chart-canvas { min-height: 360px; }
+#cardHeatmap .chart-canvas canvas,
+#cardCorrelation .chart-canvas canvas { width: 100% !important; height: 100% !important; display:block; }
+@media (max-width: 1100px) {
+  #cardHeatmap .chart-canvas { min-height: 340px; }
+  #cardCorrelation .chart-canvas { min-height: 380px; }
+}
+

@@ -20,7 +20,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/report.css">
 </head>
 <body>
   <header class="toolbar" id="toolbar">
@@ -80,6 +81,10 @@
         <button class="nav-item" data-view="investment">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           <span>Investment</span>
+        </button>
+        <button class="nav-item" data-view="report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Report</span>
         </button>
       </nav>
     </div>
@@ -161,7 +166,7 @@
         <header class="chart-header">
           <div>
             <h2 class="chart-title">Biodiversity vs Tourism</h2>
-            <p class="chart-subtitle">Regional trade-offs and opportunities</p>
+            <p class="chart-subtitle" id="scatterSubtitle">Regional trade-offs and opportunities</p>
           </div>
         </header>
         <div class="chart-canvas">
@@ -174,7 +179,7 @@
         <header class="chart-header">
           <div>
             <h2 class="chart-title">Tourism Growth</h2>
-            <p class="chart-subtitle">Yearly arrivals by region (2022–2025)</p>
+            <p class="chart-subtitle" id="multiLineSubtitle">Yearly arrivals by region (2022–2025)</p>
           </div>
         </header>
         <div class="chart-canvas">
@@ -188,7 +193,7 @@
         <header class="chart-header">
           <div>
             <h2 class="chart-title">Protected Areas vs Tourism</h2>
-            <p class="chart-subtitle">Bubble size = biodiversity index</p>
+            <p class="chart-subtitle" id="bubbleSubtitle">Bubble size = biodiversity index</p>
           </div>
         </header>
         <div class="chart-canvas">
@@ -201,7 +206,7 @@
         <header class="chart-header">
           <div>
             <h2 class="chart-title">Monthly Tourism Seasonality</h2>
-            <p class="chart-subtitle">Overnight stays by NUTS 2 region and month (mock data)</p>
+            <p class="chart-subtitle" id="heatmapSubtitle">Overnight stays by NUTS 2 region and month (mock data)</p>
           </div>
         </header>
         <div class="chart-canvas">
@@ -215,7 +220,7 @@
         <header class="chart-header">
           <div>
             <h2 class="chart-title">Investment Ranking</h2>
-            <p class="chart-subtitle">Composite ecotourism potential score</p>
+            <p class="chart-subtitle" id="horizontalBarSubtitle">Composite ecotourism potential score</p>
           </div>
         </header>
         <div class="chart-canvas">
@@ -228,7 +233,7 @@
         <header class="chart-header">
           <div>
             <h2 class="chart-title">Correlation Matrix</h2>
-            <p class="chart-subtitle">Indicator interdependencies</p>
+            <p class="chart-subtitle" id="correlationSubtitle">Indicator interdependencies</p>
           </div>
         </header>
         <div class="chart-canvas">
@@ -256,6 +261,27 @@
         </div>
         <div id="birdSpeciesDetail" style="padding:0 16px 16px 16px; font-size:13px; color:var(--text-secondary);"></div>
       </article>
+    </section>
+
+    <section class="report-page" id="reportPage" aria-label="Investment report" style="display:none;">
+      <div class="report-progress" aria-hidden="true"><div class="report-progress-bar" id="reportProgressBar"></div></div>
+      <div class="report-layout">
+        <aside class="report-toc" aria-label="Table of contents">
+          <div class="report-toc-inner">
+            <div class="report-toc-label">On this page</div>
+            <nav id="reportToc"></nav>
+            <div class="report-readtime" id="reportReadTime">≈ 5 min read</div>
+          </div>
+        </aside>
+        <article class="report-article">
+          <header class="report-hero">
+            <p class="report-eyebrow">ECOINTELLIGENCE / Investment Brief</p>
+            <h2 class="report-title">Romania Ecotourism Investment Report</h2>
+            <p class="report-dek">A structured reading view combining biodiversity, demand, and investment intelligence. Text is placeholder content for layout validation.</p>
+          </header>
+          <div class="report-body" id="reportBody"></div>
+        </article>
+      </div>
     </section>
   </main>
 

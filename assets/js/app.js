@@ -14,6 +14,7 @@ import { HorizontalBar } from './charts/HorizontalBar.js';
 import { CorrelationMatrix } from './charts/CorrelationMatrix.js';
 import { getBirdKpis, getSpeciesMonthly } from './data/birdData.js';
 import { destroyAllCharts, resizeAllCharts } from './charts/ChartBase.js';
+import { ReportPage } from './ui/ReportPage.js';
 
 // Chart instances
 const charts = {
@@ -27,7 +28,7 @@ const charts = {
 };
 
 // UI components
-let sidebar, toolbar, kpiStrip;
+let sidebar, toolbar, kpiStrip, reportPage;
 
 // State
 let currentView = 'overview';
@@ -100,13 +101,16 @@ async function initApp() {
   sidebar = new Sidebar();
   toolbar = new Toolbar();
   kpiStrip = new KPIStrip();
+  reportPage = new ReportPage();
 
   wireEvents();
   await initCharts();
   try {
     dashboardData = await loadDashboardData({ source: dataSource });
     birdData = await loadBirdData({ source: dataSource });
+    window.__ECO_BIRD_DATA__ = birdData;
     if (charts.choropleth) charts.choropleth.setBirdData(birdData);
+    if (charts.correlation?.setBirdData) charts.correlation.setBirdData(birdData);
   } catch (error) {
     showDataError(error);
     return;
@@ -114,6 +118,10 @@ async function initApp() {
   const years = (dashboardData?.metadata?.coverage?.yearsList) || CONFIG.YEARS;
   if (!years.includes(currentYear)) currentYear = years[years.length - 1];
   populateSelectors();
+  // Ensure startup reflects real default state (not hardcoded HTML defaults).
+  const levelSelect = document.getElementById('levelSelect');
+  if (levelSelect) levelSelect.value = currentLevel;
+  applyViewConfig(currentView);
   renderAll();
 
   window.addEventListener('resize', debounce(() => {
@@ -167,6 +175,7 @@ function wireEvents() {
     renderAll();
     if (charts.choropleth) charts.choropleth.render(dashboardData);
     if (typeof birdChart !== 'undefined' && birdChart) renderBirdIntel();
+    if (reportPage?.refresh) reportPage.refresh();
   });
   toolbar.on('sidebarToggle', () => sidebar.toggleCollapse());
   toolbar.on('yearChange', (year) => {
@@ -175,14 +184,21 @@ function wireEvents() {
   });
   const resetBtn = document.getElementById('resetFiltersBtn');
   if (resetBtn) resetBtn.addEventListener('click', () => {
-    currentLevel = 'national';
-    currentRegion = 'RO';
-    document.getElementById('levelSelect').value = 'national';
-    updateRegionSelector('national');
+    // Restore exact startup defaults (view stays).
+    currentLevel = 'nuts2';
+    currentRegion = 'ALL';
+    currentYear = (dashboardData?.metadata?.coverage?.yearsList || CONFIG.YEARS).slice(-1)[0] || CONFIG.YEARS[CONFIG.YEARS.length - 1];
+    mapIndicatorByView[currentView] = (CONFIG.MAP_INDICATORS_BY_PAGE[currentView] || CONFIG.MAP_INDICATORS_BY_PAGE.overview).default;
+    currentIndicator = getIndicatorForView(currentView);
+
+    const levelSelect = document.getElementById('levelSelect');
+    if (levelSelect) levelSelect.value = currentLevel;
+    updateRegionSelector(currentLevel);
     const regionSelect = document.getElementById('regionSelect');
-    if (regionSelect) regionSelect.value = 'RO';
-    if (charts.choropleth) { charts.choropleth.setGeographicLevel('national'); charts.choropleth.setSelectedRegion(null); }
+    if (regionSelect) regionSelect.value = 'ALL';
+    if (charts.choropleth) { charts.choropleth.setGeographicLevel('nuts2'); charts.choropleth.setSelectedRegion(null); }
     toolbar.setYear(currentYear, { emit: false });
+    applyViewConfig(currentView);
     renderAll();
   });
 }
@@ -238,7 +254,10 @@ function getDefaultRegionForLevel(level) {
 async function initCharts() {
   charts.choropleth = new ChoroplethMap('choroplethMap');
   await charts.choropleth.init('/data/boundaries/romania-nuts2.geojson');
-  if (birdData) charts.choropleth.setBirdData(birdData);
+  if (birdData) {
+    charts.choropleth.setBirdData(birdData);
+    if (charts.correlation?.setBirdData) charts.correlation.setBirdData(birdData);
+  }
 
   charts.scatter = new ScatterPlot('scatterPlot');
   charts.multiLine = new MultiLineChart('multiLineChart');
@@ -248,14 +267,35 @@ async function initCharts() {
   charts.correlation = new CorrelationMatrix('correlationMatrix');
 }
 
+function initReportCharts() {
+  // Reuse existing chart components (no new chart code/types); render into report-embedded canvases.
+  charts.reportMultiLine = new MultiLineChart('reportMultiLineChart');
+  charts.reportHorizontalBar = new HorizontalBar('reportHorizontalBar');
+}
+
 function applyViewConfig(view) {
-  const config = VIEW_CONFIGS[view];
-  if (!config) return;
+  const isReport = view === 'report';
+  const config = VIEW_CONFIGS[view] || { title: 'Report', subtitle: 'Integrated investment brief and methodology' };
 
   const pageTitle = document.getElementById('pageTitle');
   const pageSubtitle = document.getElementById('pageSubtitle');
   if (pageTitle) pageTitle.textContent = config.title;
   if (pageSubtitle) pageSubtitle.textContent = config.subtitle;
+
+  const dashboardEls = ['kpiStrip', 'chartGrid'];
+  dashboardEls.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = isReport ? 'none' : ''; });
+  if (reportPage) { if (isReport) reportPage.show(); else reportPage.hide(); }
+
+  // Report view keeps existing dashboard state/filters; hide map indicator controls (not used).
+  const indicatorControl = document.getElementById('indicatorSelect')?.closest('.sidebar-section');
+  if (indicatorControl) indicatorControl.style.display = isReport ? 'none' : '';
+
+  if (isReport) {
+    // Build/reuse report-embedded charts (existing components) once DOM exists.
+    if (!charts.reportMultiLine || !charts.reportHorizontalBar) initReportCharts();
+    syncChartSubtitles(currentYear);
+    return;
+  }
 
   const indicator = getIndicatorForView(view);
   currentIndicator = indicator;
@@ -272,6 +312,8 @@ function applyViewConfig(view) {
   };
   const visible = new Set(pageCards[currentView] || pageCards.overview);
   document.querySelectorAll('.chart-card').forEach(card => {
+    // Do not touch report-embedded cards.
+    if (card.id === 'reportCardMultiLine' || card.id === 'reportCardHorizontalBar') return;
     card.style.display = visible.has(card.id) ? '' : 'none';
   });
   // Map is prominent on overview/biodiversity, compact (half) on tourism/investment.
@@ -287,63 +329,124 @@ function getIndicatorMeta(key) {
   return CONFIG.INDICATORS.find(i => i.key === key) || { key, label: key, unit: '', mapTitle: 'Regional Indicator Map', mapSubtitle: 'Indicator by region', legendTitle: key, format: v => v };
 }
 
+function levelLabel() {
+  return currentLevel === 'national' ? 'Romania (national)' : currentLevel === 'nuts2' ? 'NUTS 2 regions' : 'Counties (42)';
+}
+
+function selectedScopeLabel() {
+  if (currentLevel === 'county' && currentRegion && currentRegion !== 'ALL') {
+    const c = CONFIG.COUNTIES.find(x => x.code === currentRegion);
+    return c ? `County: ${c.name}` : `County: ${currentRegion}`;
+  }
+  if (currentLevel === 'nuts2' && currentRegion && currentRegion !== 'ALL') {
+    const r = CONFIG.NUTS2_REGIONS.find(x => x.code === currentRegion);
+    return r ? `Region: ${r.name}` : `Region: ${currentRegion}`;
+  }
+  return levelLabel();
+}
+
+function syncChartSubtitles(year) {
+  const years = (dashboardData?.metadata?.coverage?.yearsList) || CONFIG.YEARS;
+  const period = `${years[0]}–${years[years.length - 1]}`;
+  const scope = selectedScopeLabel();
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set('scatterSubtitle', `${scope} — biodiversity vs tourism (${year}). Selected county highlighted when in county view.`);
+  const countySel = currentLevel === 'county' && currentRegion && currentRegion !== 'ALL';
+  set('multiLineSubtitle', countySel
+    ? `Selected county vs Romania national — yearly arrivals (${period}), selected year ${year}.`
+    : `${scope} — yearly arrivals (${period}), selected year ${year}.`);
+  set('bubbleSubtitle', `${scope} — protected areas vs tourism, bubble size = biodiversity index (${year}).`);
+  set('heatmapSubtitle', `Overnight stays by NUTS 2 region and month — ${year} (mock data).`);
+  set('horizontalBarSubtitle', `${scope} — composite ecotourism potential score (EIPI, ${year}).`);
+  set('correlationSubtitle', `Indicator interdependencies — Pearson correlations across NUTS2-year observations (${period}, simulated mock data).`);
+}
+
 function syncMapHeader(indicatorKey, year) {
   const meta = getIndicatorMeta(indicatorKey);
-  const levelLabel = currentLevel === 'national' ? 'Romania (national)' : currentLevel === 'nuts2' ? 'NUTS 2 regions' : 'Counties (41 + Bucharest)';
+  const scope = levelLabel();
   const titleEl = document.getElementById('choroplethTitle');
   const subEl = document.getElementById('choroplethSubtitle');
   if (titleEl) titleEl.textContent = meta.mapTitle || meta.label;
   const availabilityNote = meta.mapAvailable === false ? ' (unavailable — no validated data)' : '';
   const levelNote = (meta.supportedLevels && !meta.supportedLevels.includes(currentLevel)) ? ' (NUTS2/national data only; county shows n/a)' : '';
-  if (subEl) subEl.textContent = `${levelLabel} — ${meta.mapSubtitle || meta.label} (${year})${availabilityNote}${levelNote}`;
+  if (subEl) subEl.textContent = `${scope} — ${meta.mapSubtitle || meta.label} (${year})${availabilityNote}${levelNote}`;
+  syncChartSubtitles(year);
 }
 
 function safeRender(name, fn) {
   try { fn(); } catch (e) { console.error('[render]', name, e); const c = charts[name]; if (c?.hideLoader) try{c.hideLoader();}catch(_){} }
 }
 
+function isCardVisible(id) {
+  const el = document.getElementById(id);
+  return !!(el && el.offsetParent !== null && getComputedStyle(el).display !== 'none');
+}
+
 function renderForYearChange(year) {
   // Year-only update: no loaders, no chart reinit, no boundary reload.
   currentYear = year;
   safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, year, currentView, getBirdKpis(birdData, year)));
-  syncMapHeader(currentIndicator || getIndicatorForView(currentView), year);
-  safeRender('choropleth', () => { charts.choropleth?.setYear(year); });
-  safeRender('scatter', () => { charts.scatter?.setYear(year); });
-  safeRender('multiLine', () => {
+  if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), year);
+  else syncChartSubtitles(year);
+  if (isCardVisible('cardChoropleth')) safeRender('choropleth', () => { charts.choropleth?.setYear(year); });
+  if (isCardVisible('cardScatter')) safeRender('scatter', () => { charts.scatter?.setView(currentLevel, currentRegion); charts.scatter?.setYear(year); });
+  if (isCardVisible('cardMultiLine')) safeRender('multiLine', () => {
     if (!charts.multiLine) return;
     const codes = (currentLevel === 'nuts2' && currentRegion && currentRegion !== 'ALL')
       ? [currentRegion] : CONFIG.NUTS2_REGIONS.map(r => r.code);
+    charts.multiLine.setView(currentLevel, currentRegion);
     charts.multiLine.setRegions(codes, { silent: true });
     charts.multiLine.setYear(year);
   });
-  safeRender('bubble', () => { charts.bubble?.setYear(year); });
-  safeRender('heatmap', () => { charts.heatmap?.setYear(year); });
-  safeRender('horizontalBar', () => { charts.horizontalBar?.setYear(year); });
-  safeRender('correlation', () => { charts.correlation?.setYear(year); });
-  safeRender('bird', () => { window.__ecoYear = year; renderBirdIntel(); });
+  if (isCardVisible('cardBubble')) safeRender('bubble', () => { charts.bubble?.setView(currentLevel, currentRegion); charts.bubble?.setYear(year); });
+  if (isCardVisible('cardHeatmap')) safeRender('heatmap', () => { charts.heatmap?.setYear(year); });
+  if (isCardVisible('cardHorizontalBar')) safeRender('horizontalBar', () => { charts.horizontalBar?.setView(currentLevel, currentRegion); charts.horizontalBar?.setYear(year); });
+  if (isCardVisible('cardCorrelation')) safeRender('correlation', () => { charts.correlation?.setYear(year); });
+  if (isCardVisible('cardBirdIntel')) safeRender('bird', () => { window.__ecoYear = year; renderBirdIntel(); });
+  // Report embeds (reuse existing components)
+  if (isCardVisible('reportCardMultiLine')) safeRender('reportMultiLine', () => {
+    if (!charts.reportMultiLine) return;
+    const codes = (currentLevel === 'nuts2' && currentRegion && currentRegion !== 'ALL') ? [currentRegion] : CONFIG.NUTS2_REGIONS.map(r => r.code);
+    charts.reportMultiLine.setView(currentLevel, currentRegion); charts.reportMultiLine.setRegions(codes, { silent: true }); charts.reportMultiLine.setYear(year);
+  });
+  if (isCardVisible('reportCardHorizontalBar')) safeRender('reportHorizontalBar', () => { if (!charts.reportHorizontalBar) return; charts.reportHorizontalBar.setView(currentLevel, currentRegion); charts.reportHorizontalBar.setYear(year); });
 }
 
 function renderAll() {
   // Full render (view/level/region/filter change): no blanket loader flash; charts update in place.
+  // Only render charts whose cards are currently visible to avoid 0-size canvas initialization.
   const birdKpis = getBirdKpis(birdData, currentYear);
   safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, currentYear, currentView, birdKpis));
 
-  syncMapHeader(currentIndicator || getIndicatorForView(currentView), currentYear);
-  safeRender('choropleth', () => { if (charts.choropleth) { charts.choropleth.setYear(currentYear); charts.choropleth.render(dashboardData); } });
-  safeRender('scatter', () => { if (charts.scatter) { charts.scatter.setYear(currentYear); charts.scatter.render(dashboardData); } });
-  safeRender('multiLine', () => {
+  if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), currentYear);
+  else syncChartSubtitles(currentYear);
+  if (isCardVisible('cardChoropleth')) safeRender('choropleth', () => { if (charts.choropleth) { charts.choropleth.setYear(currentYear); charts.choropleth.render(dashboardData); } });
+  if (isCardVisible('cardScatter')) safeRender('scatter', () => { if (charts.scatter) { charts.scatter.setYear(currentYear); charts.scatter.setView(currentLevel, currentRegion); charts.scatter.render(dashboardData); } });
+  if (isCardVisible('cardMultiLine')) safeRender('multiLine', () => {
     if (!charts.multiLine) return;
     const codes = (currentLevel === 'nuts2' && currentRegion && currentRegion !== 'ALL')
       ? [currentRegion] : CONFIG.NUTS2_REGIONS.map(r => r.code);
+    charts.multiLine.setView(currentLevel, currentRegion);
     charts.multiLine.setRegions(codes, { silent: true });
     charts.multiLine.setYear(currentYear);
     charts.multiLine.render(dashboardData);
   });
-  safeRender('bubble', () => { if (charts.bubble) { charts.bubble.setYear(currentYear); charts.bubble.render(dashboardData); } });
-  safeRender('heatmap', () => { if (charts.heatmap) { charts.heatmap.setRegion(currentLevel, currentRegion, { silent: true }); charts.heatmap.setYear(currentYear); charts.heatmap.render(dashboardData); } });
-  safeRender('horizontalBar', () => { if (charts.horizontalBar) { charts.horizontalBar.setYear(currentYear); charts.horizontalBar.render(dashboardData); } });
-  safeRender('correlation', () => { if (charts.correlation) { charts.correlation.setRegion(currentLevel, currentRegion, { silent: true }); charts.correlation.setYear(currentYear); charts.correlation.render(dashboardData); } });
-  safeRender('bird', () => renderBirdIntel());
+  if (isCardVisible('cardBubble')) safeRender('bubble', () => { if (charts.bubble) { charts.bubble.setYear(currentYear); charts.bubble.setView(currentLevel, currentRegion); charts.bubble.render(dashboardData); } });
+  if (isCardVisible('cardHeatmap')) safeRender('heatmap', () => { if (charts.heatmap) { charts.heatmap.setRegion(currentLevel, currentRegion, { silent: true }); charts.heatmap.setYear(currentYear); charts.heatmap.render(dashboardData); } });
+  if (isCardVisible('cardHorizontalBar')) safeRender('horizontalBar', () => { if (charts.horizontalBar) { charts.horizontalBar.setYear(currentYear); charts.horizontalBar.setView(currentLevel, currentRegion); charts.horizontalBar.render(dashboardData); } });
+  if (isCardVisible('cardCorrelation')) safeRender('correlation', () => { if (charts.correlation) { charts.correlation.setRegion(currentLevel, currentRegion, { silent: true }); charts.correlation.setYear(currentYear); charts.correlation.render(dashboardData); } });
+  if (isCardVisible('cardBirdIntel')) safeRender('bird', () => renderBirdIntel());
+
+  // Report embeds (reuse existing components)
+  if (isCardVisible('reportCardMultiLine')) safeRender('reportMultiLine', () => {
+    if (!charts.reportMultiLine) return;
+    const codes = (currentLevel === 'nuts2' && currentRegion && currentRegion !== 'ALL') ? [currentRegion] : CONFIG.NUTS2_REGIONS.map(r => r.code);
+    charts.reportMultiLine.setView(currentLevel, currentRegion); charts.reportMultiLine.setRegions(codes, { silent: true }); charts.reportMultiLine.setYear(currentYear); charts.reportMultiLine.render(dashboardData);
+  });
+  if (isCardVisible('reportCardHorizontalBar')) safeRender('reportHorizontalBar', () => {
+    if (!charts.reportHorizontalBar) return;
+    charts.reportHorizontalBar.setView(currentLevel, currentRegion); charts.reportHorizontalBar.setYear(currentYear); charts.reportHorizontalBar.render(dashboardData);
+  });
 }
 
 function exportDashboard() {

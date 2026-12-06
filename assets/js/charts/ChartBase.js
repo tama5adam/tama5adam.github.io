@@ -44,6 +44,13 @@ export class ChartBase {
     try {
       this.options = { ...makeChartDefaults(), ...(this.extraOptions || {}) };
       const chartData = this.buildData(data);
+      if (chartData && chartData.emptyMessage) {
+        if (this.chart) { this.chart.destroy(); this.chart = null; }
+        this.showEmptyState(chartData.emptyMessage);
+        this.hideLoader();
+        return;
+      }
+      this.clearEmptyState();
       const config = this.getChartConfig(chartData);
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const duration = (!animate || reduceMotion) ? 0 : 800;
@@ -99,6 +106,28 @@ export class ChartBase {
   hideLoader() {
     const loader = document.getElementById(`${this.canvasId}-loader`);
     if (loader) loader.classList.add('hidden');
+  }
+
+  showEmptyState(message) {
+    const canvas = this.canvas;
+    const container = canvas?.parentElement;
+    if (!container) return;
+    let el = container.querySelector('.chart-empty-state');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'chart-empty-state';
+      el.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--text-muted);font-size:13px;line-height:1.5;';
+      container.appendChild(el);
+    }
+    el.textContent = message;
+    el.style.display = 'flex';
+  }
+
+  clearEmptyState() {
+    const canvas = this.canvas;
+    const container = canvas?.parentElement;
+    const el = container?.querySelector('.chart-empty-state');
+    if (el) el.style.display = 'none';
   }
 
   update(data) {
