@@ -1,0 +1,433 @@
+region_code,region_name,geo_level,year,month,month_num,overnight_stays,unit,source,dataset,extraction_date
+RO11,Nord-Vest,nuts2,2022,M01,1,168995,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M02,2,153283,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M03,3,172753,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M04,4,210765,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M05,5,286881,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M06,6,351481,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M07,7,436361,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M08,8,497919,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M09,9,331989,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M10,10,330519,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M11,11,271702,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2022,M12,12,230114,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M01,1,200279,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M02,2,206967,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M03,3,221828,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M04,4,262837,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M05,5,293959,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M06,6,353771,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M07,7,448806,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M08,8,508564,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M09,9,344150,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M10,10,312617,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M11,11,273437,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2023,M12,12,237643,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M01,1,194112,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M02,2,222875,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M03,3,218439,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M04,4,238565,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M05,5,304005,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M06,6,358106,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M07,7,456750,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M08,8,521594,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M09,9,354614,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M10,10,343489,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M11,11,281534,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2024,M12,12,247191,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M01,1,219366,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M02,2,213550,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M03,3,212057,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M04,4,236671,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M05,5,318003,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M06,6,356204,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M07,7,427083,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M08,8,480636,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M09,9,343924,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M10,10,302212,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M11,11,263411,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO11,Nord-Vest,nuts2,2025,M12,12,235628,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M01,1,380010,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M02,2,345420,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M03,3,303225,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M04,4,357604,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M05,5,427654,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M06,6,514507,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M07,7,684970,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M08,8,788042,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M09,9,520201,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M10,10,533791,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M11,11,426649,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2022,M12,12,454566,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M01,1,407979,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M02,2,456293,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M03,3,352281,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M04,4,418596,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M05,5,474582,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M06,6,556515,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M07,7,724028,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M08,8,849238,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M09,9,579376,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M10,10,535045,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M11,11,472159,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2023,M12,12,468754,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M01,1,384949,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M02,2,445934,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M03,3,377476,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M04,4,391966,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M05,5,493225,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M06,6,530176,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M07,7,707214,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M08,8,806463,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M09,9,567494,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M10,10,548367,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M11,11,447208,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2024,M12,12,478877,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M01,1,461325,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M02,2,420250,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M03,3,342489,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M04,4,387076,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M05,5,496383,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M06,6,512499,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M07,7,668626,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M08,8,773897,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M09,9,530892,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M10,10,531542,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M11,11,418299,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO12,Centru,nuts2,2025,M12,12,453502,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M01,1,133188,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M02,2,127613,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M03,3,158856,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M04,4,178224,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M05,5,207054,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M06,6,263920,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M07,7,330929,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M08,8,373932,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M09,9,254945,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M10,10,262911,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M11,11,192580,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2022,M12,12,208144,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M01,1,163941,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M02,2,156961,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M03,3,160595,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M04,4,193741,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M05,5,217525,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M06,6,260103,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M07,7,332032,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M08,8,396976,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M09,9,276186,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M10,10,256139,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M11,11,196277,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2023,M12,12,203085,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M01,1,155709,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M02,2,154975,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M03,3,160774,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M04,4,179859,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M05,5,227172,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M06,6,257333,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M07,7,343871,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M08,8,413028,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M09,9,258778,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M10,10,262906,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M11,11,199272,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2024,M12,12,201207,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M01,1,167089,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M02,2,162627,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M03,3,149347,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M04,4,199742,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M05,5,251461,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M06,6,243743,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M07,7,329040,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M08,8,363745,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M09,9,238887,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M10,10,234715,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M11,11,173205,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO21,Nord-Est,nuts2,2025,M12,12,184058,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M01,1,64634,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M02,2,81736,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M03,3,95509,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M04,4,121082,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M05,5,179390,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M06,6,575025,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M07,7,1591082,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M08,8,2013046,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M09,9,509649,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M10,10,152813,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M11,11,116797,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2022,M12,12,84780,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M01,1,81078,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M02,2,78969,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M03,3,95725,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M04,4,143188,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M05,5,180672,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M06,6,666300,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M07,7,1780520,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M08,8,2111725,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M09,9,620476,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M10,10,157515,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M11,11,122551,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2023,M12,12,101125,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M01,1,77395,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M02,2,99971,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M03,3,109860,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M04,4,134691,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M05,5,208388,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M06,6,687459,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M07,7,2025292,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M08,8,2353698,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M09,9,542337,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M10,10,170711,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M11,11,133576,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2024,M12,12,94955,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M01,1,88584,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M02,2,97346,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M03,3,112146,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M04,4,128166,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M05,5,234464,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M06,6,769410,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M07,7,1974330,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M08,8,2324454,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M09,9,554020,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M10,10,164885,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M11,11,126140,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO22,Sud-Est,nuts2,2025,M12,12,88604,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M01,1,120873,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M02,2,113229,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M03,3,104072,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M04,4,120673,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M05,5,136758,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M06,6,174044,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M07,7,243794,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M08,8,285585,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M09,9,194894,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M10,10,186996,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M11,11,146919,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2022,M12,12,149270,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M01,1,139345,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M02,2,155556,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M03,3,139290,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M04,4,154379,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M05,5,182435,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M06,6,208867,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M07,7,242205,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M08,8,280122,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M09,9,215699,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M10,10,198309,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M11,11,173245,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2023,M12,12,153182,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M01,1,143992,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M02,2,163383,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M03,3,140695,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M04,4,145409,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M05,5,184654,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M06,6,221572,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M07,7,285511,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M08,8,317591,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M09,9,223709,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M10,10,193809,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M11,11,182519,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2024,M12,12,170265,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M01,1,156484,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M02,2,131253,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M03,3,147261,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M04,4,151978,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M05,5,157843,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M06,6,170881,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M07,7,233102,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M08,8,248623,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M09,9,192482,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M10,10,180578,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M11,11,143117,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO31,Sud-Muntenia,nuts2,2025,M12,12,132169,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M01,1,145036,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M02,2,183129,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M03,3,291296,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M04,4,251108,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M05,5,323135,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M06,6,308779,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M07,7,319362,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M08,8,321511,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M09,9,346539,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M10,10,363797,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M11,11,333889,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2022,M12,12,322012,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M01,1,275931,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M02,2,275147,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M03,3,333944,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M04,4,299325,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M05,5,356143,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M06,6,340176,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M07,7,332214,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M08,8,322667,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M09,9,360912,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M10,10,368840,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M11,11,328297,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2023,M12,12,309251,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M01,1,262530,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M02,2,301742,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M03,3,348375,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M04,4,349854,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M05,5,371339,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M06,6,372319,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M07,7,351227,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M08,8,353168,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M09,9,390785,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M10,10,410225,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M11,11,371582,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2024,M12,12,335644,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M01,1,282387,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M02,2,305469,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M03,3,357682,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M04,4,337110,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M05,5,408335,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M06,6,376697,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M07,7,351218,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M08,8,371700,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M09,9,417323,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M10,10,459256,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M11,11,400905,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO32,București-Ilfov,nuts2,2025,M12,12,390836,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M01,1,104788,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M02,2,81997,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M03,3,86472,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M04,4,108810,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M05,5,140642,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M06,6,187307,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M07,7,244331,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M08,8,287402,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M09,9,206001,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M10,10,171926,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M11,11,132393,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2022,M12,12,127916,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M01,1,116416,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M02,2,114163,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M03,3,106098,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M04,4,122886,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M05,5,146291,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M06,6,207390,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M07,7,281846,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M08,8,316262,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M09,9,227716,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M10,10,197965,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M11,11,171085,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2023,M12,12,150648,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M01,1,126691,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M02,2,132694,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M03,3,127316,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M04,4,126313,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M05,5,165174,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M06,6,218963,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M07,7,268057,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M08,8,316869,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M09,9,225094,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M10,10,209957,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M11,11,177074,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2024,M12,12,159704,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M01,1,136746,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M02,2,133178,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M03,3,131857,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M04,4,138063,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M05,5,190358,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M06,6,211188,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M07,7,262059,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M08,8,298255,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M09,9,229987,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M10,10,204379,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M11,11,173483,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO41,Sud-Vest Oltenia,nuts2,2025,M12,12,132103,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M01,1,82741,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M02,2,87754,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M03,3,90553,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M04,4,105470,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M05,5,125970,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M06,6,167352,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M07,7,216968,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M08,8,224801,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M09,9,191454,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M10,10,183663,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M11,11,150460,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2022,M12,12,128363,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M01,1,103713,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M02,2,104891,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M03,3,114207,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M04,4,131165,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M05,5,159813,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M06,6,186528,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M07,7,226097,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M08,8,255690,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M09,9,211827,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M10,10,195945,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M11,11,152063,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2023,M12,12,111733,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M01,1,95853,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M02,2,108088,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M03,3,118017,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M04,4,131308,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M05,5,161972,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M06,6,184364,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M07,7,221827,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M08,8,263798,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M09,9,214805,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M10,10,183627,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M11,11,155541,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2024,M12,12,132208,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M01,1,111823,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M02,2,111340,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M03,3,121502,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M04,4,136844,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M05,5,198930,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M06,6,195570,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M07,7,221764,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M08,8,256111,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M09,9,202278,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M10,10,184779,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M11,11,141763,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO42,Vest,nuts2,2025,M12,12,124814,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M01,1,1200265,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M02,2,1174161,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M03,3,1302736,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M04,4,1453736,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M05,5,1827484,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M06,6,2542415,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M07,7,4067797,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M08,8,4792238,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M09,9,2555672,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M10,10,2186416,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M11,11,1771389,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2022,M12,12,1705165,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M01,1,1488682,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M02,2,1548947,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M03,3,1523968,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M04,4,1726117,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M05,5,2011420,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M06,6,2779650,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M07,7,4367748,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M08,8,5041244,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M09,9,2836342,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M10,10,2222375,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M11,11,1889114,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2023,M12,12,1735421,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M01,1,1441231,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M02,2,1629662,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M03,3,1600952,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M04,4,1697965,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M05,5,2115929,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M06,6,2830292,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M07,7,4659749,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M08,8,5346209,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M09,9,2777616,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M10,10,2323091,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M11,11,1948306,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2024,M12,12,1820051,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M01,1,1623804,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M02,2,1575013,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M03,3,1574341,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M04,4,1715650,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M05,5,2255777,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M06,6,2836192,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M07,7,4467222,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M08,8,5117421,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M09,9,2709793,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M10,10,2262346,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M11,11,1840323,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
+RO,Romania,national,2025,M12,12,1741714,NR,Eurostat,tour_occ_nin2m,2026-12-06T17:54:16.958506+00:00
