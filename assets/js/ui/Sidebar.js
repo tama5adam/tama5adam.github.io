@@ -34,8 +34,8 @@ export class Sidebar {
     const overlay = document.createElement('div');
     overlay.id = 'sidebarOverlay';
     overlay.style.cssText = `
-      position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.3); z-index: 40; display: none;
+      position: fixed; top: var(--toolbar-height, 56px); left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.32); z-index: 40; display: none;
     `;
     overlay.addEventListener('click', () => this.closeMobile());
     document.body.appendChild(overlay);
@@ -48,7 +48,12 @@ export class Sidebar {
         const view = item.dataset.view;
         this.setView(view);
         this.emit('viewChange', view);
+        if (window.innerWidth < 1024) this.closeMobile();
       });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.mobileOpen) this.closeMobile();
     });
   }
 
@@ -88,15 +93,26 @@ export class Sidebar {
   toggleMobile() {
     this.mobileOpen = !this.mobileOpen;
     this.element.classList.toggle('open', this.mobileOpen);
-    document.getElementById('sidebarOverlay').style.display = this.mobileOpen ? 'block' : 'none';
+    const overlay = document.getElementById('sidebarOverlay');
+    if (overlay) overlay.style.display = this.mobileOpen ? 'block' : 'none';
     document.body.style.overflow = this.mobileOpen ? 'hidden' : '';
+    this._notifyLayoutChange();
   }
 
   closeMobile() {
+    if (!this.mobileOpen) return;
     this.mobileOpen = false;
     this.element.classList.remove('open');
-    document.getElementById('sidebarOverlay').style.display = 'none';
+    const overlay = document.getElementById('sidebarOverlay');
+    if (overlay) overlay.style.display = 'none';
     document.body.style.overflow = '';
+    this._notifyLayoutChange();
+  }
+
+  _notifyLayoutChange() {
+    // Leaflet needs a size invalidation after drawer/overlay layout changes.
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 220);
   }
 
   updateYearOptions(years) {

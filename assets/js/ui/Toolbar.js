@@ -19,6 +19,7 @@ export class Toolbar {
     this.bindThemeToggle();
     this.bindSidebarToggle();
     this.bindYearSlider();
+    this.bindFiltersToggle();
   }
 
   bindRegionSelector() {
@@ -71,8 +72,30 @@ export class Toolbar {
   bindSidebarToggle() {
     const btn = this.element.querySelector('#sidebarToggle');
     if (btn) {
-      btn.addEventListener('click', () => this.emit('sidebarToggle'));
+      btn.addEventListener('click', (e) => { e.preventDefault(); this.emit('sidebarToggle'); });
     }
+  }
+
+  bindFiltersToggle() {
+    const btn = this.element.querySelector('#filtersToggle');
+    const panel = this.element.querySelector('#toolbarFilters');
+    if (!btn || !panel) return;
+    const setOpen = (open) => {
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide filters' : 'Filters';
+    };
+    btn.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    // Default: collapsed on small screens, visible on larger.
+    const sync = () => {
+      if (window.innerWidth > 1023) {
+        panel.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Filters';
+      }
+    };
+    window.addEventListener('resize', sync);
+    sync();
   }
 
   bindYearSlider() {

@@ -53,8 +53,10 @@ export class ReportPage {
         const id = a.getAttribute('data-toc-id');
         const target = this.body.querySelector(`[data-report-section="${id}"]`);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this._setTocOpen(false);
       });
     });
+    this._setupTocToggle();
 
     this._built = true;
     this._bindScrollSpy();
@@ -77,6 +79,33 @@ export class ReportPage {
         </article>
         <figcaption>Live chart embed (simulated/mock data). Values follow current dashboard filters.</figcaption>
       </figure>`;
+  }
+
+  _setupTocToggle() {
+    const tocWrap = this.root?.querySelector('.report-toc');
+    const inner = this.root?.querySelector('.report-toc-inner');
+    if (!tocWrap || !inner || inner.querySelector('.report-toc-toggle')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'report-toc-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'reportToc');
+    btn.innerHTML = '<span>Contents</span><span aria-hidden="true">▾</span>';
+    btn.addEventListener('click', () => {
+      const open = !tocWrap.classList.contains('open');
+      this._setTocOpen(open);
+    });
+    const label = inner.querySelector('.report-toc-label');
+    if (label) label.insertAdjacentElement('afterend', btn);
+    else inner.prepend(btn);
+  }
+
+  _setTocOpen(open) {
+    const tocWrap = this.root?.querySelector('.report-toc');
+    const btn = this.root?.querySelector('.report-toc-toggle');
+    if (!tocWrap) return;
+    tocWrap.classList.toggle('open', !!open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   _bindScrollSpy() {
