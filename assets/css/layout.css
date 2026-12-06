@@ -40,10 +40,11 @@ body {
   text-decoration: none;
 }
 .toolbar-divider { width: 1px; height: 24px; background: var(--border-light); flex: 0 0 auto; }
-.toolbar-filters { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; }
+.toolbar-filters { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; flex-wrap: nowrap; }
 .toolbar-field { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); min-width: 0; }
 .toolbar-field-label { white-space: nowrap; }
 .filters-toggle { display: none; }
+.toolbar-btn.filters-toggle { display: none; }
 .toolbar-select {
   background: var(--offwhite);
   border: 1px solid var(--border-light);
@@ -74,6 +75,7 @@ body {
 .toolbar-btn:hover { background: var(--offwhite); border-color: var(--sage); color: var(--forest); }
 .toolbar-btn.primary { background: var(--forest); border-color: var(--forest); color: var(--offwhite); }
 .toolbar-btn.primary:hover { background: var(--forest-dark); }
+.toolbar-btn.filters-toggle { display: none; }
 .sidebar-toggle-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
 .sidebar {
@@ -192,7 +194,7 @@ body {
 
 .chart-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   flex: 1;
   min-height: 0;
@@ -204,6 +206,7 @@ body {
   border: 1px solid var(--border-light);
   display: flex; flex-direction: column;
   min-height: 420px;
+  min-width: 0;
 }
 .chart-card.full-width { grid-column: 1 / -1; }
 .chart-header {
@@ -253,9 +256,9 @@ body {
 .footer a:hover { color: var(--offwhite); }
 
 @media (max-width: 1399px) {
-  .chart-grid { grid-template-columns: 1fr; }
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
   .chart-card.full-width { grid-column: auto; }
-  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1023px) {
   .app-body { grid-template-columns: minmax(0, 1fr); }
@@ -273,13 +276,15 @@ body {
   .toolbar-left { gap: 8px; min-width: 0; flex-wrap: wrap; width: 100%; }
   .toolbar-right { gap: 8px; min-width: 0; flex-wrap: wrap; justify-content: flex-end; width: 100%; }
   .toolbar-select { min-width: 0; width: 100%; max-width: none; }
-  .filters-toggle { display: inline-flex; }
+  .toolbar-btn.filters-toggle { display: inline-flex; }
   .toolbar-filters { display: none; width: 100%; order: 10; padding-top: 4px; }
   .toolbar-filters.open { display: flex; }
   .toolbar-field { flex: 1 1 220px; }
   .toolbar-field .toolbar-select { width: 100%; }
 }
 @media (max-width: 767px) {
+  html { font-size: 16px; }
+  body { font-size: 16px; }
   .page-title { font-size: 22px; }
   .chart-card { min-height: 320px; }
   .chart-canvas { min-height: 260px; }

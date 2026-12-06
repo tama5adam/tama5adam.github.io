@@ -52,17 +52,17 @@ export class KPIStrip {
       arrivals: { label: 'Tourist Arrivals', value: regionData.totalArrivals, format: formatCompact, delta: prevData ? ((regionData.totalArrivals / prevData.totalArrivals) - 1) * 100 : null, deltaLabel: 'YoY' },
       overnight: { label: 'Overnight Stays', value: regionData.totalOvernightStays, format: formatCompact, delta: prevData ? ((regionData.totalOvernightStays / prevData.totalOvernightStays) - 1) * 100 : null, deltaLabel: 'YoY' },
       occupancy: { label: 'Avg Occupancy', value: regionData.avgOccupancy, format: v => v.toFixed(1) + '%', delta: prevData ? regionData.avgOccupancy - prevData.avgOccupancy : null, deltaLabel: 'pp' },
-      biodiversity: { label: 'Biodiversity Index', value: regionData.biodiversityIndex, format: v => v.toFixed(1), delta: prevData ? regionData.biodiversityIndex - prevData.biodiversityIndex : null, deltaLabel: 'pts' },
-      species: { label: 'Total Bird Species Recorded', value: birdKpis?.totalSpecies ?? '—', format: v => typeof v==='number'? formatCompact(v):v, delta: null, deltaLabel: '' },
-      observations: { label: 'Total Bird Observations', value: birdKpis?.totalObservations ?? '—', format: v => typeof v==='number'? formatCompact(v):v, delta: null, deltaLabel: '' },
-      topSpecies: { label: 'Most Frequently Recorded Species', value: birdKpis?.topSpecies ?? '—', format: v => v, delta: null, deltaLabel: '' },
-      regionsBird: { label: 'Regions with Bird Observations', value: birdKpis?.regionsWithObservations ?? '—', format: v => typeof v==='number'? String(v):v, delta: null, deltaLabel: '' },
+      biodiversity: { label: 'Biodiversity Index', value: regionData.biodiversityIndex, format: v => v.toFixed(1), delta: prevData ? regionData.biodiversityIndex - prevData.biodiversityIndex : null, deltaLabel: 'pts', note: 'derived from simulated bird richness + protected area' },
+      species: { label: 'Total Bird Species Recorded', value: birdKpis?.totalSpecies ?? null, format: v => (v == null ? 'n/a' : (typeof v==='number'? formatCompact(v):v)), delta: null, deltaLabel: '' },
+      observations: { label: 'Total Bird Observations', value: birdKpis?.totalObservations ?? null, format: v => (v == null ? 'n/a' : (typeof v==='number'? formatCompact(v):v)), delta: null, deltaLabel: '' },
+      topSpecies: { label: 'Most Frequently Recorded Species', value: birdKpis?.topSpecies ?? 'n/a', format: v => (v == null || v === '' ? 'n/a' : v), delta: null, deltaLabel: '' },
+      regionsBird: { label: 'Regions with Bird Observations', value: birdKpis?.regionsWithObservations ?? null, format: v => (v == null ? 'n/a' : (typeof v==='number'? String(v):v)), delta: null, deltaLabel: '' },
       protected: { label: 'Protected Area Share', value: regionData.protectedAreaPct, format: v => v.toFixed(1) + '%', delta: null, deltaLabel: '' },
       capacity: { label: 'Accommodation Capacity', value: regionData.accommodationCapacity || Math.round(regionData.totalArrivals*0.1), format: formatCompact, delta: null, deltaLabel: '' },
       stay: { label: 'Avg Stay (nights)', value: regionData.avgStayDuration || 2.5, format: v => v.toFixed(1), delta: null, deltaLabel: '' },
       eipi: { label: 'EIPI Score', value: eipiEntry?.score ?? null, format: v => v == null ? 'n/a' : v.toFixed(1), delta: null, deltaLabel: '' },
       topRegion: { label: 'Top Investment Region', value: topEipi?.name ?? '—', format: v => v ?? '—', delta: null, deltaLabel: '' },
-      biodiversityPotential: { label: 'Biodiversity Potential', value: regionData.biodiversityIndex, format: v => v.toFixed(1), delta: null, deltaLabel: '' },
+      biodiversityPotential: { label: 'Biodiversity Potential (BBI)', value: regionData.biodiversityIndex, format: v => v == null ? 'n/a' : v.toFixed(1), delta: null, deltaLabel: '' },
       conservation: { label: 'Conservation Value', value: regionData.protectedAreaPct, format: v => v.toFixed(1) + '%', delta: null, deltaLabel: '' }
     };
     this.kpis = set.map(k => kpiDefs[k]);

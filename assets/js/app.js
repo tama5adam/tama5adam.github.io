@@ -355,7 +355,7 @@ function syncChartSubtitles(year) {
   set('multiLineSubtitle', countySel
     ? `Selected county vs Romania national — yearly arrivals (${period}), selected year ${year}.`
     : `${scope} — yearly arrivals (${period}), selected year ${year}.`);
-  set('bubbleSubtitle', `${scope} — protected areas vs tourism, bubble size = biodiversity index (${year}).`);
+  set('bubbleSubtitle', `${scope} — protected areas vs tourism, bubble size = BBI (${year}). BBI unavailable at county level.`);
   set('heatmapSubtitle', `Overnight stays by NUTS 2 region and month — ${year} (mock data).`);
   set('horizontalBarSubtitle', `${scope} — composite ecotourism potential score (EIPI, ${year}).`);
   set('correlationSubtitle', `Indicator interdependencies — Pearson correlations across NUTS2-year observations (${period}, simulated mock data).`);
@@ -385,7 +385,7 @@ function isCardVisible(id) {
 function renderForYearChange(year) {
   // Year-only update: no loaders, no chart reinit, no boundary reload.
   currentYear = year;
-  safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, year, currentView, getBirdKpis(birdData, year)));
+  safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, year, currentView, getBirdKpis(birdData, year, currentLevel, currentRegion)));
   if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), year);
   else syncChartSubtitles(year);
   if (isCardVisible('cardChoropleth')) safeRender('choropleth', () => { charts.choropleth?.setYear(year); });
@@ -415,7 +415,7 @@ function renderForYearChange(year) {
 function renderAll() {
   // Full render (view/level/region/filter change): no blanket loader flash; charts update in place.
   // Only render charts whose cards are currently visible to avoid 0-size canvas initialization.
-  const birdKpis = getBirdKpis(birdData, currentYear);
+  const birdKpis = getBirdKpis(birdData, currentYear, currentLevel, currentRegion);
   safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, currentYear, currentView, birdKpis));
 
   if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), currentYear);
@@ -476,50 +476,75 @@ let selectedBird = null;
 function renderBirdIntel() {
   const list = document.getElementById('birdSpeciesList');
   const detail = document.getElementById('birdSpeciesDetail');
+  const note = document.getElementById('birdDataNote');
   if (!list || !birdData) return;
   if (!selectedBird) selectedBird = birdData.species[0]?.id || null;
   const year = currentYear;
   const region = (currentLevel === 'nuts2' && currentRegion !== 'ALL') ? currentRegion : 'national';
-  const kpis = getBirdKpis(birdData, year);
+  const kpis = getBirdKpis(birdData, year, currentLevel, currentRegion);
   const totals = kpis.speciesTotals || {};
+  const isCounty = currentLevel === 'county';
+
+  if (note) {
+    note.textContent = isCounty
+      ? 'County-level bird observations are not available in the simulated dataset (NUTS2 only). Showing n/a for county selection; national/NUTS2 values are not used as a county substitute.'
+      : 'Simulated bird observation records (demo only; not GBIF). Observations ≠ population size.';
+  }
+
   list.innerHTML = birdData.species.map(sp => {
     const active = sp.id === selectedBird;
+    const obsVal = isCounty ? null : (totals[sp.id] ?? 0);
+    const obsLabel = obsVal == null ? 'n/a' : `${Number(obsVal).toLocaleString()} obs. (${year})`;
+    const img = `<img src="${sp.photo}" alt="${sp.common}" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:44px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#E8E4D8"><div style="display:none;width:44px;height:44px;border-radius:6px;flex-shrink:0;background:#E8E4D8;color:#5A6A62;align-items:center;justify-content:center;font-size:9px;text-align:center;padding:2px;">No photo</div>`;
     return `<button data-bird="${sp.id}" style="display:flex;gap:10px;align-items:center;padding:8px;border:1px solid ${active?'var(--forest)':'var(--border-light)'};background:${active?'color-mix(in srgb, var(--sage) 18%, var(--white))':'var(--white)'};border-radius:8px;cursor:pointer;text-align:left">
-      <img src="${sp.photo}" alt="${sp.common}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0">
-      <div><div style="font-size:13px;color:var(--text-primary);font-weight:600">${sp.common}</div><div style="font-size:11px;color:var(--text-muted);font-style:italic">${sp.scientific}</div><div style="font-size:11px;color:var(--text-muted)">${(totals[sp.id]||0).toLocaleString()} obs. (${year})</div></div>
+      ${img}
+      <div><div style="font-size:13px;color:var(--text-primary);font-weight:600">${sp.common}</div><div style="font-size:11px;color:var(--text-muted);font-style:italic">${sp.scientific}</div><div style="font-size:11px;color:var(--text-muted)">${obsLabel}</div></div>
     </button>`;
   }).join('');
   list.querySelectorAll('[data-bird]').forEach(btn => btn.addEventListener('click', () => { selectedBird = btn.dataset.bird; renderBirdIntel(); }));
 
   const sp = birdData.species.find(s=>s.id===selectedBird) || birdData.species[0];
-  const months = getSpeciesMonthly(birdData, year, region, sp.id);
+  const monthly = getSpeciesMonthly(birdData, year, region, sp.id, currentLevel);
+  const months = Array.isArray(monthly) ? monthly : (monthly.months || CONFIG.MONTHS.map(()=>null));
+  const unavailable = isCounty || (monthly && monthly.unavailable);
   if (detail) {
-    const regionLabel = region === 'national' ? 'Romania (all NUTS2)' : (CONFIG.NUTS2_REGIONS.find(r=>r.code===region)?.name || region);
-    detail.innerHTML = `<div style="display:flex;gap:16px;align-items:flex-start;margin-top:8px;"><img src="${sp.photo}" alt="${sp.common}" style="width:120px;height:90px;object-fit:cover;border-radius:8px"><div><div style="font-weight:600;color:var(--text-primary)">${sp.common} <span style="font-weight:400;color:var(--text-muted);font-style:italic">(${sp.scientific})</span></div><div style="margin-top:4px;color:var(--text-secondary)">Recorded observations (${year}, ${regionLabel}): <strong>${months.reduce((a,b)=>a+b,0).toLocaleString()}</strong></div><div style="margin-top:4px;font-size:12px;color:var(--text-muted)">Simulated demo data. Recorded observations do not equal actual population size or migration volume.</div></div></div>`;
+    const regionLabel = isCounty
+      ? ((CONFIG.COUNTIES.find(c=>c.code===currentRegion)?.name) || 'Selected county')
+      : (region === 'national' ? 'Romania (all NUTS2)' : (CONFIG.NUTS2_REGIONS.find(r=>r.code===region)?.name || region));
+    const total = unavailable ? null : months.reduce((a,b)=>a+(Number(b)||0),0);
+    const totalLabel = total == null ? 'n/a' : total.toLocaleString();
+    const credit = sp.credit ? `<div style="margin-top:6px;font-size:11px;color:var(--text-muted)">Photo: ${sp.credit}${sp.source ? ` · <a href="${sp.source}" target="_blank" rel="noopener" style="color:inherit">source</a>` : ''}</div>` : '';
+    const img = `<div style="width:120px;flex-shrink:0"><img src="${sp.photo}" alt="${sp.common}" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:120px;height:90px;object-fit:cover;border-radius:8px;background:#E8E4D8;display:block"><div style="display:none;width:120px;height:90px;border-radius:8px;background:#E8E4D8;color:#5A6A62;align-items:center;justify-content:center;font-size:11px;text-align:center;padding:6px;">Photo unavailable</div></div>`;
+    detail.innerHTML = `<div style="display:flex;gap:16px;align-items:flex-start;margin-top:8px;">${img}<div><div style="font-weight:600;color:var(--text-primary)">${sp.common} <span style="font-weight:400;color:var(--text-muted);font-style:italic">(${sp.scientific})</span></div><div style="margin-top:4px;color:var(--text-secondary)">Recorded observations (${year}, ${regionLabel}): <strong>${totalLabel}</strong></div><div style="margin-top:4px;font-size:12px;color:var(--text-muted)">${unavailable ? 'County-level bird observations are not available (simulated NUTS2 dataset). No national fallback shown.' : 'Simulated demo data. Recorded observations do not equal actual population size or migration volume.'}</div>${credit}</div></div>`;
   }
 
   const canvas = document.getElementById('birdSeasonality');
   if (!canvas || typeof Chart === 'undefined') return;
   const ctx = canvas.getContext('2d');
   const labels = CONFIG.MONTHS;
-  const regionLabel = region === 'national' ? 'Romania' : (CONFIG.NUTS2_REGIONS.find(r=>r.code===region)?.name || region);
+  const regionLabel = isCounty
+    ? ((CONFIG.COUNTIES.find(c=>c.code===currentRegion)?.name) || 'Selected county')
+    : (region === 'national' ? 'Romania' : (CONFIG.NUTS2_REGIONS.find(r=>r.code===region)?.name || region));
   const isDark = document.documentElement.classList.contains('dark') || (!document.documentElement.classList.contains('light') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   const grid = isDark ? 'rgba(232,228,216,0.08)' : 'rgba(23,61,50,0.08)';
   const muted = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() || '#7A8A82';
   const secondary = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim() || '#4A5D54';
   const primary = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim() || '#173D32';
   const forest = getComputedStyle(document.documentElement).getPropertyValue('--forest').trim() || '#173D32';
-  const dataset = { label: `${sp.common} observations`, data: months, backgroundColor: isDark ? 'rgba(127,174,147,0.72)' : 'rgba(31,106,90,0.72)', borderColor: forest, borderWidth: 0, borderRadius: 4, maxBarThickness: 28 };
-  const title = `${sp.common} — monthly recorded observations (${year}, ${regionLabel})`;
+  const chartValues = (isCounty ? CONFIG.MONTHS.map(()=>0) : months);
+  const dataset = { label: `${sp.common} observations`, data: chartValues, backgroundColor: isDark ? 'rgba(127,174,147,0.72)' : 'rgba(31,106,90,0.72)', borderColor: forest, borderWidth: 0, borderRadius: 4, maxBarThickness: 28 };
+  const title = isCounty
+    ? `${sp.common} — county-level bird observations unavailable (${regionLabel})`
+    : `${sp.common} — monthly recorded observations (${year}, ${regionLabel})`;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = reduceMotion ? { duration: 0 } : { duration: 800, easing: 'easeInOutCubic' };
   if (birdChart) {
     birdChart.data.labels = labels;
-    if (birdChart.data.datasets[0]) { Object.assign(birdChart.data.datasets[0], dataset); birdChart.data.datasets[0].data = months; } else { birdChart.data.datasets = [dataset]; }
+    if (birdChart.data.datasets[0]) { Object.assign(birdChart.data.datasets[0], dataset); birdChart.data.datasets[0].data = chartValues; } else { birdChart.data.datasets = [dataset]; }
     birdChart.options.plugins.title = { display: true, text: title, color: primary, font: { size: 12, weight: '500', family: "'Inter', system-ui, sans-serif" } };
     birdChart.options.scales.y.grid.color = grid;
     birdChart.options.scales.y.ticks.color = muted;
-    birdChart.options.scales.y.title = { display: true, text: 'Recorded observations (simulated)', color: secondary, font: { size: 11, family: "'Inter', system-ui, sans-serif" } };
+    birdChart.options.scales.y.title = { display: true, text: isCounty ? 'No county-level data (n/a)' : 'Recorded observations (simulated)', color: secondary, font: { size: 11, family: "'Inter', system-ui, sans-serif" } };
     birdChart.options.scales.x.ticks.color = muted;
     birdChart.options.scales.x.grid = { display: false };
     birdChart.options.animation = anim;
@@ -532,7 +557,7 @@ function renderBirdIntel() {
       options: {
         responsive:true, maintainAspectRatio:false, animation: anim, transitions: { active: { animation: anim } },
         plugins:{ legend:{display:false}, title:{display:true, text:title, color: primary, font: { size: 12, weight: '500', family: "'Inter', system-ui, sans-serif" } }, tooltip: { backgroundColor: isDark ? 'rgba(34,34,32,0.96)' : 'rgba(15,40,32,0.94)', titleColor:'#F7F7F2', bodyColor:'#F7F7F2', borderColor:'rgba(168,185,154,0.35)', borderWidth:1 } },
-        scales:{ y:{ beginAtZero:true, border:{display:false}, grid:{ color:grid }, ticks:{ color: muted }, title:{display:true,text:'Recorded observations (simulated)', color: secondary, font: { size: 11, family: "'Inter', system-ui, sans-serif" } } }, x:{ border:{display:false}, grid:{display:false}, ticks:{ color: muted } } }
+        scales:{ y:{ beginAtZero:true, border:{display:false}, grid:{ color:grid }, ticks:{ color: muted }, title:{display:true,text:isCounty ? 'No county-level data (n/a)' : 'Recorded observations (simulated)', color: secondary, font: { size: 11, family: "'Inter', system-ui, sans-serif" } } }, x:{ border:{display:false}, grid:{display:false}, ticks:{ color: muted } } }
       }
     });
   }

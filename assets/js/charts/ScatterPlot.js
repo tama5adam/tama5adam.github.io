@@ -39,7 +39,7 @@ export class ScatterPlot extends ChartBase {
     const hasSelection = this.currentLevel === 'county' && selected && selected !== 'ALL';
 
     const points = items.map(it => ({
-      x: it.row.biodiversityIndex,
+      x: Number.isFinite(it.row.biodiversityIndex) ? it.row.biodiversityIndex : null,
       y: it.row.totalArrivals / 1000,
       year,
       region: it.code,
@@ -49,7 +49,7 @@ export class ScatterPlot extends ChartBase {
       arrivals: it.row.totalArrivals,
       _color: hasSelection && it.code === selected ? '#D97745' : it.color,
       _selected: hasSelection ? it.code === selected : true
-    }));
+    })).filter(p => p.x != null && Number.isFinite(p.y));
 
     // Subtle trendline (linear regression) for analytical context.
     let trend = [];

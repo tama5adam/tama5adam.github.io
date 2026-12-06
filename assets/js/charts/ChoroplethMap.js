@@ -225,7 +225,7 @@ export class ChoroplethMap {
           <g id="${this.canvasId}-g" transform="translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})">${paths}</g>
         </svg>
         <div id="${this.canvasId}-tip" style="position:absolute;pointer-events:none;background:var(--forest-dark);color:var(--offwhite);padding:8px 10px;border-radius:6px;font-size:12px;display:none;z-index:10;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.2)"></div>
-        <div id="${this.canvasId}-legend" style="position:absolute;left:12px;bottom:12px;background:color-mix(in srgb, var(--white) 92%, transparent);padding:8px 10px;border-radius:6px;font-size:11px;color:var(--text-primary);border:1px solid var(--border-light)"></div>
+        <div id="${this.canvasId}-legend" class="map-legend" style="position:absolute;left:12px;bottom:12px;background:color-mix(in srgb, var(--white) 92%, transparent);padding:8px 10px;border-radius:6px;font-size:11px;color:var(--text-primary);border:1px solid var(--border-light);z-index:10;max-width:calc(100% - 24px)"></div>
       </div>`;
     const svg=container.querySelector('svg');
     const tip=container.querySelector(`#${this.canvasId}-tip`);

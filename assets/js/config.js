@@ -95,14 +95,15 @@ export const CONFIG = {
   INDICATORS: [
     {
       key: 'biodiversityIndex',
-      label: 'Biodiversity Index',
-      description: 'Composite biodiversity indicator (mock, 0–100): generated from regional biodiversity baseline/trend in mock data. Not a validated ecological index.',
-      unit: 'index (0–100, mock composite)',
-      mapTitle: 'Regional Biodiversity Index',
-      mapSubtitle: 'Composite biodiversity index by region',
-      legendTitle: 'Biodiversity Index',
+      label: 'Bird Biodiversity Index (BBI)',
+      description: 'BBI (simulated, 0–100) = 0.70*R_norm + 0.30*H_norm. R = unique bird species richness (>=1 observation). H = Shannon diversity from bird observation counts. Normalized by S_max=8 (R_norm=R/S_max, H_norm=H/ln(S_max), normalized Shannon diversity). Protected-area share is NOT included. Null when bird observation records are insufficient/unavailable (e.g., county level).',
+      unit: 'BBI (0–100, simulated)',
+      mapTitle: 'Bird Biodiversity Index (BBI)',
+      mapSubtitle: 'BBI derived from bird richness and Shannon diversity',
+      legendTitle: 'BBI',
       pages: ['overview', 'biodiversity', 'investment'],
       mapAvailable: true,
+      supportedLevels: ['national', 'nuts2'],
       correlation: true,
       dataAccessor: (row) => row?.biodiversityIndex,
       format: (v) => v == null ? 'n/a' : Number(v).toFixed(1)
@@ -201,7 +202,7 @@ export const CONFIG = {
     {
       key: 'totalBirdSpecies',
       label: 'Total Bird Species',
-      description: 'Number of bird species with >=1 recorded observation in the selected year/area (simulated bird dataset, NUTS2-based).',
+      description: 'Number of bird species with >=1 recorded observation in the selected year/area (simulated bird dataset, NUTS2-based). County level unavailable.',
       unit: 'species (recorded)',
       mapTitle: 'Bird Species Recorded by Region',
       mapSubtitle: 'Number of bird species with recorded observations',
@@ -253,19 +254,33 @@ export const CONFIG = {
     },
     {
       key: 'speciesRichness',
-      label: 'Species Richness',
-      description: 'Species richness = number of bird species with >=1 recorded observation (same basis as Total Bird Species; simulated NUTS2 bird dataset).',
-      unit: 'species (richness)',
+      label: 'Species Richness (bird records)',
+      description: 'Species richness = number of unique bird species with >=1 recorded observation (from simulated bird observation records). NUTS2/national only. County-level bird observation records are unavailable; simulated county richness values exist in mock data but are not shown here as observation-based richness.',
+      unit: 'species (unique, recorded)',
       mapTitle: 'Bird Species Richness by Region',
-      mapSubtitle: 'Number of recorded bird species (richness)',
+      mapSubtitle: 'Unique bird species with recorded observations (NUTS2/national)',
       legendTitle: 'Species Richness',
       pages: ['biodiversity'],
       mapAvailable: true,
       supportedLevels: ['national', 'nuts2'],
       dataAccessor: (row, ctx) => {
-        // same documented calculation as totalBirdSpecies
-        const meta = CONFIG.INDICATORS.find(i => i.key === 'totalBirdSpecies');
-        return meta ? meta.dataAccessor(row, ctx) : null;
+        // Use observation-record-based richness for NUTS2/national only.
+        const bd = ctx?.birdData; const year = ctx?.year; const level = ctx?.level; const code = ctx?.regionCode;
+        if (level === 'county') return null; // county observation records unavailable
+        if (Number.isFinite(row?.speciesRichness) && (level === 'nuts2' || level === 'national')) return row.speciesRichness;
+        if (!bd?.records?.[year]) return null;
+        const countSpecies = (regionCode) => {
+          const bySp = bd.records[year][regionCode]; if (!bySp) return null;
+          return Object.values(bySp).filter(months => (months || []).reduce((a,b)=>a+b,0) > 0).length;
+        };
+        if (level === 'national') {
+          const regs = Object.keys(bd.records[year]);
+          const seen = new Set();
+          regs.forEach(r => { const bySp = bd.records[year][r] || {}; Object.entries(bySp).forEach(([sp, months]) => { if ((months||[]).reduce((a,b)=>a+b,0) > 0) seen.add(sp); }); });
+          return seen.size || null;
+        }
+        if (level === 'nuts2') return countSpecies(code);
+        return null;
       },
       format: (v) => v == null ? 'n/a' : String(Math.round(v))
     },

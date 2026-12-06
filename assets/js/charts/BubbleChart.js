@@ -43,7 +43,8 @@ export class BubbleChart extends ChartBase {
       const isSelected = hasSelection ? it.code === selected : true;
       const muted = hasSelection && !isSelected;
       const color = muted ? '#9AA7A1' : it.color;
-      const rBase = Math.max(6, Math.min(26, (yearData.biodiversityIndex / 100) * 28));
+      const bbi = Number.isFinite(yearData.biodiversityIndex) ? yearData.biodiversityIndex : null;
+      const rBase = bbi == null ? 8 : Math.max(6, Math.min(26, (bbi / 100) * 28));
       const r = muted ? Math.max(4, rBase * 0.7) : (isSelected && hasSelection ? rBase * 1.15 : rBase);
       return {
         label: it.name,

@@ -13,13 +13,7 @@ export class Sidebar {
   init() {
     if (!this.element) return;
 
-    // Collapse toggle
-    const toggleBtn = document.getElementById('sidebarToggle');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => this.toggleCollapse());
-    }
-
-    // Mobile overlay
+    // Mobile overlay (toggle is wired by Toolbar -> app -> sidebar.toggleCollapse())
     this.createMobileOverlay();
 
     // Navigation items

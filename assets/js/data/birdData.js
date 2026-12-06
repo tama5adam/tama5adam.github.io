@@ -5,14 +5,14 @@ import { CONFIG, createSeededRandom } from '../config.js';
 const rnd = createSeededRandom(CONFIG.SEED + 7);
 
 const SPECIES = [
-  { id: 'ciconia-ciconia', common: 'White Stork', scientific: 'Ciconia ciconia', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/White_Stork_%28Ciconia_ciconia%29_%285cropped%29.jpg/320px-White_Stork_%28Ciconia_ciconia%29_%285cropped%29.jpg' },
-  { id: 'ardea-cinerea', common: 'Grey Heron', scientific: 'Ardea cinerea', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Grey_Heron_%28Ardea_cinerea%29-2.jpg/320px-Grey_Heron_%28Ardea_cinerea%29-2.jpg' },
-  { id: 'aquila-chrysaetos', common: 'Golden Eagle', scientific: 'Aquila chrysaetos', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Golden_Eagle_in_flight_-_5.jpg/320px-Golden_Eagle_in_flight_-_5.jpg' },
-  { id: 'phalacrocorax-carbo', common: 'Great Cormorant', scientific: 'Phalacrocorax carbo', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Phalacrocorax_carbo_Vic.jpg/320px-Phalacrocorax_carbo_Vic.jpg' },
-  { id: 'pelecanus-onocrotalus', common: 'Great White Pelican', scientific: 'Pelecanus onocrotalus', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Whitepelican_edit_shadowlift.jpg/320px-Whitepelican_edit_shadowlift.jpg' },
-  { id: 'strix-aluco', common: 'Tawny Owl', scientific: 'Strix aluco', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Strix_aluco_3_%28Martin_Mecnarowski%29.jpg/320px-Strix_aluco_3_%28Martin_Mecnarowski%29.jpg' },
-  { id: 'merops-apiaster', common: 'European Bee-eater', scientific: 'Merops apiaster', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Gu%C3%AApier_d%27Europe_Merops_apiaster_-_European_Bee-eater_%2848604346216%29.jpg/320px-Gu%C3%AApier_d%27Europe_Merops_apiaster_-_European_Bee-eater_%2848604346216%29.jpg' },
-  { id: 'dendrocopos-major', common: 'Great Spotted Woodpecker', scientific: 'Dendrocopos major', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Dendrocopos_major_2_%28Martin_Mecnarowski%29.jpg/320px-Dendrocopos_major_2_%28Martin_Mecnarowski%29.jpg' }
+  { id: 'ciconia-ciconia', common: 'White Stork', scientific: 'Ciconia ciconia', photo: 'assets/img/birds/white-stork.jpg', credit: 'Carlos Delgado / Wikimedia Commons, CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_-_01.jpg' },
+  { id: 'ardea-cinerea', common: 'Grey Heron', scientific: 'Ardea cinerea', photo: 'assets/img/birds/grey-heron.jpg', credit: 'Bengt Nyman / Wikimedia Commons (Flickr), CC BY 2.0', source: 'https://commons.wikimedia.org/wiki/File:Ardea_cinerea_EM1A2714_(27349354381).jpg' },
+  { id: 'aquila-chrysaetos', common: 'Golden Eagle', scientific: 'Aquila chrysaetos', photo: 'assets/img/birds/golden-eagle.jpg', credit: 'Tony Hisgett / Wikimedia Commons (Flickr), CC BY 2.0', source: 'https://commons.wikimedia.org/wiki/File:Golden_Eagle_in_flight_-_5.jpg' },
+  { id: 'phalacrocorax-carbo', common: 'Great Cormorant', scientific: 'Phalacrocorax carbo', photo: 'assets/img/birds/great-cormorant.jpg', credit: 'JJ Harrison / Wikimedia Commons, CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_Vic.jpg' },
+  { id: 'pelecanus-onocrotalus', common: 'Great White Pelican', scientific: 'Pelecanus onocrotalus', photo: 'assets/img/birds/great-white-pelican.jpg', credit: 'Dakoman / Wikimedia Commons, CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Whitepelican_edit_shadowlift.jpg' },
+  { id: 'strix-aluco', common: 'Tawny Owl', scientific: 'Strix aluco', photo: 'assets/img/birds/tawny-owl.jpg', credit: 'Martin Mecnarowski / Wikimedia Commons, CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg' },
+  { id: 'merops-apiaster', common: 'European Bee-eater', scientific: 'Merops apiaster', photo: 'assets/img/birds/european-bee-eater.jpg', credit: 'Dûrzan cîrano / Wikimedia Commons, CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:%C5%9Eahl%C3%BBr-33.jpg' },
+  { id: 'dendrocopos-major', common: 'Great Spotted Woodpecker', scientific: 'Dendrocopos major', photo: 'assets/img/birds/great-spotted-woodpecker.jpg', credit: 'Gerry Zambonini / Wikimedia Commons, CC BY-SA 2.0', source: 'https://commons.wikimedia.org/wiki/File:Greater_Spotted_Woodpecker_(41554059345).jpg' }
 ];
 
 const REGION_WEIGHTS = {
@@ -30,75 +30,224 @@ const SPECIES_SEASON = {
   'dendrocopos-major':      [3,3,4,4,3,3,3,3,4,4,3,3]
 };
 
+// Regional ecological suitability by species (deterministic).
+// 0 = not present in region (ecologically implausible/absent). >0 = relative suitability multiplier.
+// Reflects broad landscapes: mountain (RO12/RO11), wetland-delta/coastal (RO22), urban (RO32), agricultural plains (RO31/RO42/RO21), mixed (RO41).
+const SPECIES_REGION_SUITABILITY = {
+  'ciconia-ciconia':        { RO11: 0.8, RO12: 0.7, RO21: 1.0, RO22: 1.0, RO31: 1.1, RO32: 0.25, RO41: 0.9, RO42: 1.0 },
+  'ardea-cinerea':          { RO11: 0.8, RO12: 0.8, RO21: 1.0, RO22: 1.3, RO31: 0.8, RO32: 0.35, RO41: 0.8, RO42: 0.7 },
+  'aquila-chrysaetos':      { RO11: 1.2, RO12: 1.3, RO21: 0.2, RO22: 0.0, RO31: 0.0, RO32: 0.0, RO41: 0.7, RO42: 0.15 },
+  'phalacrocorax-carbo':    { RO11: 0.4, RO12: 0.3, RO21: 0.8, RO22: 1.5, RO31: 0.4, RO32: 0.15, RO41: 0.5, RO42: 0.3 },
+  'pelecanus-onocrotalus':  { RO11: 0.0, RO12: 0.0, RO21: 0.1, RO22: 1.8, RO31: 0.0, RO32: 0.0, RO41: 0.0, RO42: 0.0 },
+  'strix-aluco':            { RO11: 1.1, RO12: 1.2, RO21: 0.9, RO22: 0.7, RO31: 0.6, RO32: 0.3, RO41: 0.8, RO42: 0.7 },
+  'merops-apiaster':        { RO11: 0.4, RO12: 0.5, RO21: 0.8, RO22: 1.3, RO31: 1.0, RO32: 0.2, RO41: 0.9, RO42: 0.9 },
+  'dendrocopos-major':      { RO11: 1.2, RO12: 1.3, RO21: 1.0, RO22: 0.8, RO31: 0.5, RO32: 0.2, RO41: 0.9, RO42: 0.6 }
+};
+
+// Deterministic year modulation for borderline presence (slight variation across years, no random flips).
+// Values are small multipliers by year index (2022..2025). A species becomes observed only when
+// suitability*yearMod produces >0 and rounded monthly totals exceed 0.
+const SPECIES_YEAR_MOD = {
+  'ciconia-ciconia':        [1.00, 1.02, 1.04, 1.06],
+  'ardea-cinerea':          [1.00, 1.01, 1.03, 1.04],
+  'aquila-chrysaetos':      [0.95, 1.00, 1.05, 1.08],
+  'phalacrocorax-carbo':    [0.98, 1.00, 1.03, 1.05],
+  'pelecanus-onocrotalus':  [0.96, 1.00, 1.04, 1.07],
+  'strix-aluco':            [1.00, 1.00, 1.01, 1.02],
+  'merops-apiaster':        [0.92, 0.97, 1.02, 1.08],
+  'dendrocopos-major':      [1.00, 1.01, 1.01, 1.02]
+};
+
 function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
 
 export function generateBirdData() {
   // records[year][regionCode][speciesId][month] = observations
+  // Species presence/absence emerges from deterministic suitability + year modulation + seasonal pattern.
+  // Richness is calculated from unique species with >=1 observation (not assigned directly).
   const records = {};
   CONFIG.YEARS.forEach((year, yi) => {
     records[year] = {};
     CONFIG.NUTS2_REGIONS.forEach(r => {
       records[year][r.code] = {};
       SPECIES.forEach(sp => {
-        const base = 8 + rnd()*18;
-        const trend = 1 + yi*0.05;
+        const base = 8 + rnd()*18; // deterministic (seeded) base scale per species-region-year draw order
+        const suitability = (SPECIES_REGION_SUITABILITY[sp.id] || {})[r.code] ?? 0;
+        const yearMod = (SPECIES_YEAR_MOD[sp.id] || [1,1,1,1])[yi] ?? 1;
         records[year][r.code][sp.id] = CONFIG.MONTHS.map((m, mi) => {
+          if (suitability <= 0) return 0; // ecologically absent
           const season = SPECIES_SEASON[sp.id][mi];
+          if (season <= 0) return 0;
           const weight = REGION_WEIGHTS[r.code] || 1;
-          const noise = 0.75 + rnd()*0.5;
-          return Math.round(base * season * weight * trend * noise);
+          const noise = 0.78 + rnd()*0.44; // small deterministic noise (seeded), does not create presence
+          // Borderline species: low suitability can yield 0 in some years/months after rounding.
+          const value = base * season * weight * suitability * yearMod * noise;
+          // deterministic floor: very low values become 0 (species not actually observed)
+          if (value < 1.2) return 0;
+          return Math.round(value);
         });
       });
     });
   });
-  return { metadata: { source: 'SIMULATED — demo only, not GBIF', note: 'Observation counts are simulated for demonstration. Recorded observations do not equal actual population size or migration volume.' }, species: SPECIES, records };
+  return { metadata: { source: 'SIMULATED — demo only, not GBIF', note: 'Observation counts are simulated for demonstration. Species presence/absence and counts vary by region/ecology and year (deterministic, seeded). Recorded observations do not equal actual population size or migration volume.' }, species: SPECIES, records };
 }
 
 export const BIRD_DATA = generateBirdData();
 
-export function getBirdKpis(data = BIRD_DATA, year = 2025) {
-  // Backward compat: getBirdKpis(year)
-  if (typeof data === 'number') { year = data; data = BIRD_DATA; }
+// --- BBI (Bird Biodiversity Index) ---
+// BBI = 0.70 * R_norm + 0.30 * H_norm
+// R = species richness (number of unique species with >=1 observation in the given area/year)
+// H = Shannon diversity index computed from species observation counts: H = -sum(p_i * ln(p_i)), p_i = count_i / total
+// Normalization (consistent across regions and years, within the simulated NUTS2 dataset):
+//   R_norm = R / S_max, where S_max = total species in dataset (8). Range [0,1].
+//   H_norm = H / ln(S_max) (Pielou-evenness-scaled Shannon, max when all species equally observed). Range [0,1].
+// Returns null when data is insufficient (no observation records / zero total observations).
+
+function shannonFromCounts(countsBySpecies) {
+  const values = Object.values(countsBySpecies || {}).filter(v => Number.isFinite(v) && v > 0);
+  const total = values.reduce((a, b) => a + b, 0);
+  if (total <= 0) return { H: null, total: 0, richness: 0 };
+  let H = 0;
+  for (const c of values) {
+    const p = c / total;
+    if (p > 0) H -= p * Math.log(p);
+  }
+  return { H, total, richness: values.length };
+}
+
+function aggregateSpeciesCounts(recordsYear, regionCodes) {
+  const counts = {};
+  if (!recordsYear) return counts;
+  for (const code of regionCodes) {
+    const bySpecies = recordsYear[code];
+    if (!bySpecies) continue;
+    for (const [spId, months] of Object.entries(bySpecies)) {
+      const sum = (months || []).reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
+      counts[spId] = (counts[spId] || 0) + sum;
+    }
+  }
+  return counts;
+}
+
+export function computeBirdStats(data = BIRD_DATA, year, level = 'national', regionCode = 'RO') {
+  const src = data || BIRD_DATA;
+  const yearRec = src?.records?.[year];
+  const speciesList = src?.species || SPECIES;
+  const sMax = speciesList.length || 8;
+  if (!yearRec) return { richness: null, shannon: null, bbi: null, rNorm: null, hNorm: null, totalObservations: null, speciesCounts: {}, insufficient: true };
+
+  // County-level bird observation records are unavailable.
+  if (level === 'county') {
+    return { richness: null, shannon: null, bbi: null, rNorm: null, hNorm: null, totalObservations: null, speciesCounts: {}, insufficient: true, unavailable: true, reason: 'County-level bird observation records unavailable (NUTS2 simulated dataset).' };
+  }
+
+  let regionCodes;
+  if (level === 'nuts2' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO') regionCodes = [regionCode];
+  else regionCodes = Object.keys(yearRec); // national / ALL
+
+  const speciesCounts = aggregateSpeciesCounts(yearRec, regionCodes);
+  const { H, total, richness } = shannonFromCounts(speciesCounts);
+  if (total <= 0 || H == null) {
+    return { richness: 0, shannon: null, bbi: null, rNorm: 0, hNorm: null, totalObservations: 0, speciesCounts, insufficient: true };
+  }
+  const rNorm = richness / sMax;
+  const hNorm = H / Math.log(sMax); // normalized Shannon diversity (scaled by ln(S_max)); max 1 when all species equally observed
+  const bbi = (0.70 * rNorm + 0.30 * hNorm) * 100; // 0-100 scale
+  return {
+    richness,
+    shannon: H,
+    bbi,
+    rNorm,
+    hNorm,
+    totalObservations: total,
+    speciesCounts,
+    insufficient: false,
+    sMax,
+    normalization: { rNorm: `R/${sMax}`, hNorm: `H/ln(${sMax})`, formula: 'BBI = 0.70*R_norm + 0.30*H_norm (scaled 0-100)' }
+  };
+}
+
+// Precompute BBI for all NUTS2 regions and national, all years (reproducible, from simulated bird dataset).
+export function buildBBILookup(data = BIRD_DATA) {
+  const src = data || BIRD_DATA;
+  const years = CONFIG.YEARS;
+  const out = { national: {}, nuts2: {} };
+  for (const year of years) {
+    out.national[year] = computeBirdStats(src, year, 'national', 'RO');
+    for (const r of CONFIG.NUTS2_REGIONS) {
+      if (!out.nuts2[r.code]) out.nuts2[r.code] = {};
+      out.nuts2[r.code][year] = computeBirdStats(src, year, 'nuts2', r.code);
+    }
+  }
+  return out;
+}
+
+export function getBirdKpis(data = BIRD_DATA, year = 2025, level = 'national', regionCode = 'RO') {
+  // Backward compat: getBirdKpis(year) or getBirdKpis(data, year)
+  if (typeof data === 'number') { year = data; data = BIRD_DATA; level = 'national'; regionCode = 'RO'; }
+  if (typeof year === 'string') { regionCode = level; level = year; year = 2025; }
   const src = data || BIRD_DATA;
   const yearRec = src.records?.[year] || {};
+  const speciesList = src.species || SPECIES;
+  // County-level bird observations are not available (bird dataset is NUTS2/national simulated).
+  if (level === 'county') {
+    return {
+      totalSpecies: null,
+      totalObservations: null,
+      topSpecies: 'n/a',
+      regionsWithObservations: null,
+      speciesTotals: {},
+      unavailable: true,
+      reason: 'Bird observation data is not available at county level (simulated NUTS2 dataset).'
+    };
+  }
+  const regionKeys = (level === 'nuts2' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO')
+    ? [regionCode]
+    : Object.keys(yearRec);
   let totalObs = 0;
   const speciesTotals = {};
   const regionsWithObs = new Set();
-  const speciesList = src.species || SPECIES;
   speciesList.forEach(sp => { speciesTotals[sp.id] = 0; });
-  Object.entries(yearRec).forEach(([region, bySpecies]) => {
+  regionKeys.forEach((region) => {
+    const bySpecies = yearRec[region];
+    if (!bySpecies) return;
     let regionTotal = 0;
     Object.entries(bySpecies).forEach(([spId, months]) => {
-      const sum = months.reduce((a,b)=>a+b,0);
+      const sum = (months || []).reduce((a,b)=>a+b,0);
+      if (speciesTotals[spId] == null) speciesTotals[spId] = 0;
       speciesTotals[spId] += sum;
       totalObs += sum;
       regionTotal += sum;
     });
     if (regionTotal > 0) regionsWithObs.add(region);
   });
-  let topId = speciesList[0]?.id;
-  Object.entries(speciesTotals).forEach(([id, v]) => { if (v > speciesTotals[topId]) topId = id; });
+  let topId = null;
+  Object.entries(speciesTotals).forEach(([id, v]) => { if (topId == null || v > speciesTotals[topId]) topId = id; });
   const top = speciesList.find(s=>s.id===topId);
+  const totalSpecies = Object.values(speciesTotals).filter(v => v > 0).length;
   return {
-    totalSpecies: speciesList.length,
+    totalSpecies,
     totalObservations: totalObs,
-    topSpecies: top ? top.common : '—',
+    topSpecies: totalObs > 0 && top ? top.common : 'n/a',
     regionsWithObservations: regionsWithObs.size,
     speciesTotals
   };
 }
 
-export function getSpeciesMonthly(data = BIRD_DATA, year, regionCode, speciesId) {
+export function getSpeciesMonthly(data = BIRD_DATA, year, regionCode, speciesId, level = 'national') {
   // Backward compat: getSpeciesMonthly(year, regionCode, speciesId)
-  if (typeof data === 'number') { speciesId = regionCode; regionCode = year; year = data; data = BIRD_DATA; }
+  if (typeof data === 'number') { speciesId = regionCode; regionCode = year; year = data; data = BIRD_DATA; level = 'national'; }
   const src = data || BIRD_DATA;
-  const months = CONFIG.MONTHS.map(()=>0);
   const yearRec = src.records?.[year] || {};
-  const regions = regionCode === 'national' ? Object.keys(yearRec) : [regionCode];
+  // County level: no county bird data available.
+  if (level === 'county') return { unavailable: true, months: CONFIG.MONTHS.map(()=>null) };
+  const months = CONFIG.MONTHS.map(()=>0);
+  const regions = (regionCode === 'national' || regionCode === 'RO' || regionCode === 'ALL')
+    ? Object.keys(yearRec)
+    : [regionCode];
   regions.forEach(r => {
     const arr = yearRec[r]?.[speciesId];
     if (!arr) return;
-    arr.forEach((v,i)=>{ months[i]+=v; });
+    arr.forEach((v,i)=>{ months[i] += v; });
   });
   return months;
 }
