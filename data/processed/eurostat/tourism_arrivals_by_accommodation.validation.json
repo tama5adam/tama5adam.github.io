@@ -1,0 +1,995 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "expected_nuts2_observations": 384,
+  "actual_nuts2_observations": 384,
+  "expected_national_observations": 48,
+  "actual_national_observations": 48,
+  "missing_nuts2_keys": [],
+  "missing_national_keys": [],
+  "duplicate_count": 0,
+  "duplicates": [],
+  "missing_value_rows_count": 0,
+  "missing_value_rows": [],
+  "residence_reconciliation_mismatches": [],
+  "combined_comparison": [
+    {
+      "region_code": "RO11",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 1714143,
+      "existing_combined": 1714143,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 1539724,
+      "existing_combined": 1539724,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 174419,
+      "existing_combined": 174419,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 1860275,
+      "existing_combined": 1860275,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 1643731,
+      "existing_combined": 1643731,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 216544,
+      "existing_combined": 216544,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 1891141,
+      "existing_combined": 1891141,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 1656934,
+      "existing_combined": 1656934,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 234207,
+      "existing_combined": 234207,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 1793469,
+      "existing_combined": 1793469,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 1531913,
+      "existing_combined": 1531913,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 261556,
+      "existing_combined": 261556,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 2920373,
+      "existing_combined": 2920373,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 2629778,
+      "existing_combined": 2629778,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 290595,
+      "existing_combined": 290595,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 3199106,
+      "existing_combined": 3199106,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 2774976,
+      "existing_combined": 2774976,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 424130,
+      "existing_combined": 424130,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 3217058,
+      "existing_combined": 3217058,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 2741351,
+      "existing_combined": 2741351,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 475707,
+      "existing_combined": 475707,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 3130345,
+      "existing_combined": 3130345,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 2602124,
+      "existing_combined": 2602124,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 528221,
+      "existing_combined": 528221,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 1406139,
+      "existing_combined": 1406139,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 1283785,
+      "existing_combined": 1283785,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 122354,
+      "existing_combined": 122354,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 1501355,
+      "existing_combined": 1501355,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 1370231,
+      "existing_combined": 1370231,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 131124,
+      "existing_combined": 131124,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 1507613,
+      "existing_combined": 1507613,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 1362097,
+      "existing_combined": 1362097,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 145516,
+      "existing_combined": 145516,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 1404699,
+      "existing_combined": 1404699,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 1261067,
+      "existing_combined": 1261067,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 143632,
+      "existing_combined": 143632,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 1877572,
+      "existing_combined": 1877572,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 1797404,
+      "existing_combined": 1797404,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 80168,
+      "existing_combined": 80168,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 2065564,
+      "existing_combined": 2065564,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 1978911,
+      "existing_combined": 1978911,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 86653,
+      "existing_combined": 86653,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 2293267,
+      "existing_combined": 2293267,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 2195669,
+      "existing_combined": 2195669,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 97598,
+      "existing_combined": 97598,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 2370491,
+      "existing_combined": 2370491,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 2268344,
+      "existing_combined": 2268344,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 102147,
+      "existing_combined": 102147,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 999171,
+      "existing_combined": 999171,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 924863,
+      "existing_combined": 924863,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 74308,
+      "existing_combined": 74308,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 1099756,
+      "existing_combined": 1099756,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 993143,
+      "existing_combined": 993143,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 106613,
+      "existing_combined": 106613,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 1183013,
+      "existing_combined": 1183013,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 1059894,
+      "existing_combined": 1059894,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 123119,
+      "existing_combined": 123119,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 1024153,
+      "existing_combined": 1024153,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 902604,
+      "existing_combined": 902604,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 121549,
+      "existing_combined": 121549,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 1833796,
+      "existing_combined": 1833796,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 1066534,
+      "existing_combined": 1066534,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 767262,
+      "existing_combined": 767262,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 2038169,
+      "existing_combined": 2038169,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 1085971,
+      "existing_combined": 1085971,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 952198,
+      "existing_combined": 952198,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 2204978,
+      "existing_combined": 2204978,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 1086272,
+      "existing_combined": 1086272,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 1118706,
+      "existing_combined": 1118706,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 2278005,
+      "existing_combined": 2278005,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 1066348,
+      "existing_combined": 1066348,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 1211657,
+      "existing_combined": 1211657,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 788990,
+      "existing_combined": 788990,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 757374,
+      "existing_combined": 757374,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 31616,
+      "existing_combined": 31616,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 956631,
+      "existing_combined": 956631,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 913695,
+      "existing_combined": 913695,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 42936,
+      "existing_combined": 42936,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 998976,
+      "existing_combined": 998976,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 956138,
+      "existing_combined": 956138,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 42838,
+      "existing_combined": 42838,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 927656,
+      "existing_combined": 927656,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 877619,
+      "existing_combined": 877619,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 50037,
+      "existing_combined": 50037,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 834431,
+      "existing_combined": 834431,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 712819,
+      "existing_combined": 712819,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 121612,
+      "existing_combined": 121612,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 944873,
+      "existing_combined": 944873,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 802292,
+      "existing_combined": 802292,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 142581,
+      "existing_combined": 142581,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 986520,
+      "existing_combined": 986520,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 836579,
+      "existing_combined": 836579,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 149941,
+      "existing_combined": 149941,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 1008327,
+      "existing_combined": 1008327,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 835923,
+      "existing_combined": 835923,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 172404,
+      "existing_combined": 172404,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2022,
+      "residence": "TOTAL",
+      "new_combined": 12374615,
+      "existing_combined": 12374615,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2022,
+      "residence": "DOM",
+      "new_combined": 10712281,
+      "existing_combined": 10712281,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2022,
+      "residence": "FOR",
+      "new_combined": 1662334,
+      "existing_combined": 1662334,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2023,
+      "residence": "TOTAL",
+      "new_combined": 13665729,
+      "existing_combined": 13665729,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2023,
+      "residence": "DOM",
+      "new_combined": 11562950,
+      "existing_combined": 11562950,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2023,
+      "residence": "FOR",
+      "new_combined": 2102779,
+      "existing_combined": 2102779,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2024,
+      "residence": "TOTAL",
+      "new_combined": 14282566,
+      "existing_combined": 14282566,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2024,
+      "residence": "DOM",
+      "new_combined": 11894934,
+      "existing_combined": 11894934,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2024,
+      "residence": "FOR",
+      "new_combined": 2387632,
+      "existing_combined": 2387632,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2025,
+      "residence": "TOTAL",
+      "new_combined": 13937145,
+      "existing_combined": 13937145,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2025,
+      "residence": "DOM",
+      "new_combined": 11345942,
+      "existing_combined": 11345942,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    },
+    {
+      "region_code": "RO",
+      "year": 2025,
+      "residence": "FOR",
+      "new_combined": 2591203,
+      "existing_combined": 2591203,
+      "comparable": true,
+      "difference_new_minus_existing": 0
+    }
+  ],
+  "combined_comparison_mismatches": [],
+  "notes": [
+    "Individual I551/I552/I553 categories are not added together to reconstruct the combined I551-I553 category.",
+    "The combined I551-I553 rows are retained separately and compared against the existing arrivals dataset."
+  ]
+}

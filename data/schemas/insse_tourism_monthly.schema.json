@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insse_tourism_monthly.schema.json",
+  "title": "INS TEMPO monthly tourism indicator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["county_code", "geo_level", "year", "month", "indicator", "source", "dataset_code"],
+  "properties": {
+    "county_code": { "type": "string", "minLength": 1 },
+    "nuts2_code": { "type": "string" },
+    "geo_level": { "type": "string", "enum": ["national", "nuts2", "county"] },
+    "year": { "type": "integer" },
+    "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "indicator": { "type": "string" },
+    "value": { "type": ["number", "null"], "minimum": 0 },
+    "unit": { "type": ["string", "null"] },
+    "source": { "const": "INS TEMPO" },
+    "dataset_code": { "type": "string" },
+    "data_status": { "type": "string", "enum": ["ok", "missing", "confidential"] }
+  }
+}

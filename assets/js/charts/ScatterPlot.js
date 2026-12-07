@@ -40,7 +40,7 @@ export class ScatterPlot extends ChartBase {
 
     const points = items.map(it => ({
       x: Number.isFinite(it.row.biodiversityIndex) ? it.row.biodiversityIndex : null,
-      y: it.row.totalArrivals / 1000,
+      y: Number.isFinite(it.row.totalArrivals) ? it.row.totalArrivals / 1000 : null,
       year,
       region: it.code,
       name: it.name,
@@ -49,7 +49,7 @@ export class ScatterPlot extends ChartBase {
       arrivals: it.row.totalArrivals,
       _color: hasSelection && it.code === selected ? '#D97745' : it.color,
       _selected: hasSelection ? it.code === selected : true
-    })).filter(p => p.x != null && Number.isFinite(p.y));
+    })).filter(p => p.x != null && p.y != null && Number.isFinite(p.y));
 
     // Subtle trendline (linear regression) for analytical context.
     let trend = [];
@@ -103,7 +103,9 @@ export class ScatterPlot extends ChartBase {
       });
     }
 
-    return { datasets, year };
+    const hasData = datasets.some(ds => (ds.data||[]).length && ds.label !== 'Trend');
+    if (!hasData) return { emptyMessage: 'No data available for this selection (requires biodiversity and tourism values).', datasets: [], year, hasData: false };
+    return { datasets, year, hasData: true };
   }
 
   getChartConfig(chartData) {

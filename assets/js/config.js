@@ -95,11 +95,11 @@ export const CONFIG = {
   INDICATORS: [
     {
       key: 'biodiversityIndex',
-      label: 'Bird Biodiversity Index (BBI)',
-      description: 'BBI (simulated, 0–100) = 0.70*R_norm + 0.30*H_norm. R = unique bird species richness (>=1 observation). H = Shannon diversity from bird observation counts. Normalized by S_max=8 (R_norm=R/S_max, H_norm=H/ln(S_max), normalized Shannon diversity). Protected-area share is NOT included. Null when bird observation records are insufficient/unavailable (e.g., county level).',
-      unit: 'BBI (0–100, simulated)',
-      mapTitle: 'Bird Biodiversity Index (BBI)',
-      mapSubtitle: 'BBI derived from bird richness and Shannon diversity',
+      label: 'Exploratory Bird Biodiversity Index',
+      description: 'Exploratory occurrence-based BBI (0–100) = 0.70*R_norm + 0.30*H_norm. R = observed species richness; H = Shannon diversity from occurrence records. Real mode uses a data-driven reference richness (maximum observed richness in the processed GBIF dataset, including national); mock mode retains the simulated S_max=8. Occurrence records are not abundance. Null when data are insufficient or unavailable (e.g., county level).',
+      unit: 'BBI (0–100, exploratory)',
+      mapTitle: 'Exploratory Bird Biodiversity Index',
+      mapSubtitle: 'Occurrence-based diversity; not abundance or ecosystem health',
       legendTitle: 'BBI',
       pages: ['overview', 'biodiversity', 'investment'],
       mapAvailable: true,
@@ -126,7 +126,7 @@ export const CONFIG = {
     {
       key: 'touristArrivals',
       label: 'Tourist Arrivals',
-      description: 'Total tourist arrivals (annual).',
+      description: 'Total annual tourist arrivals (Eurostat tour_occ_arn2 in real mode; simulated in mock mode).',
       unit: 'arrivals',
       mapTitle: 'Tourist Arrivals by Region',
       mapSubtitle: 'Annual tourist arrivals by region',
@@ -202,7 +202,7 @@ export const CONFIG = {
     {
       key: 'totalBirdSpecies',
       label: 'Total Bird Species',
-      description: 'Number of bird species with >=1 recorded observation in the selected year/area (simulated bird dataset, NUTS2-based). County level unavailable.',
+      description: 'Number of bird species with >=1 recorded observation in the selected year/area (real GBIF occurrences in real mode; simulated in mock mode). County level unavailable.',
       unit: 'species (recorded)',
       mapTitle: 'Bird Species Recorded by Region',
       mapSubtitle: 'Number of bird species with recorded observations',
@@ -231,7 +231,7 @@ export const CONFIG = {
     {
       key: 'birdObservations',
       label: 'Bird Observations',
-      description: 'Total recorded bird observations in selected year/area (simulated; observations != population/migration volume). NUTS2-based.',
+      description: 'Total recorded bird observations in selected year/area (real GBIF occurrences in real mode; simulated in mock mode; observations != population/migration volume). NUTS2-based.',
       unit: 'observations (recorded)',
       mapTitle: 'Bird Observations by Region',
       mapSubtitle: 'Total recorded bird observations (simulated dataset)',
@@ -286,16 +286,17 @@ export const CONFIG = {
     },
     {
       key: 'avgStayDuration',
-      label: 'Avg Stay (nights)',
-      description: 'Average stay duration.',
+      label: 'Avg Length of Stay (nights)',
+      description: 'Annual average length of stay = annual overnight stays / annual TOTAL tourist arrivals (Eurostat real mode). N/A when either component is unavailable.',
       unit: 'nights',
-      mapTitle: 'Average Stay by Region',
-      mapSubtitle: 'Average stay duration by region',
-      legendTitle: 'Avg Stay (nights)',
-      pages: [],
-      mapAvailable: false,
+      mapTitle: 'Average Length of Stay by Region',
+      mapSubtitle: 'Annual overnight stays per TOTAL arrival',
+      legendTitle: 'Avg Length of Stay',
+      pages: ['tourism'],
+      mapAvailable: true,
+      supportedLevels: ['national', 'nuts2'],
       colorScale: 'sequential',
-      dataAccessor: (row) => row?.avgStayDuration ?? null,
+      dataAccessor: (row) => row?.averageLengthOfStay ?? row?.avgStayDuration ?? null,
       format: (v) => v == null ? 'n/a' : Number(v).toFixed(1)
     },
     {
@@ -380,7 +381,7 @@ export const CONFIG = {
   MAP_INDICATORS_BY_PAGE: {
     overview: { default: 'biodiversityIndex', options: ['biodiversityIndex', 'touristArrivals', 'tourismGrowth', 'protectedAreaPct'] },
     biodiversity: { default: 'biodiversityIndex', options: ['totalBirdSpecies', 'birdObservations', 'biodiversityIndex', 'speciesRichness'] },
-    tourism: { default: 'touristArrivals', options: ['touristArrivals', 'overnightStays', 'accommodationCapacity', 'tourismGrowth', 'tourismIntensity'] },
+    tourism: { default: 'touristArrivals', options: ['touristArrivals', 'overnightStays', 'avgStayDuration', 'accommodationCapacity', 'tourismGrowth', 'tourismIntensity'] },
     investment: { default: 'eipi', options: ['eipi', 'biodiversityPotential', 'conservationValue', 'tourismOpportunity'] }
   },
 
@@ -438,5 +439,6 @@ export function formatNumber(num, decimals = 0) {
 }
 
 export function formatCompact(num) {
-  return new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(num);
+  if (num === null || num === undefined || !Number.isFinite(Number(num))) return 'n/a';
+  return new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(Number(num));
 }

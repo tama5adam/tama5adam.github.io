@@ -97,6 +97,25 @@ export class ChoroplethMap {
   }
 
   setBirdData(birdData) { this.birdData = birdData; }
+  birdRegionStats(regionCode) {
+    const yearRec = this.birdData?.records?.[this.currentYear]?.[regionCode];
+    if (!yearRec) return null;
+    const entries = Object.entries(yearRec);
+    const records = entries.reduce((s, [, months]) => s + (months || []).reduce((a, b) => a + (Number(b) || 0), 0), 0);
+    const species = entries.filter(([, months]) => (months || []).some(v => Number(v) > 0)).length;
+    const datasetRow = (this.birdData?.datasetsAnnual || []).find(r => r.region_code === regionCode && String(r.year) === String(this.currentYear));
+    const dashboardRow = this.data?.nuts2?.[regionCode]?.years?.[this.currentYear];
+    return {
+      species,
+      records,
+      datasets: datasetRow ? Number(datasetRow.unique_datasets) : null,
+      bbi: dashboardRow?.biodiversityIndex ?? null,
+      richness: dashboardRow?.speciesRichness ?? species,
+      shannon: dashboardRow?.shannonIndex ?? null,
+      rNorm: dashboardRow?.bbiComponents?.R_norm ?? null,
+      hNorm: dashboardRow?.bbiComponents?.H_norm ?? null
+    };
+  }
   setYear(year){ this.currentYear = year; this.updateYearStyles(); }
   setIndicator(ind){ this.currentIndicator = ind; this.render(this.data); }
   setSelectedRegion(code){ this.selectedRegion = code; this.render(this.data); }
@@ -240,7 +259,13 @@ export class ChoroplethMap {
         const meta = this.getIndicatorMeta();
         const raw = p.dataset.val;
         const value = raw === '' ? null : Number(raw);
-        tip.innerHTML = `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}`;
+        const birdStats = ['totalBirdSpecies', 'birdObservations', 'speciesRichness', 'biodiversityIndex'].includes(this.currentIndicator) ? this.birdRegionStats(p.dataset.id) : null;
+        const bbiTooltip = this.currentIndicator === 'biodiversityIndex' && birdStats
+          ? `<strong>${p.dataset.name}</strong><br>Exploratory Bird Biodiversity Index: ${birdStats.bbi == null ? 'n/a' : birdStats.bbi.toFixed(1)}<br>Observed richness: ${birdStats.richness == null ? 'n/a' : birdStats.richness}<br>Shannon H: ${birdStats.shannon == null ? 'n/a' : birdStats.shannon.toFixed(3)}<br>R_norm: ${birdStats.rNorm == null ? 'n/a' : birdStats.rNorm.toFixed(3)} · H_norm: ${birdStats.hNorm == null ? 'n/a' : birdStats.hNorm.toFixed(3)}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br><span style="color:#C4D4B8">BBI = (0.70×R_norm + 0.30×H_norm)×100; occurrences ≠ abundance.</span>`
+          : null;
+        tip.innerHTML = bbiTooltip || (birdStats
+          ? `<strong>${p.dataset.name}</strong><br>Observed species richness: ${birdStats.species == null ? 'n/a' : birdStats.species}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br>Contributing datasets: ${birdStats.datasets == null ? 'n/a' : birdStats.datasets}`
+          : `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}`);
       });
       p.addEventListener('mouseleave',()=>{ p.style.opacity='1'; tip.style.display='none'; });
     });

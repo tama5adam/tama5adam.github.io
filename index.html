@@ -94,6 +94,20 @@
     </div>
 
     <div class="sidebar-section">
+      <div class="sidebar-label">Data source</div>
+      <div class="filter-group">
+        <div class="filter-row">
+          <label for="dataSourceSelect">Source</label>
+          <select class="select" id="dataSourceSelect" aria-label="Data source">
+            <option value="mock">Simulated data</option>
+            <option value="real">Real data (Eurostat)</option>
+          </select>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:6px;">Real mode: annual tourist arrivals and monthly overnight stays (Eurostat). Other indicators may be unavailable or simulated.</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
       <div class="sidebar-label">Time Period</div>
       <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
         Use the year slider in the top toolbar to explore 2022–2025.
@@ -112,7 +126,6 @@
     </div>
 
     <div class="sidebar-section">
-      <div class="sidebar-label">Legend</div>
       <div class="legend" id="sidebarLegend"></div>
     </div>
   </aside>
@@ -132,6 +145,7 @@
     </div>
 
     <div class="kpi-strip" id="kpiStrip"></div>
+    <div class="bird-kpi-strip" id="birdKpiStrip" style="display:none;"></div>
 
     <!-- SINGLE CHART GRID - All 7 visualizations always present -->
     <section class="chart-grid" id="chartGrid">
@@ -169,8 +183,11 @@
       <article class="chart-card" id="cardMultiLine">
         <header class="chart-header">
           <div>
-            <h2 class="chart-title">Tourism Growth</h2>
+            <h2 class="chart-title" id="multiLineTitle">Tourism Growth</h2>
             <p class="chart-subtitle" id="multiLineSubtitle">Yearly arrivals by region (2022–2025)</p>
+          </div>
+          <div class="chart-actions">
+            <button class="chart-btn" id="nationalTrendToggle" type="button">National Total</button>
           </div>
         </header>
         <div class="chart-canvas">
@@ -199,24 +216,46 @@
             <h2 class="chart-title">Monthly Tourism Seasonality</h2>
             <p class="chart-subtitle" id="heatmapSubtitle">Overnight stays by NUTS 2 region and month (mock data)</p>
           </div>
+          <div class="chart-actions">
+            <button class="chart-btn active" id="heatmapViewSeasonal" type="button">Seasonal Index</button>
+            <button class="chart-btn" id="heatmapViewVolume" type="button">Volume</button>
+          </div>
         </header>
         <div class="chart-canvas">
           <canvas id="heatmapCalendar"></canvas>
           <div class="chart-loader" id="heatmapCalendar-loader"><div class="spinner"></div></div>
         </div>
+        <div class="heatmap-legend" id="heatmapLegend"></div>
       </article>
 
       <!-- Row 4: Horizontal Bar + Correlation Matrix -->
       <article class="chart-card" id="cardHorizontalBar">
         <header class="chart-header">
           <div>
-            <h2 class="chart-title">Investment Ranking</h2>
+            <h2 class="chart-title" id="horizontalBarTitle">Investment Ranking</h2>
             <p class="chart-subtitle" id="horizontalBarSubtitle">Composite ecotourism potential score</p>
+          </div>
+          <div class="chart-actions" id="arrivalsViewActions" style="display:none;">
+            <button class="chart-btn active" id="arrivalsViewVolume" type="button">Volume</button>
+            <button class="chart-btn" id="arrivalsViewComposition" type="button">% Composition</button>
           </div>
         </header>
         <div class="chart-canvas">
           <canvas id="horizontalBar"></canvas>
           <div class="chart-loader" id="horizontalBar-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
+      <article class="chart-card" id="cardAccommodationTypes">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Arrivals by Type of Accommodation</h2>
+            <p class="chart-subtitle" id="accommodationTypesSubtitle">Eurostat tour_occ_arn2 (real) — selected year and NUTS2 region</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="accommodationTypesChart"></canvas>
+          <div class="chart-loader" id="accommodationTypesChart-loader"><div class="spinner"></div></div>
         </div>
       </article>
 
@@ -233,6 +272,38 @@
         </div>
       </article>
 
+      <article class="chart-card full-width" id="cardBirdHeatmap">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Bird Seasonality</h2>
+            <p class="chart-subtitle" id="birdHeatmapSubtitle">Monthly recorded observations by NUTS2 region — seasonal index (region average = 100)</p>
+          </div>
+          <div class="chart-actions">
+            <button class="chart-btn active" id="birdHeatmapMetricIndex" type="button">Seasonal Index</button>
+            <button class="chart-btn" id="birdHeatmapMetricVolume" type="button">Recorded</button>
+            <button class="chart-btn" id="birdHeatmapRichness" type="button">Richness</button>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="birdHeatmapCalendar"></canvas>
+          <div class="chart-loader" id="birdHeatmapCalendar-loader"><div class="spinner"></div></div>
+        </div>
+        <div class="heatmap-legend" id="birdHeatmapLegend"></div>
+      </article>
+
+      <article class="chart-card" id="cardBirdSpecies">
+        <header class="chart-header">
+          <div>
+            <h2 class="chart-title">Regional Species Comparison</h2>
+            <p class="chart-subtitle" id="birdSpeciesSubtitle">Top recorded bird species — selected year and region (GBIF occurrences)</p>
+          </div>
+        </header>
+        <div class="chart-canvas">
+          <canvas id="birdSpeciesChart"></canvas>
+          <div class="chart-loader" id="birdSpeciesChart-loader"><div class="spinner"></div></div>
+        </div>
+      </article>
+
       <article class="chart-card full-width" id="cardBirdIntel" style="display:none;">
         <header class="chart-header">
           <div>
@@ -243,15 +314,20 @@
         <div style="padding:16px; display:grid; grid-template-columns: 1.2fr 1fr; gap:16px;">
           <div>
             <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Bird species seasonality (monthly recorded observations)</div>
-            <div style="height:320px; position:relative;"><canvas id="birdSeasonality"></canvas></div>
+            <div style="height:260px; position:relative;"><canvas id="birdSeasonality"></canvas></div>
           </div>
           <div>
-            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Species explorer (select a species)</div>
-            <div id="birdSpeciesList" style="display:grid; grid-template-columns:1fr; gap:8px; max-height:320px; overflow:auto;"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <input id="birdSearch" type="search" placeholder="Search bird species by common or scientific name..." style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border-light);border-radius:8px;background:var(--white);color:var(--text-primary);font-size:12px;">
+              <button id="birdSearchClear" class="chart-btn" type="button">Clear</button>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;" id="birdSearchCount">Species explorer</div>
+            <div id="birdSpeciesList" style="display:grid; grid-template-columns:1fr; gap:8px; max-height:260px; overflow:auto;"></div>
           </div>
         </div>
         <div id="birdSpeciesDetail" style="padding:0 16px 16px 16px; font-size:13px; color:var(--text-secondary);"></div>
-        <div style="padding:0 16px 14px 16px; font-size:11px; color:var(--text-muted);">Bird photos: Wikimedia Commons (see per-species attribution). Simulated observation counts; not real GBIF data.</div>
+        <div id="birdQuality" class="bird-quality" style="padding:0 16px 14px 16px;"></div>
+        <div id="birdDataFooter" style="padding:0 16px 14px 16px; font-size:11px; color:var(--text-muted);">Bird photos: Wikimedia Commons (see per-species attribution). Simulated observation counts; not real GBIF data.</div>
       </article>
     </section>
 

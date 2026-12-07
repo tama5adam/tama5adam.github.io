@@ -1,0 +1,712 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "expected_nuts2_observations": 96,
+  "actual_nuts2_observations": 96,
+  "expected_national_observations": 12,
+  "actual_national_observations": 12,
+  "missing_nuts2_keys": [],
+  "missing_national_keys": [],
+  "duplicate_count": 0,
+  "duplicates": [],
+  "missing_value_rows_count": 0,
+  "missing_value_rows": [],
+  "regional_totals_by_year_residence": [
+    {
+      "year": 2022,
+      "residence": "TOTAL",
+      "arrivals_sum": 12374615,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "residence": "TOTAL",
+      "arrivals_sum": 13665729,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "residence": "TOTAL",
+      "arrivals_sum": 14282566,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "residence": "TOTAL",
+      "arrivals_sum": 13937145,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2022,
+      "residence": "DOM",
+      "arrivals_sum": 10712281,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "residence": "DOM",
+      "arrivals_sum": 11562950,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "residence": "DOM",
+      "arrivals_sum": 11894934,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "residence": "DOM",
+      "arrivals_sum": 11345942,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2022,
+      "residence": "FOR",
+      "arrivals_sum": 1662334,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "residence": "FOR",
+      "arrivals_sum": 2102779,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "residence": "FOR",
+      "arrivals_sum": 2387632,
+      "observations": 8,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "residence": "FOR",
+      "arrivals_sum": 2591203,
+      "observations": 8,
+      "missing_observations": 0
+    }
+  ],
+  "national_totals_by_year_residence": [
+    {
+      "year": 2022,
+      "residence": "TOTAL",
+      "arrivals_sum": 12374615,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "residence": "TOTAL",
+      "arrivals_sum": 13665729,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "residence": "TOTAL",
+      "arrivals_sum": 14282566,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "residence": "TOTAL",
+      "arrivals_sum": 13937145,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2022,
+      "residence": "DOM",
+      "arrivals_sum": 10712281,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "residence": "DOM",
+      "arrivals_sum": 11562950,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "residence": "DOM",
+      "arrivals_sum": 11894934,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "residence": "DOM",
+      "arrivals_sum": 11345942,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2022,
+      "residence": "FOR",
+      "arrivals_sum": 1662334,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "residence": "FOR",
+      "arrivals_sum": 2102779,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "residence": "FOR",
+      "arrivals_sum": 2387632,
+      "observations": 1,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "residence": "FOR",
+      "arrivals_sum": 2591203,
+      "observations": 1,
+      "missing_observations": 0
+    }
+  ],
+  "residence_reconciliation": [
+    {
+      "region_code": "RO",
+      "year": 2022,
+      "total": 12374615,
+      "domestic": 10712281,
+      "foreign": 1662334,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO",
+      "year": 2023,
+      "total": 13665729,
+      "domestic": 11562950,
+      "foreign": 2102779,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO",
+      "year": 2024,
+      "total": 14282566,
+      "domestic": 11894934,
+      "foreign": 2387632,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO",
+      "year": 2025,
+      "total": 13937145,
+      "domestic": 11345942,
+      "foreign": 2591203,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2022,
+      "total": 1714143,
+      "domestic": 1539724,
+      "foreign": 174419,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2023,
+      "total": 1860275,
+      "domestic": 1643731,
+      "foreign": 216544,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2024,
+      "total": 1891141,
+      "domestic": 1656934,
+      "foreign": 234207,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO11",
+      "year": 2025,
+      "total": 1793469,
+      "domestic": 1531913,
+      "foreign": 261556,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2022,
+      "total": 2920373,
+      "domestic": 2629778,
+      "foreign": 290595,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2023,
+      "total": 3199106,
+      "domestic": 2774976,
+      "foreign": 424130,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2024,
+      "total": 3217058,
+      "domestic": 2741351,
+      "foreign": 475707,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO12",
+      "year": 2025,
+      "total": 3130345,
+      "domestic": 2602124,
+      "foreign": 528221,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2022,
+      "total": 1406139,
+      "domestic": 1283785,
+      "foreign": 122354,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2023,
+      "total": 1501355,
+      "domestic": 1370231,
+      "foreign": 131124,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2024,
+      "total": 1507613,
+      "domestic": 1362097,
+      "foreign": 145516,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO21",
+      "year": 2025,
+      "total": 1404699,
+      "domestic": 1261067,
+      "foreign": 143632,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2022,
+      "total": 1877572,
+      "domestic": 1797404,
+      "foreign": 80168,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2023,
+      "total": 2065564,
+      "domestic": 1978911,
+      "foreign": 86653,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2024,
+      "total": 2293267,
+      "domestic": 2195669,
+      "foreign": 97598,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO22",
+      "year": 2025,
+      "total": 2370491,
+      "domestic": 2268344,
+      "foreign": 102147,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2022,
+      "total": 999171,
+      "domestic": 924863,
+      "foreign": 74308,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2023,
+      "total": 1099756,
+      "domestic": 993143,
+      "foreign": 106613,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2024,
+      "total": 1183013,
+      "domestic": 1059894,
+      "foreign": 123119,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO31",
+      "year": 2025,
+      "total": 1024153,
+      "domestic": 902604,
+      "foreign": 121549,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2022,
+      "total": 1833796,
+      "domestic": 1066534,
+      "foreign": 767262,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2023,
+      "total": 2038169,
+      "domestic": 1085971,
+      "foreign": 952198,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2024,
+      "total": 2204978,
+      "domestic": 1086272,
+      "foreign": 1118706,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO32",
+      "year": 2025,
+      "total": 2278005,
+      "domestic": 1066348,
+      "foreign": 1211657,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2022,
+      "total": 788990,
+      "domestic": 757374,
+      "foreign": 31616,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2023,
+      "total": 956631,
+      "domestic": 913695,
+      "foreign": 42936,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2024,
+      "total": 998976,
+      "domestic": 956138,
+      "foreign": 42838,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO41",
+      "year": 2025,
+      "total": 927656,
+      "domestic": 877619,
+      "foreign": 50037,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2022,
+      "total": 834431,
+      "domestic": 712819,
+      "foreign": 121612,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2023,
+      "total": 944873,
+      "domestic": 802292,
+      "foreign": 142581,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2024,
+      "total": 986520,
+      "domestic": 836579,
+      "foreign": 149941,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    },
+    {
+      "region_code": "RO42",
+      "year": 2025,
+      "total": 1008327,
+      "domestic": 835923,
+      "foreign": 172404,
+      "comparable": true,
+      "difference_domestic_plus_foreign_minus_total": 0,
+      "difference_pct_of_total": 0.0
+    }
+  ],
+  "residence_reconciliation_mismatches": [],
+  "annual_reconciliation_regional_vs_national": [
+    {
+      "year": 2022,
+      "residence": "TOTAL",
+      "regional_sum": 12374615,
+      "national_sum": 12374615,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "residence": "TOTAL",
+      "regional_sum": 13665729,
+      "national_sum": 13665729,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "residence": "TOTAL",
+      "regional_sum": 14282566,
+      "national_sum": 14282566,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "residence": "TOTAL",
+      "regional_sum": 13937145,
+      "national_sum": 13937145,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "residence": "DOM",
+      "regional_sum": 10712281,
+      "national_sum": 10712281,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "residence": "DOM",
+      "regional_sum": 11562950,
+      "national_sum": 11562950,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "residence": "DOM",
+      "regional_sum": 11894934,
+      "national_sum": 11894934,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "residence": "DOM",
+      "regional_sum": 11345942,
+      "national_sum": 11345942,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "residence": "FOR",
+      "regional_sum": 1662334,
+      "national_sum": 1662334,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "residence": "FOR",
+      "regional_sum": 2102779,
+      "national_sum": 2102779,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "residence": "FOR",
+      "regional_sum": 2387632,
+      "national_sum": 2387632,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "residence": "FOR",
+      "regional_sum": 2591203,
+      "national_sum": 2591203,
+      "regional_observations": 8,
+      "national_observations": 1,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    }
+  ],
+  "excel_extract_validation": {
+    "performed": false,
+    "reason": "No supplied Eurostat Excel extract was found in the repository for comparison."
+  }
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "scientific_name": "Pica pica (Linnaeus, 1758)",
+    "common_name": "Eurasian Magpie",
+    "image_path": "assets/img/birds/pica-pica-linnaeus-1758.jpg",
+    "creator": "Unknown",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.AVES.140355_2_-_Pica_pica_pica_(Linnaeus,_1758)_-_Corvidae_-_bird_skin_specimen.jpeg",
+    "license": "CC0",
+    "attribution": "Unknown / Wikimedia Commons / CC0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Parus major",
+    "common_name": "Great Tit",
+    "image_path": "assets/img/birds/parus-major.jpg",
+    "creator": "Darkone",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Great_Tit_(Parus_major)_1.jpg",
+    "license": "CC BY-SA 2.5",
+    "attribution": "Darkone / Wikimedia Commons / CC BY-SA 2.5",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Passer domesticus (Linnaeus, 1758)",
+    "common_name": "House Sparrow",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Streptopelia decaocto (Frivaldszky, 1838)",
+    "common_name": "Eurasian Collared Dove",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Corvus cornix",
+    "common_name": "Hooded Crow",
+    "image_path": "assets/img/birds/corvus-cornix.jpg",
+    "creator": "Zeynel Cebeci",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Corvus_cornix,_Adana_2017-07-29_01-6.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Zeynel Cebeci / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Anas platyrhynchos",
+    "common_name": "Mallard",
+    "image_path": "assets/img/birds/anas-platyrhynchos.jpg",
+    "creator": "Commonists",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_(Male)_in_Locarno.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Commonists / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Fringilla coelebs",
+    "common_name": "Common Chaffinch",
+    "image_path": "assets/img/birds/fringilla-coelebs.jpg",
+    "creator": "Charles J. Sharp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chaffinch_(Fringilla_coelebs)_male.jpg",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Charles J. Sharp / Wikimedia Commons / CC BY-SA 3.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Hirundo rustica",
+    "common_name": "Barn Swallow",
+    "image_path": "assets/img/birds/hirundo-rustica.jpg",
+    "creator": "JyotiPN",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Barn_Swallows_(Hirundo_rustica)_,_spotted_in_Jorhat,_Assam_DSC_0156.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "JyotiPN / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Corvus frugilegus",
+    "common_name": "Rook",
+    "image_path": "assets/img/birds/corvus-frugilegus.jpg",
+    "creator": "Jakub Ha\u0142un",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Corvus_frugilegus,_Krak%C3%B3w,_20230225_0900_2882.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Jakub Ha\u0142un / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Turdus merula",
+    "common_name": "Eurasian Blackbird",
+    "image_path": "assets/img/birds/turdus-merula.jpg",
+    "creator": "Charles J. Sharp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Common_Blackbird_(Turdus_merula_mauritanicus)_female.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Charles J. Sharp / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Columba livia J.F.Gmelin, 1789",
+    "common_name": "Rock Dove",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Buteo buteo (Linnaeus, 1758)",
+    "common_name": "Common Buzzard",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Cyanistes caeruleus (Linnaeus, 1758)",
+    "common_name": "Blue Tit",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Sturnus vulgaris",
+    "common_name": "Common Starling",
+    "image_path": "assets/img/birds/sturnus-vulgaris.jpg",
+    "creator": "Charles J. Sharp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:European_starling_(Sturnus_vulgaris)_in_flight_Almoloya_composite.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Charles J. Sharp / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Ardea cinerea",
+    "common_name": "Grey Heron",
+    "image_path": "assets/img/birds/ardea-cinerea.jpg",
+    "creator": "Basile Morin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ardea_cinerea_(Grey_heron)_eating_fish.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Basile Morin / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Passer montanus (Linnaeus, 1758)",
+    "common_name": "Eurasian Tree Sparrow",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Falco tinnunculus",
+    "common_name": "Common Kestrel",
+    "image_path": "assets/img/birds/falco-tinnunculus.jpg",
+    "creator": "Alexey V. Kurochkin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Common_kestrel_(Falco_tinnunculus)_female_(IMGP1648r1).jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Alexey V. Kurochkin / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Columba palumbus",
+    "common_name": "Common Wood Pigeon",
+    "image_path": "assets/img/birds/columba-palumbus.jpg",
+    "creator": "Roger Culos",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_azorica_MHNT.ZOO.2010.11.232.43.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Roger Culos / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Chroicocephalus ridibundus (Linnaeus, 1766)",
+    "common_name": "Black-headed Gull",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Phalacrocorax carbo (Linnaeus, 1758)",
+    "common_name": "Great Cormorant",
+    "image_path": "assets/img/birds/phalacrocorax-carbo-linnaeus-1758.jpg",
+    "creator": "Dinesh Valke from Thane, India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_(Linnaeus,_1758)_(49104558373).jpg",
+    "license": "CC BY-SA 2.0",
+    "attribution": "Dinesh Valke from Thane, India / Wikimedia Commons / CC BY-SA 2.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Fulica atra",
+    "common_name": "Eurasian Coot",
+    "image_path": "assets/img/birds/fulica-atra.jpg",
+    "creator": "Charles J. Sharp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Australian_coot_(Fulica_atra_australis)_juvenile_Mount_Lofty.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Charles J. Sharp / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Carduelis carduelis (Linnaeus, 1758)",
+    "common_name": "European Goldfinch",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Cygnus olor (J.F.Gmelin, 1789)",
+    "common_name": "Mute Swan",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Motacilla alba",
+    "common_name": "White Wagtail",
+    "image_path": "assets/img/birds/motacilla-alba.jpg",
+    "creator": "Stephan Sprinz",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bachstelze_(motacilla_alba)_auf_Singwarte_-_Spiekeroog,_Nationalpark_nieders%C3%A4chsisches_Wattenmeer.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Stephan Sprinz / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Phasianus colchicus",
+    "common_name": "Common Pheasant",
+    "image_path": "assets/img/birds/phasianus-colchicus.jpg",
+    "creator": "Charles J. Sharp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Common_pheasant_(Phasianus_colchicus)_cock_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Charles J. Sharp / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Coloeus monedula (Linnaeus, 1758)",
+    "common_name": "Western Jackdaw",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Corvus corax",
+    "common_name": "Common Raven",
+    "image_path": "assets/img/birds/corvus-corax.jpg",
+    "creator": "Charles J. Sharp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Common_raven_(Corvus_corax_principalis)_Numa_Creek.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Charles J. Sharp / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Garrulus glandarius (Linnaeus, 1758)",
+    "common_name": "Eurasian Jay",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Ardea alba",
+    "common_name": "Great Egret",
+    "image_path": "assets/img/birds/ardea-alba.jpg",
+    "creator": "Calibas",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ardea_alba4.jpg",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Calibas / Wikimedia Commons / CC BY-SA 3.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Circus aeruginosus (Linnaeus, 1758)",
+    "common_name": "Western Marsh Harrier",
+    "image_path": "assets/img/birds/circus-aeruginosus-linnaeus-1758.jpg",
+    "creator": "Dinesh Valke from Thane, India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bird_Circus_aeruginosus_(Linnaeus,_1758)_(50795686296).jpg",
+    "license": "CC BY-SA 2.0",
+    "attribution": "Dinesh Valke from Thane, India / Wikimedia Commons / CC BY-SA 2.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Microcarbo pygmaeus (Pallas, 1773)",
+    "common_name": "Pygmy Cormorant",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Lanius collurio",
+    "common_name": "Red-backed Shrike",
+    "image_path": "assets/img/birds/lanius-collurio.jpg",
+    "creator": "Zeynel Cebeci",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lanius_collurio_-_Red-backed_shrike_07-2.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Zeynel Cebeci / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Ciconia ciconia (Linnaeus, 1758)",
+    "common_name": "White Stork",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Merops apiaster",
+    "common_name": "European Bee-eater",
+    "image_path": "assets/img/birds/merops-apiaster.jpg",
+    "creator": "El Golli Mohamed",
+    "source_url": "https://commons.wikimedia.org/wiki/File:European_Bee-eater_(Merops_apiaster)_at_Ichkeul_NP.jpg",
+    "license": "CC BY-SA 4.0",
+    "attribution": "El Golli Mohamed / Wikimedia Commons / CC BY-SA 4.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Erithacus rubecula (Linnaeus, 1758)",
+    "common_name": "European Robin",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Phylloscopus collybita (Vieillot, 1817)",
+    "common_name": "Common Chiffchaff",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Chloris chloris (Linnaeus, 1758)",
+    "common_name": "European Greenfinch",
+    "image_path": "assets/img/birds/chloris-chloris-linnaeus-1758.jpg",
+    "creator": "Unknown",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.AVES.103859_-_Carduelis_chloris_chloris_(Linnaeus,_1758)_-_Fringillidae_-_bird_skin_specimen.jpeg",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Unknown / Wikimedia Commons / CC BY-SA 3.0",
+    "image_source": "Wikimedia Commons"
+  },
+  {
+    "scientific_name": "Larus michahellis J.F.Naumann, 1840",
+    "common_name": "Yellow-legged Gull",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Dendrocopos major (Linnaeus, 1758)",
+    "common_name": "Great Spotted Woodpecker",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  },
+  {
+    "scientific_name": "Phoenicurus ochruros (S.G.Gmelin, 1774)",
+    "common_name": "Black Redstart",
+    "image_path": null,
+    "creator": null,
+    "source_url": null,
+    "license": null,
+    "attribution": null,
+    "image_source": null
+  }
+]
