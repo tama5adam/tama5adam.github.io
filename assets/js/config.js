@@ -95,12 +95,12 @@ export const CONFIG = {
   INDICATORS: [
     {
       key: 'biodiversityIndex',
-      label: 'Exploratory Bird Biodiversity Index',
-      description: 'Exploratory occurrence-based BBI (0–100) = 0.70*R_norm + 0.30*H_norm. R = observed species richness; H = Shannon diversity from occurrence records. Real mode uses a data-driven reference richness (maximum observed richness in the processed GBIF dataset, including national); mock mode retains the simulated S_max=8. Occurrence records are not abundance. Null when data are insufficient or unavailable (e.g., county level).',
-      unit: 'BBI (0–100, exploratory)',
-      mapTitle: 'Exploratory Bird Biodiversity Index',
+      label: 'Bird Occurrence Diversity Index',
+      description: 'Exploratory occurrence-based BODI (0–100) = 0.70*R_norm + 0.30*H_norm. R = observed species richness; H = Shannon diversity from occurrence records. Normalized within compared units only (never against national aggregate). Minimum 30 records required; otherwise "insufficient data." Occurrence records are not abundance.',
+      unit: 'BODI (0–100, exploratory)',
+      mapTitle: 'Bird Occurrence Diversity Index',
       mapSubtitle: 'Occurrence-based diversity; not abundance or ecosystem health',
-      legendTitle: 'BBI',
+      legendTitle: 'BODI',
       pages: ['overview', 'biodiversity', 'investment'],
       mapAvailable: true,
       supportedLevels: ['national', 'nuts2'],

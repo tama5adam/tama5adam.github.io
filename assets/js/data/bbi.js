@@ -1,16 +1,17 @@
 import { CONFIG } from '../config.js';
 
-const BBI_METHOD = {
-  formula: 'BBI = (0.70 * R_norm + 0.30 * H_norm) * 100',
+const BODI_METHOD = {
+  formula: 'BODI = (0.70 * R_norm + 0.30 * H_norm) * 100',
   richness: 'R = number of species with at least one occurrence record',
   shannon: 'H = -sum(p_i * ln(p_i)), p_i = occurrence records for species i / total occurrence records',
   normalization: 'R_norm = R / R_reference; H_norm = H / ln(R_reference)',
-  reference_basis: 'maximum observed species richness across all evaluated region-years, including the national aggregate',
+  reference_basis: 'maximum observed species richness across the compared units only (NUTS2 regions or counties being compared). National aggregate is never used as reference.',
+  minimum_records: 'A unit must have at least 30 occurrence records to be scored; otherwise flagged as "insufficient data."',
   interpretation: 'Exploratory occurrence-based diversity only; occurrence records are not abundance and recording effort strongly affects the result.',
   limitations: [
     'GBIF occurrence records are not abundance measurements.',
     'Recording effort and survey coverage vary by region and year.',
-    'The data-driven reference is the observed maximum in this dataset, not a species pool or carrying capacity.',
+    'The data-driven reference is the observed maximum among compared units, not a species pool or carrying capacity.',
     'Not a definitive ecosystem-health or conservation-ranking index.'
   ]
 };
@@ -62,7 +63,7 @@ function richnessOf(counts) {
   return values.filter(v => Number(v) > 0).length;
 }
 
-export function computeBbiFromCounts(counts, referenceRichness) {
+export function computeBbiFromCounts(counts, referenceRichness, minRecords = 30) {
   const values = (counts instanceof Map ? [...counts.values()] : Object.values(counts || {}))
     .map(Number)
     .filter(v => Number.isFinite(v) && v > 0);
@@ -70,6 +71,9 @@ export function computeBbiFromCounts(counts, referenceRichness) {
   const richness = values.length;
   if (total <= 0 || richness < 2) {
     return { insufficient: true, reason: total <= 0 ? 'zero occurrence records' : 'insufficient species richness', richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
+  }
+  if (total < minRecords) {
+    return { insufficient: true, reason: `insufficient data (fewer than ${minRecords} records)`, richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
   }
   if (!Number.isFinite(referenceRichness) || referenceRichness <= 1) {
     return { insufficient: true, reason: 'invalid reference richness', richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
@@ -100,7 +104,7 @@ export function buildBbiLookup(birdData) {
   const years = [...new Set([...CONFIG.YEARS.map(String), ...Object.keys(counts.national)])].sort();
   const allRichness = [];
   counts.byRegion.forEach(value => allRichness.push(richnessOf(value)));
-  counts.national.forEach(value => allRichness.push(richnessOf(value)));
+  // National is NOT included in reference — normalize within compared units only
   const referenceRichness = allRichness.length ? Math.max(...allRichness) : null;
 
   const byRegion = {};
@@ -115,7 +119,7 @@ export function buildBbiLookup(birdData) {
 
   return {
     referenceRichness,
-    method: { ...BBI_METHOD, reference_species_richness: referenceRichness },
+    method: { ...BODI_METHOD, reference_species_richness: referenceRichness },
     byRegion,
     national
   };
