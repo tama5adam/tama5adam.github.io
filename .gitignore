@@ -4,3 +4,5 @@ data/raw/gbif/*.zip
 
 # OS
 .DS_Store
+node_modules/
+package*.json
