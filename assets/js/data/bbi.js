@@ -104,12 +104,13 @@ export function computeBbiFromCounts(counts, referenceRichness, minRecords = 100
     return { insufficient: true, reason: total <= 0 ? 'zero occurrence records' : 'insufficient species richness', richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
   }
   if (total < minRecords) {
-    return { insufficient: true, reason: `insufficient data (fewer than ${minRecords} records)`, richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
+    return { insufficient: true, reason: `insufficient data (fewer than ${minRecords} records)`, richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total, low_confidence: true };
   }
   if (!Number.isFinite(referenceRichness) || referenceRichness <= 1) {
     return { insufficient: true, reason: 'invalid reference richness', richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
   }
   const countsObj = counts instanceof Map ? Object.fromEntries(counts) : (counts || {});
+  const low_confidence = total < 300;
   const rRichness = rarefiedRichness(countsObj, rarefyN);
   const rShannon = rarefiedShannon(countsObj, rarefyN);
   const rNorm = Math.min(1, rRichness / referenceRichness);
@@ -125,7 +126,8 @@ export function computeBbiFromCounts(counts, referenceRichness, minRecords = 100
     rNorm,
     hNorm,
     totalOccurrences: total,
-    referenceRichness
+    referenceRichness,
+    low_confidence
   };
 }
 

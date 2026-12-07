@@ -1,8 +1,8 @@
 {
   "total_records": 433836,
-  "assigned_to_county": 429581,
-  "unassigned": 4255,
-  "assignment_rate": 99.02,
+  "assigned_to_county": 432682,
+  "unassigned": 1154,
+  "assignment_rate": 99.73,
   "county_rows": 168,
   "counties_with_data": 42,
   "issues": [],
@@ -17,9 +17,8 @@
     "RO12 2024: 71 records not assigned to any county (unassigned or outside boundaries)",
     "RO12 2025: 353 records not assigned to any county (unassigned or outside boundaries)",
     "RO21 2023: 21 records not assigned to any county (unassigned or outside boundaries)",
-    "RO21 2022: 23 records not assigned to any county (unassigned or outside boundaries)",
-    "RO41 2024: 47 records not assigned to any county (unassigned or outside boundaries)",
-    "RO41 2023: 1 records not assigned to any county (unassigned or outside boundaries)"
+    "RO21 2022: 22 records not assigned to any county (unassigned or outside boundaries)",
+    "RO41 2024: 33 records not assigned to any county (unassigned or outside boundaries)"
   ],
   "source": "GBIF spatial join (point-in-polygon, GISCO county boundaries)",
   "note": "County totals may not fully reconcile with NUTS2 totals due to records falling outside county boundaries or in border areas."

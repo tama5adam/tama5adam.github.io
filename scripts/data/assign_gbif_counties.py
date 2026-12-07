@@ -7,7 +7,7 @@ reconcile with NUTS2 totals.
 """
 
 from __future__ import annotations
-import csv, json, sys
+import csv, json, sys, math
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -70,18 +70,44 @@ for f in GEO["features"]:
     region = f["properties"]["NUTS_ID"][:4]
     FEATURES_BY_REGION.setdefault(region, []).append(f)
 
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371.0
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat/2)**2 + math.cos(math.radians(lat1))*math.cos(math.radians(lat2))*math.sin(dlon/2)**2
+    return R * 2 * math.asin(math.sqrt(a))
+
+
+def nearest_county(lat, lon):
+    best = None
+    bd = 1e9
+    for f in GEO["features"]:
+        polys = [f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"]
+        for poly in polys:
+            for ring in poly:
+                for pt in ring:
+                    d = haversine(lat, lon, pt[1], pt[0])
+                    if d < bd:
+                        bd = d
+                        best = f["properties"]["NUTS_ID"]
+    return NUTS3_TO_COUNTY.get(best), bd
+
+
 def assign_county(lat, lon, region_hint=None):
     candidates = GEO["features"]
     if region_hint and region_hint in FEATURES_BY_REGION:
         candidates = FEATURES_BY_REGION[region_hint]
     for f in candidates:
         if point_in_geom(lon, lat, f["geometry"]):
-            return NUTS3_TO_COUNTY.get(f["properties"]["NUTS_ID"])
-    # Fallback: try all
+            return NUTS3_TO_COUNTY.get(f["properties"]["NUTS_ID"]), "direct"
     for f in GEO["features"]:
         if point_in_geom(lon, lat, f["geometry"]):
-            return NUTS3_TO_COUNTY.get(f["properties"]["NUTS_ID"])
-    return None
+            return NUTS3_TO_COUNTY.get(f["properties"]["NUTS_ID"]), "direct"
+    # Proximity rule
+    county, dist = nearest_county(lat, lon)
+    if county and dist < 1.0:
+        return county, "assigned_by_proximity"
+    return None, "unassigned"
 
 
 def main():
@@ -106,7 +132,7 @@ def main():
             year = row["year"]
             species = row["scientific_name"]
             region = row["region_code"]
-            county = assign_county(lat, lon, region)
+            county, status = assign_county(lat, lon, region)
             if county is None:
                 unassigned += 1
                 continue
