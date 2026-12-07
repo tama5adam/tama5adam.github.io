@@ -1,0 +1,6 @@
+# Large data artifacts (generated / downloaded locally, not committed)
+data/processed/gbif/bird_observations.csv
+data/raw/gbif/*.zip
+
+# OS
+.DS_Store
