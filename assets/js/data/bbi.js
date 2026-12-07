@@ -134,7 +134,7 @@ export function buildBbiLookup(birdData) {
   const counts = monthly?.length ? countsFromMonthly(monthly) : countsFromRecords(birdData?.records);
   const years = [...new Set([...CONFIG.YEARS.map(String), ...Object.keys(counts.national)])].sort();
   const allRichness = [];
-  counts.byRegion.forEach(value => allRichness.push(richnessOf(value)));
+  counts.byRegion.forEach(value => allRichness.push(value instanceof Map ? value.size : Object.keys(value || {}).filter(k => Number(value[k]) > 0).length));
   // National is NOT included in reference — normalize within compared units only
   const referenceRichness = allRichness.length ? Math.max(...allRichness) : null;
 
