@@ -14,7 +14,6 @@ export class Toolbar {
     this._playTimer = null;
 
     this.bindRegionSelector();
-    this.bindLevelSelector();
     this.bindExport();
     this.bindThemeToggle();
     this.bindSidebarToggle();
@@ -27,15 +26,6 @@ export class Toolbar {
     if (select) {
       select.addEventListener('change', (e) => {
         this.emit('regionChange', e.target.value);
-      });
-    }
-  }
-
-  bindLevelSelector() {
-    const select = this.element.querySelector('#levelSelect');
-    if (select) {
-      select.addEventListener('change', (e) => {
-        this.emit('levelChange', e.target.value);
       });
     }
   }
@@ -173,17 +163,6 @@ export class Toolbar {
     const select = this.element.querySelector('#regionSelect');
     if (select) {
       select.innerHTML = regions.map(r => `<option value="${r.code}">${r.name}</option>`).join('');
-    }
-  }
-
-  updateLevelOptions() {
-    const select = this.element.querySelector('#levelSelect');
-    if (select) {
-      select.innerHTML = `
-        <option value="national">National</option>
-        <option value="nuts2">NUTS 2 Regions</option>
-        <option value="county">Counties</option>
-      `;
     }
   }
 

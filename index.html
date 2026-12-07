@@ -35,12 +35,6 @@
       <div class="toolbar-divider"></div>
       <button class="toolbar-btn filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="toolbarFilters" type="button">Filters</button>
       <div class="toolbar-filters" id="toolbarFilters">
-        <label class="toolbar-field"><span class="toolbar-field-label">Analysis level</span>
-        <select class="toolbar-select" id="levelSelect" aria-label="Analysis level">
-          <option value="national">National</option>
-          <option value="nuts2" selected>NUTS 2 Regions</option>
-          <option value="county">Counties</option>
-        </select></label>
         <label class="toolbar-field"><span class="toolbar-field-label">Geographic selection</span>
         <select class="toolbar-select" id="regionSelect" aria-label="Select region"></select></label>
         <button class="toolbar-btn" id="resetFiltersBtn" title="Reset filters" type="button">Reset filters</button>
@@ -119,8 +113,8 @@
       <div class="sidebar-label">Map Indicator</div>
       <div class="filter-group">
         <div class="filter-row">
-          <label for="indicatorSelect">Indicator</label>
-          <select class="select" id="indicatorSelect" aria-label="Select map indicator"></select>
+          <label for="indicatorSelect" style="display:none">Indicator</label>
+          <select class="select" id="indicatorSelect" aria-label="Select map indicator" style="display:none"></select>
         </div>
       </div>
     </div>

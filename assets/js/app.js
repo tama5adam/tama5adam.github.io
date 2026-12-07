@@ -38,7 +38,7 @@ let sidebar, toolbar, kpiStrip, reportPage;
 
 // State
 let currentView = 'overview';
-let currentLevel = 'nuts2';
+let currentLevel = 'county';
 let currentRegion = 'ALL';
 let currentYear = CONFIG.YEARS[CONFIG.YEARS.length - 1];
 let currentIndicator = 'biodiversityIndex';
@@ -156,9 +156,6 @@ async function initApp() {
   const years = (dashboardData?.metadata?.coverage?.yearsList) || CONFIG.YEARS;
   if (!years.includes(currentYear)) currentYear = years[years.length - 1];
   populateSelectors();
-  // Ensure startup reflects real default state (not hardcoded HTML defaults).
-  const levelSelect = document.getElementById('levelSelect');
-  if (levelSelect) levelSelect.value = currentLevel;
   updateDataSourceBanner();
   applyViewConfig(currentView);
   renderAll();
@@ -194,19 +191,12 @@ function wireEvents() {
 
   toolbar.on('regionChange', (region) => {
     currentRegion = region;
-    if (charts.choropleth) charts.choropleth.setSelectedRegion(region === 'ALL' || region === 'RO' ? null : region);
+    // Derive level from selection: NUTS2 code → nuts2, county code → county, ALL → county (national aggregate internally)
+    const isNuts2 = CONFIG.NUTS2_REGIONS.some(r => r.code === region);
+    currentLevel = (region !== 'ALL' && isNuts2) ? 'nuts2' : 'county';
+    if (charts.choropleth) charts.choropleth.setGeographicLevel('county');
+    if (charts.choropleth) charts.choropleth.setSelectedRegion(region === 'ALL' ? null : region);
     renderAll();
-  });
-  toolbar.on('levelChange', (level) => {
-    currentLevel = level;
-    updateRegionSelector(level);
-    if (charts.choropleth) charts.choropleth.setGeographicLevel(level);
-    currentRegion = getDefaultRegionForLevel(level);
-    const regionSelect = document.getElementById('regionSelect');
-    if (regionSelect) regionSelect.value = currentRegion;
-    if (charts.choropleth) charts.choropleth.setSelectedRegion(currentRegion === 'ALL' ? null : currentRegion);
-    renderAll();
-    syncMapHeader(currentIndicator || getIndicatorForView(currentView), currentYear);
   });
   toolbar.on('export', () => exportDashboard());
   sidebar.on('dataSourceChange', (src) => {
@@ -238,18 +228,16 @@ function wireEvents() {
   const resetBtn = document.getElementById('resetFiltersBtn');
   if (resetBtn) resetBtn.addEventListener('click', () => {
     // Restore exact startup defaults (view stays).
-    currentLevel = 'nuts2';
+    currentLevel = 'county';
     currentRegion = 'ALL';
     currentYear = (dashboardData?.metadata?.coverage?.yearsList || CONFIG.YEARS).slice(-1)[0] || CONFIG.YEARS[CONFIG.YEARS.length - 1];
     mapIndicatorByView[currentView] = (CONFIG.MAP_INDICATORS_BY_PAGE[currentView] || CONFIG.MAP_INDICATORS_BY_PAGE.overview).default;
     currentIndicator = getIndicatorForView(currentView);
 
-    const levelSelect = document.getElementById('levelSelect');
-    if (levelSelect) levelSelect.value = currentLevel;
-    updateRegionSelector(currentLevel);
+    updateRegionSelector();
     const regionSelect = document.getElementById('regionSelect');
     if (regionSelect) regionSelect.value = 'ALL';
-    if (charts.choropleth) { charts.choropleth.setGeographicLevel('nuts2'); charts.choropleth.setSelectedRegion(null); }
+    if (charts.choropleth) { charts.choropleth.setGeographicLevel('county'); charts.choropleth.setSelectedRegion(null); }
     toolbar.setYear(currentYear, { emit: false });
     applyViewConfig(currentView);
     renderAll();
@@ -296,21 +284,16 @@ function populateSelectors() {
   sidebar.updateYearOptions(years);
   toolbar.setYears(years, currentYear);
   sidebar.updateIndicatorOptions(getIndicatorOptionsForView(currentView), currentIndicator);
-  toolbar.updateLevelOptions();
-  updateRegionSelector('nuts2');
+  updateRegionSelector();
   const regionSelect = document.getElementById('regionSelect');
   if (regionSelect) regionSelect.value = currentRegion;
 }
 
-function updateRegionSelector(level) {
-  let regions = [];
-  if (level === 'national') {
-    regions = [{ code: 'RO', name: 'Romania (National)' }];
-  } else if (level === 'nuts2') {
-    regions = [{ code: 'ALL', name: 'All regions (Romania)' }, ...CONFIG.NUTS2_REGIONS.map(r => ({ code: r.code, name: r.name }))];
-  } else {
-    regions = [{ code: 'ALL', name: 'All counties (Romania)' }, ...CONFIG.COUNTIES.map(c => ({ code: c.code, name: c.name }))];
-  }
+function updateRegionSelector() {
+  const regions = [
+    { code: 'ALL', name: 'All counties (Romania)' },
+    ...CONFIG.COUNTIES.map(c => ({ code: c.code, name: c.name }))
+  ];
   toolbar.updateRegionOptions(regions);
 }
 
@@ -321,7 +304,8 @@ function getDefaultRegionForLevel(level) {
 
 async function initCharts() {
   charts.choropleth = new ChoroplethMap('choroplethMap');
-  await charts.choropleth.init('/data/boundaries/romania-nuts2.geojson');
+  await charts.choropleth.init('/data/boundaries/romania-counties.geojson');
+  charts.choropleth.setGeographicLevel('county');
   if (birdData) {
     charts.choropleth.setBirdData(birdData);
     if (charts.correlation?.setBirdData) charts.correlation.setBirdData(birdData);
@@ -404,7 +388,8 @@ function getIndicatorMeta(key) {
 }
 
 function levelLabel() {
-  return currentLevel === 'national' ? 'Romania (national)' : currentLevel === 'nuts2' ? 'NUTS 2 regions' : 'Counties (42)';
+  if (currentRegion === 'ALL') return 'All counties (Romania)';
+  return currentLevel === 'nuts2' ? 'NUTS 2 regions' : 'Counties (42)';
 }
 
 function selectedScopeLabel() {

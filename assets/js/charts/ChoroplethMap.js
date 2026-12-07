@@ -250,7 +250,14 @@ export class ChoroplethMap {
     const tip=container.querySelector(`#${this.canvasId}-tip`);
     const g=container.querySelector(`#${this.canvasId}-g`);
     container.querySelectorAll('path').forEach(p=>{
+      p.addEventListener('mouseenter',(e)=>{
+        p.dataset.prevOpacity = p.style.opacity || p.getAttribute('opacity') || '1';
+        p.style.opacity='0.75';
+      });
       p.addEventListener('mousemove',(e)=>{
+        if (p.dataset.prevOpacity === undefined) {
+          p.dataset.prevOpacity = p.style.opacity || p.getAttribute('opacity') || '1';
+        }
         p.style.opacity='0.75';
         const r=container.getBoundingClientRect();
         tip.style.display='block';
@@ -267,7 +274,28 @@ export class ChoroplethMap {
           ? `<strong>${p.dataset.name}</strong><br>Observed species richness: ${birdStats.species == null ? 'n/a' : birdStats.species}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br>Contributing datasets: ${birdStats.datasets == null ? 'n/a' : birdStats.datasets}`
           : `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}`);
       });
-      p.addEventListener('mouseleave',()=>{ p.style.opacity='1'; tip.style.display='none'; });
+      const clearHover = () => {
+        if (p.dataset.prevOpacity !== undefined) {
+          p.style.opacity = p.dataset.prevOpacity;
+          delete p.dataset.prevOpacity;
+        } else {
+          p.style.opacity = '';
+        }
+        tip.style.display='none';
+      };
+      p.addEventListener('mouseleave', clearHover);
+      p.addEventListener('pointerleave', clearHover);
+    });
+    container.addEventListener('mouseleave', () => {
+      container.querySelectorAll('path[data-id]').forEach(p => {
+        if (p.dataset.prevOpacity !== undefined) {
+          p.style.opacity = p.dataset.prevOpacity;
+          delete p.dataset.prevOpacity;
+        } else {
+          p.style.opacity = '';
+        }
+      });
+      tip.style.display='none';
     });
     container.querySelector(`#${this.canvasId}-zin`).onclick=()=>{ this.zoom=Math.min(4,this.zoom*1.25); g.setAttribute('transform',`translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})`); };
     container.querySelector(`#${this.canvasId}-zout`).onclick=()=>{ this.zoom=Math.max(1,this.zoom/1.25); g.setAttribute('transform',`translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})`); };
