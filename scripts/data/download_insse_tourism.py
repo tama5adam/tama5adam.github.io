@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -201,6 +202,47 @@ COUNTY_TO_NUTS2 = {
     "VN": "RO22",
     "B": "RO32",
 }
+
+ROMANIAN_MONTHS = {
+    "ianuarie": 1, "februarie": 2, "martie": 3, "aprilie": 4, "mai": 5,
+    "iunie": 6, "iulie": 7, "august": 8, "septembrie": 9, "octombrie": 10,
+    "noiembrie": 11, "decembrie": 12,
+}
+
+TOURIST_LABEL_TO_TYPE = {
+    "Total": "total",
+    "Romani": "domestic",
+    "Straini": "foreign",
+}
+
+
+def _strip_diacritics(text: str) -> str:
+    return "".join(
+        ch for ch in unicodedata.normalize("NFD", str(text))
+        if unicodedata.category(ch) != "Mn"
+    )
+
+
+def _norm_label(text: str) -> str:
+    return _strip_diacritics(text).strip().lower()
+
+
+COUNTY_LABEL_NORM = {_norm_label(k): v for k, v in COUNTY_LABEL_TO_CODE.items()}
+NUTS2_LABEL_NORM = {_norm_label(k): v for k, v in NUTS2_LABEL_TO_CODE.items()}
+
+
+def _parse_time_label(label: str) -> tuple[int, int] | None:
+    parts = str(label).strip().split()
+    if len(parts) < 3 or parts[0].lower() != "luna":
+        return None
+    month = ROMANIAN_MONTHS.get(parts[1].lower())
+    try:
+        year = int(parts[2])
+    except ValueError:
+        return None
+    if month is None:
+        return None
+    return year, month
 
 TABLES = {
     "TUR104F": {
@@ -394,7 +436,6 @@ def parse_pivot_csv(
     records: list[dict[str, Any]] = []
     duplicates: list[dict[str, Any]] = []
     seen: set[tuple[str, str, int, int, str]] = set()
-    id_to_month = {v: k[1] for k, v in month_ids.items()}
     for row in rows[1:]:
         if len(row) != expected_cols:
             raise DownloadError(
@@ -402,48 +443,36 @@ def parse_pivot_csv(
             )
         values = [c.strip() for c in row]
         geo_label = values[cfg["geo_dim"] - 1]
-        raw_geo = row[cfg["geo_dim"] - 1].strip()
-        geo_id = None
-        if raw_geo and raw_geo.split()[0].isdigit():
-            try:
-                geo_id = int(raw_geo.split()[0])
-            except ValueError:
-                geo_id = None
-        if geo_id in COUNTY_ID_TO_CODE:
-            county_code = COUNTY_ID_TO_CODE[geo_id]
+        geo_norm = _norm_label(geo_label)
+        county_code = COUNTY_LABEL_NORM.get(geo_norm, "")
+        if county_code:
             geo_level = "county"
             nuts2_code = COUNTY_TO_NUTS2[county_code]
-        elif geo_id in NUTS2_ID_TO_CODE:
-            county_code = ""
-            geo_level = "nuts2"
-            nuts2_code = NUTS2_ID_TO_CODE[geo_id]
-        elif geo_id == 112:
-            county_code = ""
-            geo_level = "national"
-            nuts2_code = ""
         else:
-            county_code = COUNTY_LABEL_TO_CODE.get(geo_label, "")
-            nuts2_code = NUTS2_LABEL_TO_CODE.get(geo_label, "")
-            if county_code:
-                geo_level = "county"
-                nuts2_code = COUNTY_TO_NUTS2[county_code]
-            elif nuts2_code:
+            nuts2_code = NUTS2_LABEL_NORM.get(geo_norm, "")
+            if nuts2_code:
+                county_code = ""
                 geo_level = "nuts2"
             elif geo_label.upper() == "TOTAL":
+                county_code = ""
                 geo_level = "national"
+                nuts2_code = ""
             else:
-                geo_level = ""
-        if not geo_level:
+                continue
+        parsed = _parse_time_label(values[cfg["time_dim"] - 1])
+        if parsed is None:
             continue
-        month = id_to_month.get(int(values[cfg["time_dim"] - 1].split()[0]))
-        if month is None or month not in MONTHS:
+        row_year, month = parsed
+        if row_year not in YEARS or month not in MONTHS:
             continue
-        tourist_id = None
         if code in ("TUR104F", "TUR105G"):
-            tourist_id = int(values[1].split()[0])
-        tourist_type = cfg["tourist_types"].get(tourist_id, "total")
+            tourist_type = TOURIST_LABEL_TO_TYPE.get(values[1])
+            if tourist_type is None:
+                continue
+        else:
+            tourist_type = "total"
         value, status = parse_value(values[-1])
-        key = (county_code or nuts2_code or "RO", geo_level, year, month, tourist_type)
+        key = (county_code or nuts2_code or "RO", geo_level, row_year, month, tourist_type)
         if key in seen:
             duplicates.append({"key": key, "row": values})
             continue
@@ -453,7 +482,7 @@ def parse_pivot_csv(
                 "county_code": county_code,
                 "nuts2_code": nuts2_code,
                 "geo_level": geo_level,
-                "year": year,
+                "year": row_year,
                 "month": month,
                 "indicator": f"{cfg['indicator']}_{tourist_type}",
                 "value": value,
