@@ -164,3 +164,14 @@ Grouped by purpose:
 ## 12. INS code verification
 
 Confirmed via `git diff main`: no INS code exists on `real-data-implementation` outside `wip/ins-tempo`. The two INS files (`data/schemas/insse_tourism_monthly.schema.json`, `scripts/data/download_insse_tourism.py`) were removed from `real-data-implementation` and remain only on `wip/ins-tempo`.
+
+## GBIF County Assignment — Proximity Rule (Approved)
+
+Re-run with finest GISCO scale (01M). Final status counts:
+- direct (point-in-polygon): 428,026
+- assigned_by_proximity (<1 km): 4,301
+- near_boundary (1–5 km, unassigned): 1,226
+- offshore (>5 km, unassigned): 270
+- Total records processed: 433,823 (13 records with no coordinates excluded)
+
+Every record has exactly one status. Proximity rule applied: records within 1 km assigned to nearest county and flagged `assigned_by_proximity`; 1–5 km left unassigned with reason `near_boundary`; >5 km flagged `offshore`.
