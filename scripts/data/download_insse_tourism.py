@@ -651,7 +651,7 @@ def validate_tables(tables: dict[str, dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def run(test: bool = False) -> int:
+def run(test: bool = False, resume: bool = False) -> int:
     if test:
         code = "TUR104F"
         meta = fetch_metadata(code)
@@ -687,10 +687,16 @@ def run(test: bool = False) -> int:
 
     tables: dict[str, dict[str, Any]] = {}
     for code in TABLES:
+        raw_path = RAW_DIR / f"{code}_2022_2025.json"
+        if resume and raw_path.exists():
+            print(f"Resuming: loading cached {code}...", file=sys.stderr)
+            tables[code] = json.loads(raw_path.read_text(encoding="utf-8"))
+            continue
         print(f"Downloading {code}...", file=sys.stderr)
         payload = download_table(code)
         tables[code] = payload
-        write_json(RAW_DIR / f"{code}_2022_2025.json", payload)
+        write_json(raw_path, payload)
+        time.sleep(REQUEST_SPACING)
     rows: list[dict[str, Any]] = []
     for code in TABLES:
         rows.extend(r for r in tables[code]["records"] if r["geo_level"] == "county")
@@ -717,9 +723,10 @@ def run(test: bool = False) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="Skip tables whose raw JSON already exists")
     args = parser.parse_args(argv)
     try:
-        return run(test=args.test)
+        return run(test=args.test, resume=args.resume)
     except DownloadError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
