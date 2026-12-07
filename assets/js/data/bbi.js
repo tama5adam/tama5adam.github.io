@@ -6,8 +6,8 @@ const BODI_METHOD = {
   shannon: 'H = -sum(p_i * ln(p_i)), p_i = occurrence records for species i / total occurrence records',
   normalization: 'R_norm = R / R_reference; H_norm = H / ln(R_reference)',
   reference_basis: 'maximum observed species richness across the compared units only (NUTS2 regions or counties being compared). National aggregate is never used as reference.',
-  minimum_records: 'A unit must have at least 30 occurrence records to be scored; otherwise flagged as "insufficient data."',
-  interpretation: 'Exploratory occurrence-based diversity only; occurrence records are not abundance and recording effort strongly affects the result.',
+  minimum_records: 'A unit must have at least 100 occurrence records to be scored; otherwise flagged as "insufficient data."',
+  rarefaction: 'Hurlbert rarefaction at n=100: rarefied richness E[S_100] and rarefied Shannon on subsampled counts.',  interpretation: 'Exploratory occurrence-based diversity only; occurrence records are not abundance and recording effort strongly affects the result.',
   limitations: [
     'GBIF occurrence records are not abundance measurements.',
     'Recording effort and survey coverage vary by region and year.',
@@ -57,13 +57,44 @@ function countsFromRecords(records) {
   return { byRegion, national };
 }
 
-function richnessOf(counts) {
-  if (!counts) return 0;
-  const values = counts instanceof Map ? [...counts.values()] : Object.values(counts);
-  return values.filter(v => Number(v) > 0).length;
+function rarefiedRichness(counts, n) {
+  const N = Object.values(counts).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (n >= N || n <= 0) return Object.keys(counts).length;
+  let S = 0;
+  Object.values(counts).forEach(ni => {
+    const niN = Number(ni) || 0;
+    if (N - niN >= n) {
+      // C(N-ni, n) / C(N, n) — compute via log to avoid overflow
+      let logProb = 0;
+      for (let i = 0; i < n; i++) {
+        logProb += Math.log(N - niN - i) - Math.log(N - i);
+      }
+      S += (1 - Math.exp(logProb));
+    } else {
+      S += 1;
+    }
+  });
+  return S;
 }
 
-export function computeBbiFromCounts(counts, referenceRichness, minRecords = 30) {
+function rarefiedShannon(counts, n) {
+  const N = Object.values(counts).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (n >= N || n <= 0) {
+    const values = Object.values(counts).map(Number).filter(v => v > 0);
+    const total = values.reduce((a, b) => a + b, 0);
+    let shannon = 0;
+    values.forEach(c => { const p = c / total; if (p > 0) shannon -= p * Math.log(p); });
+    return shannon;
+  }
+  const scale = n / N;
+  const rarefied = Object.values(counts).map(c => (Number(c) || 0) * scale).filter(v => v > 0);
+  const total = rarefied.reduce((a, b) => a + b, 0);
+  let shannon = 0;
+  rarefied.forEach(c => { const p = c / total; if (p > 0) shannon -= p * Math.log(p); });
+  return shannon;
+}
+
+export function computeBbiFromCounts(counts, referenceRichness, minRecords = 100, rarefyN = 100) {
   const values = (counts instanceof Map ? [...counts.values()] : Object.values(counts || {}))
     .map(Number)
     .filter(v => Number.isFinite(v) && v > 0);
@@ -78,18 +109,18 @@ export function computeBbiFromCounts(counts, referenceRichness, minRecords = 30)
   if (!Number.isFinite(referenceRichness) || referenceRichness <= 1) {
     return { insufficient: true, reason: 'invalid reference richness', richness, shannon: null, bbi: null, rNorm: null, hNorm: null, totalOccurrences: total };
   }
-  let shannon = 0;
-  values.forEach(count => {
-    const p = count / total;
-    if (p > 0) shannon -= p * Math.log(p);
-  });
-  const rNorm = Math.min(1, richness / referenceRichness);
-  const hNorm = shannon / Math.log(referenceRichness);
+  const countsObj = counts instanceof Map ? Object.fromEntries(counts) : (counts || {});
+  const rRichness = rarefiedRichness(countsObj, rarefyN);
+  const rShannon = rarefiedShannon(countsObj, rarefyN);
+  const rNorm = Math.min(1, rRichness / referenceRichness);
+  const hNorm = rShannon / Math.log(referenceRichness);
   const bbi = (0.70 * rNorm + 0.30 * hNorm) * 100;
   return {
     insufficient: false,
     richness,
-    shannon,
+    rarefiedRichness: rRichness,
+    rarefiedShannon: rShannon,
+    shannon: rShannon,
     bbi,
     rNorm,
     hNorm,
@@ -210,9 +241,9 @@ export function buildBbiExportData(dashboardData, lookup) {
   return {
     mode,
     method: lookup?.method || {
-      formula: BBI_METHOD.formula,
-      reference_basis: mode === 'simulated' ? 'existing simulated S_max = 8' : BBI_METHOD.reference_basis,
-      interpretation: BBI_METHOD.interpretation
+      formula: BODI_METHOD.formula,
+      reference_basis: mode === 'simulated' ? 'existing simulated S_max = 8' : BODI_METHOD.reference_basis,
+      interpretation: BODI_METHOD.interpretation
     },
     reference_species_richness: lookup?.referenceRichness ?? (mode === 'simulated' ? 8 : null),
     annual,
