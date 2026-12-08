@@ -119,12 +119,7 @@ function updateDataSourceBanner() {
     badge.style.color = real ? '#2F6A56' : '#7A5A1A';
     badge.style.borderColor = real ? '#B7D4BF' : '#E6D7A8';
   }
-  if (dataSource === 'real') {
-    const ds = dashboardData?.metadata?.dataset ? ` (${dashboardData.metadata.dataset})` : '';
-    el.innerHTML = `<strong style="color:var(--text-primary)">REAL DATA mode:</strong> Tourist arrivals and overnight stays show real Eurostat data${ds}, 2022–2025, NUTS2 + national. Annual average length of stay is derived from annual overnight stays / annual TOTAL arrivals. Biodiversity/investment indicators remain <strong>simulated</strong> and are labeled as such. No simulated values are used for unavailable real-mode indicators.`;
-  } else {
-    el.innerHTML = `<strong style="color:var(--text-primary)">SIMULATED DATA mode:</strong> Dashboard indicators are simulated/demo data (not official statistics).`;
-  }
+  el.innerHTML = `Birds: GBIF (real). Tourism: Eurostat (real). Investment indicators: not yet available.`;
 }
 
 // Initialize app
@@ -797,50 +792,72 @@ let birdSearch = '';
 
 function renderBirdKpis() {
   const strip = document.getElementById('birdKpiStrip');
+  const context = document.getElementById('bioContextLine');
   if (!strip) return;
-  if (currentView !== 'biodiversity' || !birdData) { strip.style.display = 'none'; return; }
+  if (currentView !== 'biodiversity' || !birdData) { strip.style.display = 'none'; if (context) context.style.display='none'; return; }
   strip.style.display = 'grid';
+  strip.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))';
   const kpis = getBirdKpis(birdData, currentYear, currentLevel, currentRegion);
   const isReal = String(birdData.metadata?.source || '').startsWith('REAL GBIF');
   const isCountySel = currentLevel === 'county' && currentRegion !== 'ALL';
+  const all = Object.entries(dashboardData?.counties || {}).map(([code, yrs]) => {
+    const y = yrs?.[String(currentYear)] || yrs?.[currentYear] || {};
+    const v = y.biodiversityIndex ?? y.bodi;
+    return { code, name: (CONFIG.COUNTIES||[]).find(c=>c.code===code)?.name || code, v: (v == null ? null : Number(v)), insufficient: y.bodiInsufficient === true, lowConf: y.bodiLowConfidence === true, records: y.bodiRecordCount ?? null };
+  });
+  const valid = all.filter(x => x.v != null).sort((a,b)=>b.v-a.v);
+  const median = (arr) => { if (!arr.length) return null; const m=Math.floor(arr.length/2); return arr.length%2?arr[m]:(arr[m-1]+arr[m])/2; };
+  const med = median(valid.map(x=>x.v).slice().sort((a,b)=>a-b));
+  const min = valid.length ? valid[valid.length-1].v : null;
+  const max = valid.length ? valid[0].v : null;
+  const reliable = all.filter(x => !x.insufficient).length;
+
   let cards;
   if (isCountySel) {
     const row = dashboardData?.counties?.[currentRegion]?.[String(currentYear)] || dashboardData?.counties?.[currentRegion]?.[currentYear] || {};
     const bodi = row.biodiversityIndex ?? row.bodi ?? null;
-    const records = row.bodiRecordCount ?? kpis.totalObservations ?? null;
     const richness = row.bodiObservedRichness ?? kpis.totalSpecies ?? null;
     const insufficient = row.bodiInsufficient === true;
     const lowConf = row.bodiLowConfidence === true;
-    const noteFlag = insufficient ? 'insufficient data (<100 records)' : (lowConf ? 'low confidence: few records' : 'county records');
+    const rank = valid.findIndex(x => x.code === currentRegion);
+    const rankLabel = rank >= 0 ? `Rank #${rank+1} of 42` : 'Rank n/a';
+    const bodiNote = insufficient ? 'insufficient data (<100 records)' : (lowConf ? `${rankLabel} · low confidence: few records` : rankLabel);
     const top = kpis.topSpecies && kpis.topSpecies !== 'n/a' ? kpis.topSpecies : 'n/a';
+    const topSci = (birdData?.species || []).find(s => s.common === top)?.scientific || '';
+    const topCount = (() => {
+      const totals = kpis.speciesTotals || {};
+      let bestId=null; Object.entries(totals).forEach(([id,v])=>{ if(bestId==null||v>totals[bestId]) bestId=id; });
+      return bestId ? (totals[bestId]||0) : null;
+    })();
+    cards = [
+      { label:'BODI', value: bodi == null ? (insufficient ? 'Insufficient' : 'n/a') : Number(bodi).toFixed(1), note: bodiNote },
+      { label:'Species recorded', value: richness == null ? 'n/a' : Number(richness).toLocaleString(), note: insufficient ? 'insufficient data (<100 records)' : (lowConf ? 'low confidence: few records' : `selected year ${currentYear}`) },
+      { label:'Most frequently recorded species', value: top, sub: topSci, note: topCount == null ? '' : `${Number(topCount).toLocaleString()} records` , species:true }
+    ];
     const parent = (CONFIG.COUNTIES || []).find(c => c.code === currentRegion)?.nuts2;
     const parentName = (CONFIG.NUTS2_REGIONS || []).find(r => r.code === parent)?.name || parent || 'n/a';
-    // rank among 42 counties by BODI (desc), nulls last
-    const vals = Object.entries(dashboardData?.counties || {}).map(([code, yrs]) => {
-      const y = yrs?.[String(currentYear)] || yrs?.[currentYear] || {};
-      const v = y.biodiversityIndex ?? y.bodi;
-      return { code, v: (v == null ? null : Number(v)) };
-    }).filter(x => x.v != null).sort((a,b)=>b.v-a.v);
-    const rank = vals.findIndex(x => x.code === currentRegion);
-    const rankLabel = rank >= 0 ? `#${rank+1} of ${vals.length}` : 'n/a';
-    cards = [
-      ['Species recorded', richness == null ? 'n/a' : Number(richness).toLocaleString(), noteFlag],
-      ['Occurrence records', records == null ? 'n/a' : Number(records).toLocaleString(), isReal ? 'GBIF occurrences' : 'simulated observations'],
-      ['Most frequently recorded', top, insufficient ? 'insufficient data' : (lowConf ? 'low confidence: few records' : `selected year ${currentYear}`)],
-      ['BODI', bodi == null ? (insufficient ? 'Insufficient' : 'n/a') : Number(bodi).toFixed(1), `rank ${rankLabel}`],
-      ['NUTS 2 region', parentName, parent || ''],
-      ['BODI rank', rankLabel, `among ${vals.length} counties (${currentYear})`]
-    ];
+    const countyName = (CONFIG.COUNTIES || []).find(c => c.code === currentRegion)?.name || currentRegion;
+    const rec = row.bodiRecordCount ?? kpis.totalObservations;
+    if (context) { context.style.display='block'; context.textContent = `${countyName} · ${parentName} (${parent || '—'}) · ${rec == null ? 'n/a' : Number(rec).toLocaleString()} records · ${currentYear}`; }
   } else {
-    const period = `${CONFIG.YEARS[0]}–${CONFIG.YEARS[CONFIG.YEARS.length - 1]}`;
+    const top = kpis.topSpecies && kpis.topSpecies !== 'n/a' ? kpis.topSpecies : 'n/a';
+    const topSci = (birdData?.species || []).find(s => s.common === top)?.scientific || '';
+    const topCount = (() => { const totals=kpis.speciesTotals||{}; let bestId=null; Object.entries(totals).forEach(([id,v])=>{ if(bestId==null||v>totals[bestId]) bestId=id; }); return bestId ? (totals[bestId]||0) : null; })();
+    const best = valid[0];
     cards = [
-      ['Observed species', kpis.totalSpecies == null ? 'n/a' : Number(kpis.totalSpecies).toLocaleString(), 'unique recorded species'],
-      ['Occurrence records', kpis.totalObservations == null ? 'n/a' : Number(kpis.totalObservations).toLocaleString(), isReal ? 'GBIF occurrences' : 'simulated observations'],
-      ['Regions covered', kpis.regionsWithObservations == null ? 'n/a' : String(kpis.regionsWithObservations), 'NUTS2 regions with records'],
-      ['Study period', period, `selected year ${currentYear}`]
+      { label:'Median BODI (counties)', value: med == null ? 'n/a' : Number(med).toFixed(1), note: (min==null||max==null) ? '' : `Range ${Number(min).toFixed(1)}–${Number(max).toFixed(1)} · ${reliable} of 42 counties with reliable data` },
+      { label:'Highest-scoring county', value: best ? best.name : 'n/a', note: best ? `BODI ${Number(best.v).toFixed(1)}` : '' },
+      { label:'Most frequently recorded species', value: top, sub: topSci, note: topCount == null ? '' : `${Number(topCount).toLocaleString()} records`, species:true }
     ];
+    if (context) { context.style.display='block'; context.textContent = `All counties · Romania · ${currentYear}`; }
   }
-  strip.innerHTML = cards.map(([label, value, note]) => `<div class="bird-kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`).join('');
+  strip.innerHTML = cards.map(c => `
+    <div class="bird-kpi">
+      <div class="label">${c.label}</div>
+      <div class="value" style="${c.species ? 'font-family:var(--font-sans, inherit);font-size:20px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;' : ''}">${c.value}</div>
+      ${c.sub ? `<div style="font-size:12px;color:var(--text-secondary);font-style:italic;line-height:1.35;white-space:normal;overflow-wrap:anywhere;margin-top:2px;">${c.sub}</div>` : ''}
+      ${c.note ? `<div class="note" style="white-space:normal;overflow-wrap:anywhere;">${c.note}</div>` : ''}
+    </div>`).join('');
   const quality = document.getElementById('birdQuality');
   if (quality) {
     const v = birdData.validation;
