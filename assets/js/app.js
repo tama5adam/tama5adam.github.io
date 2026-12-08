@@ -494,8 +494,14 @@ function isCardVisible(id) {
 function renderForYearChange(year) {
   // Year-only update: no loaders, no chart reinit, no boundary reload.
   currentYear = year;
-  safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, year, currentView, getBirdKpis(birdData, year, currentLevel, currentRegion)));
-  renderBirdKpis();
+  if (currentView === 'biodiversity') {
+    const kpiEl = document.getElementById('kpiStrip');
+    if (kpiEl) { kpiEl.innerHTML = ''; kpiEl.style.display = 'none'; }
+  } else {
+    const kpiEl = document.getElementById('kpiStrip');
+    if (kpiEl) kpiEl.style.display = '';
+    safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, year, currentView, getBirdKpis(birdData, year, currentLevel, currentRegion)));
+  }
   renderBirdKpis();
   if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), year);
   else syncChartSubtitles(year);
@@ -531,7 +537,14 @@ function renderAll({ skipMap = false } = {}) {
   // Full render (view/level/region/filter change): no blanket loader flash; charts update in place.
   // Only render charts whose cards are currently visible to avoid 0-size canvas initialization.
   const birdKpis = getBirdKpis(birdData, currentYear, currentLevel, currentRegion);
-  safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, currentYear, currentView, birdKpis));
+  if (currentView === 'biodiversity') {
+    const kpiEl = document.getElementById('kpiStrip');
+    if (kpiEl) { kpiEl.innerHTML = ''; kpiEl.style.display = 'none'; }
+  } else {
+    const kpiEl = document.getElementById('kpiStrip');
+    if (kpiEl) kpiEl.style.display = '';
+    safeRender('kpi', () => kpiStrip.render(dashboardData, currentLevel, currentRegion, currentYear, currentView, birdKpis));
+  }
 
   if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), currentYear);
   else syncChartSubtitles(currentYear);
