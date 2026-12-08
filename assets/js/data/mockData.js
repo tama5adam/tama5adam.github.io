@@ -193,7 +193,8 @@ function generateCountyData(county, base, richnessByYear = {}) {
       speciesRichnessSource: 'simulated_modelled',
       protectedAreaPct,
       tourismGrowth,
-      population: Math.round(county.population * Math.pow(1.001, yearIdx))
+      population: Math.round(county.population * Math.pow(1.001, yearIdx)),
+      nightsPer1000: (totalOvernightStays / Math.max(1, Math.round(county.population * Math.pow(1.001, yearIdx)))) * 1000
     };
   });
 

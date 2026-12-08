@@ -154,6 +154,22 @@ export const CONFIG = {
       format: (v) => v == null ? 'n/a' : Number(v).toLocaleString()
     },
     {
+      key: 'nightsPer1000',
+      label: 'Nights per 1,000 inhabitants',
+      description: 'Annual overnight stays per 1,000 inhabitants (county).',
+      unit: 'nights / 1,000 inhabitants',
+      mapTitle: 'Tourism Pressure by County',
+      mapSubtitle: 'Annual overnight stays per 1,000 inhabitants',
+      legendTitle: 'Nights per 1,000 inhabitants',
+      pages: ['tourism'],
+      mapAvailable: true,
+      supportedLevels: ['county', 'nuts2'],
+      colorScale: 'sequential',
+      correlation: true,
+      dataAccessor: (row) => row?.nightsPer1000 ?? (Number.isFinite(row?.totalOvernightStays) && Number.isFinite(row?.population) && row.population > 0 ? (row.totalOvernightStays / row.population) * 1000 : null),
+      format: (v) => v == null ? 'n/a' : Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })
+    },
+    {
       key: 'accommodationCapacity',
       label: 'Accommodation Capacity',
       description: 'Accommodation capacity (places). Unavailable: no actual yearly capacity field in current dataset; proxy/estimated values are not shown.',
@@ -381,7 +397,7 @@ export const CONFIG = {
   MAP_INDICATORS_BY_PAGE: {
     overview: { default: 'biodiversityIndex', options: ['biodiversityIndex', 'touristArrivals', 'tourismGrowth', 'protectedAreaPct'] },
     biodiversity: { default: 'biodiversityIndex', options: ['totalBirdSpecies', 'birdObservations', 'biodiversityIndex', 'speciesRichness'] },
-    tourism: { default: 'touristArrivals', options: ['touristArrivals', 'overnightStays', 'avgStayDuration', 'accommodationCapacity', 'tourismGrowth', 'tourismIntensity'] },
+    tourism: { default: 'nightsPer1000', options: ['nightsPer1000', 'touristArrivals', 'overnightStays', 'avgStayDuration', 'accommodationCapacity', 'tourismGrowth', 'tourismIntensity'] },
     investment: { default: 'eipi', options: ['eipi', 'biodiversityPotential', 'conservationValue', 'tourismOpportunity'] }
   },
 

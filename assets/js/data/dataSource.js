@@ -15,6 +15,8 @@ const REAL_BIRD_DATASETS = 'data/processed/gbif/bird_datasets_annual.csv';
 const REAL_BIRD_VALIDATION = 'data/processed/gbif/validation.json';
 const REAL_INSSE_COUNTY_CSV = 'data/processed/insse/tourism_county_monthly.csv';
 
+const REAL_COUNTY_NIGHTS_ANNUAL_CSV = 'data/processed/eurostat/county_tourism_nights_annual.csv';
+
 export function getDataSource() {
   const params = new URLSearchParams(window.location.search);
   const fromUrl = params.get('data');
@@ -367,14 +369,48 @@ function buildRealDashboardFromEurostat(csvText, arrivalsCsvText, arrivalsAccomm
   };
 }
 
+async function loadCountyAnnualTourism() {
+  try {
+    const rows = parseCsv(await fetchText(REAL_COUNTY_NIGHTS_ANNUAL_CSV));
+    const out = {};
+    rows.forEach(r => {
+      const county = String(r.county_code || '').trim();
+      const year = String(r.year || '').trim();
+      const nights = toNumberOrNull(r.overnight_stays);
+      const pop = toNumberOrNull(r.population);
+      if (!county || !year) return;
+      if (!out[county]) out[county] = {};
+      out[county][year] = {
+        overnightStays: nights,
+        population: pop,
+        nightsPer1000: (Number.isFinite(nights) && Number.isFinite(pop) && pop > 0) ? (nights / pop) * 1000 : null,
+        source: r.source || 'Eurostat tour_occ_nin3 + demo_r_pjanaggr3'
+      };
+    });
+    return out;
+  } catch { return {}; }
+}
+
 export async function loadDashboardData({ source = getDataSource() } = {}) {
   if (source === 'real') {
-    const [csvText, arrivalsCsvText, arrivalsAccommodationCsvText] = await Promise.all([
+    const [csvText, arrivalsCsvText, arrivalsAccommodationCsvText, countyAnnual] = await Promise.all([
       fetchText(REAL_TOURISM_CSV),
       fetchText(REAL_ARRIVALS_CSV),
       fetchText(REAL_ARRIVALS_ACCOMMODATION_CSV),
+      loadCountyAnnualTourism(),
     ]);
-    return buildRealDashboardFromEurostat(csvText, arrivalsCsvText, arrivalsAccommodationCsvText);
+    const data = buildRealDashboardFromEurostat(csvText, arrivalsCsvText, arrivalsAccommodationCsvText);
+    // Overlay county annual tourism (nights, population, nights/1000) for county map
+    const counties = { ...(data.counties || {}) };
+    Object.entries(countyAnnual).forEach(([code, years]) => {
+      counties[code] = counties[code] || {};
+      Object.entries(years).forEach(([year, v]) => {
+        counties[code][year] = { ...(counties[code][year] || {}), ...v, year: Number(year) };
+      });
+    });
+    data.counties = counties;
+    data.sources = { ...(data.sources || {}), countyTourism: 'Eurostat tour_occ_nin3 + demo_r_pjanaggr3 (annual, county)' };
+    return data;
   }
   return MOCK_DATA;
 }

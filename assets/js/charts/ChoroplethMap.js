@@ -188,7 +188,7 @@ export class ChoroplethMap {
   }
   colorFor(v){
     const {min,max,hasData}=this.getColorScale();
-    if (!hasData || v == null || !Number.isFinite(v)) return getComputedStyle(document.documentElement).getPropertyValue('--border-light').trim() || '#D8D8D2';
+    if (!hasData || v == null || !Number.isFinite(v)) return 'url(#nodata-hatch)';
     const t = max===min?0.5:(v-min)/(max-min);
     const seq = ['#EDF3EC','#D8E6D6','#BDD3B8','#98BC9A','#72A282','#4E876C','#2F6A56','#173D32'];
     const idx=Math.min(Math.max(Math.floor(t*(seq.length-1)),0),seq.length-1);
@@ -241,6 +241,12 @@ export class ChoroplethMap {
           <button id="${this.canvasId}-zreset" style="width:28px;height:28px;border:1px solid var(--border-light);background:var(--white);color:var(--text-primary);border-radius:4px;cursor:pointer;font-size:10px">⟲</button>
         </div>
         <svg id="${this.canvasId}-svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
+          <defs>
+            <pattern id="nodata-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#ECEAE4"/>
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#CFCFC8" stroke-width="1.5" />
+            </pattern>
+          </defs>
           <g id="${this.canvasId}-g" transform="translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})">${paths}</g>
         </svg>
         <div id="${this.canvasId}-tip" style="position:absolute;pointer-events:none;background:var(--forest-dark);color:var(--offwhite);padding:8px 10px;border-radius:6px;font-size:12px;display:none;z-index:10;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.2)"></div>
@@ -270,9 +276,11 @@ export class ChoroplethMap {
         const bbiTooltip = this.currentIndicator === 'biodiversityIndex' && birdStats
           ? `<strong>${p.dataset.name}</strong><br>Exploratory Bird Biodiversity Index: ${birdStats.bbi == null ? 'n/a' : birdStats.bbi.toFixed(1)}<br>Observed richness: ${birdStats.richness == null ? 'n/a' : birdStats.richness}<br>Shannon H: ${birdStats.shannon == null ? 'n/a' : birdStats.shannon.toFixed(3)}<br>R_norm: ${birdStats.rNorm == null ? 'n/a' : birdStats.rNorm.toFixed(3)} · H_norm: ${birdStats.hNorm == null ? 'n/a' : birdStats.hNorm.toFixed(3)}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br><span style="color:#C4D4B8">BBI = (0.70×R_norm + 0.30×H_norm)×100; occurrences ≠ abundance.</span>`
           : null;
+        const levelLabel = {national:'National', nuts2:'NUTS-2 region', county:'County'}[this.level] || this.level;
+        const source = (this.level==='county' ? (this.getRowForFeature(f)?.source || (this.data?.sources?.countyTourism || '')) : (this.level==='nuts2' ? (this.data?.metadata?.source || '') : (this.data?.metadata?.source || '')));
         tip.innerHTML = bbiTooltip || (birdStats
-          ? `<strong>${p.dataset.name}</strong><br>Observed species richness: ${birdStats.species == null ? 'n/a' : birdStats.species}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br>Contributing datasets: ${birdStats.datasets == null ? 'n/a' : birdStats.datasets}`
-          : `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}`);
+          ? `<strong>${p.dataset.name}</strong><br>Observed species richness: ${birdStats.species == null ? 'n/a' : birdStats.species}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br>Contributing datasets: ${birdStats.datasets == null ? 'n/a' : birdStats.datasets}<br><span style="color:#C4D4B8">${levelLabel} · ${this.currentYear}</span>`
+          : `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}${meta.unit ? ' ' + meta.unit : ''}<br><span style="color:#C4D4B8">${levelLabel} · ${this.currentYear}${source ? ' · ' + source : ''}</span>`);
       });
       const clearHover = () => {
         if (p.dataset.prevOpacity !== undefined) {
@@ -325,7 +333,7 @@ export class ChoroplethMap {
     const unit = meta.unit ? ` <span style="font-weight:400;color:var(--text-muted)">(${meta.unit})</span>` : '';
     if (!hasData) {
       const reason = meta.mapAvailable === false ? (meta.unavailableReason || 'No validated data available.') : 'No data available for this selection.';
-      el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.6;color:#6A7A72">${reason}</div><div style="margin-top:6px"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:#D8D8D2;display:inline-block;border-radius:2px"></span>n/a</span></div>`;
+      el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.6;color:#6A7A72">${reason}</div><div style="margin-top:6px"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#ECEAE4,#ECEAE4 2px,#D8D8D2 2px,#D8D8D2 4px);display:inline-block;border-radius:2px;border:1px solid #CFCFC8"></span>No data</span></div>`;
       return;
     }
     const steps=5;
@@ -335,7 +343,7 @@ export class ChoroplethMap {
       items.push(`<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><span style="width:12px;height:12px;background:${this.colorFor(v)};display:inline-block;border-radius:2px"></span>${this.formatValue(v)}</span>`);
     }
     const note = (meta.supportedLevels && !meta.supportedLevels.includes(this.level)) ? '<div style="margin-top:6px;color:#6A7A72">County level not supported for this indicator.</div>' : '';
-    el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.7">${items.join('')}</div>${note}`;
+    el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.7">${items.join('')}<span style="display:inline-flex;align-items:center;gap:4px;margin-left:4px"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#ECEAE4,#ECEAE4 2px,#D8D8D2 2px,#D8D8D2 4px);display:inline-block;border-radius:2px;border:1px solid #CFCFC8"></span>No data</span></div>${note}`;
   }
 
   showLoader(){ const l=document.getElementById(`${this.canvasId}-loader`); if(l) l.classList.remove('hidden'); }
