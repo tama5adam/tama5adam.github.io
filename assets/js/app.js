@@ -877,7 +877,7 @@ function renderBirdIntel() {
   if (!list || !birdData) return;
   if (!selectedBird) selectedBird = birdData.species[0]?.id || null;
   const year = currentYear;
-  const region = (currentLevel === 'nuts2' && currentRegion !== 'ALL') ? currentRegion : 'national';
+  const region = (currentRegion && currentRegion !== 'ALL' && currentRegion !== 'RO') ? currentRegion : 'national';
   const kpis = getBirdKpis(birdData, year, currentLevel, currentRegion);
   const totals = kpis.speciesTotals || {};
   const isCounty = currentLevel === 'county' && currentRegion !== 'ALL';
@@ -892,15 +892,10 @@ function renderBirdIntel() {
   if (searchCount) searchCount.textContent = `${filtered.length} matching species`;
 
   if (note) {
-    if (isCounty && currentRegion !== 'ALL') {
-      const row = dashboardData?.counties?.[currentRegion]?.[String(currentYear)] || dashboardData?.counties?.[currentRegion]?.[currentYear] || {};
-      const flag = row.bodiInsufficient ? 'Insufficient data (<100 records).' : (row.bodiLowConfidence ? 'Low confidence: few records (100–299).' : 'County-level GBIF occurrence records.');
-      note.textContent = `${flag} Values show recorded occurrences, not abundance.`;
-    } else {
-      note.textContent = isReal
-        ? 'Real GBIF bird occurrences (recorded observations, not abundance). Observed richness is not complete species richness. "All counties" shows Romania aggregate from county-assigned records (unassigned shown separately).'
-        : 'Simulated bird observation records (demo only; not GBIF). "All counties" shows Romania aggregate.';
-    }
+    const scope = (isCounty && currentRegion !== 'ALL')
+      ? ((CONFIG.COUNTIES.find(c=>c.code===currentRegion)?.name) || currentRegion)
+      : 'All counties (Romania)';
+    note.textContent = `Monthly recorded observations for the selected species · ${scope} · ${year}`;
   }
 
   const footer = document.getElementById('birdDataFooter');
@@ -924,9 +919,9 @@ function renderBirdIntel() {
   list.querySelectorAll('[data-bird]').forEach(btn => btn.addEventListener('click', () => { selectedBird = btn.dataset.bird; renderBirdIntel(); }));
 
   const sp = birdData.species.find(s=>s.id===selectedBird) || birdData.species[0];
-  const monthly = getSpeciesMonthly(birdData, year, region, sp.id, currentLevel);
+  const monthly = getSpeciesMonthly(birdData, year, (isCounty ? currentRegion : region), sp.id, isCounty ? 'county' : 'national');
   const months = Array.isArray(monthly) ? monthly : (monthly.months || CONFIG.MONTHS.map(()=>null));
-  const unavailable = isCounty || (monthly && monthly.unavailable);
+  const unavailable = !!(monthly && monthly.unavailable === true);
   if (detail) {
     const regionLabel = isCounty
       ? ((CONFIG.COUNTIES.find(c=>c.code===currentRegion)?.name) || 'Selected county')

@@ -257,7 +257,7 @@ export function getSpeciesMonthly(data = BIRD_DATA, year, regionCode, speciesId,
   const src = data || BIRD_DATA;
   const yearRec = src.records?.[year] || {};
   // County level: use monthly explorer table for selected county; if species has no records, return zeros (not unavailable).
-  if (level === 'county' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO') {
+  if (level === 'county' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO' && regionCode !== 'national') {
     const countyYear = src.countyRecords?.[year]?.[regionCode] || src.countyRecords?.[String(year)]?.[regionCode];
     if (countyYear) {
       const arr = countyYear[speciesId];
