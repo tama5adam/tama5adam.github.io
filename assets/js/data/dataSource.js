@@ -17,6 +17,8 @@ const REAL_INSSE_COUNTY_CSV = 'data/processed/insse/tourism_county_monthly.csv';
 
 const REAL_COUNTY_NIGHTS_ANNUAL_CSV = 'data/processed/eurostat/county_tourism_nights_annual.csv';
 const REAL_BODI_COUNTY_CSV = 'data/processed/gbif/bodi_county_annual.csv';
+const REAL_COUNTY_SPECIES_YEAR_CSV = 'data/processed/gbif/county_species_year.csv';
+const REAL_COUNTY_SPECIES_MONTHLY_EXPLORER_CSV = 'data/processed/gbif/county_species_monthly_explorer.csv';
 
 export function getDataSource() {
   const params = new URLSearchParams(window.location.search);
@@ -418,6 +420,44 @@ async function loadCountyBodi() {
   } catch { return {}; }
 }
 
+async function loadCountySpeciesYear() {
+  try {
+    const rows = parseCsv(await fetchText(REAL_COUNTY_SPECIES_YEAR_CSV));
+    const out = {}; // year -> county -> species -> count
+    rows.forEach(r => {
+      const county = String(r.county_code || '').trim();
+      const year = String(r.year || '').trim();
+      const species = String(r.species || '').trim();
+      const count = toNumberOrNull(r.record_count) || 0;
+      if (!county || !year || !species) return;
+      out[year] = out[year] || {};
+      out[year][county] = out[year][county] || {};
+      out[year][county][species] = (out[year][county][species] || 0) + count;
+    });
+    return out;
+  } catch { return {}; }
+}
+
+async function loadCountySpeciesMonthlyExplorer() {
+  try {
+    const rows = parseCsv(await fetchText(REAL_COUNTY_SPECIES_MONTHLY_EXPLORER_CSV));
+    const out = {}; // year -> county -> speciesId(cleaned slug later) -> [12]
+    rows.forEach(r => {
+      const county = String(r.county_code || '').trim();
+      const year = String(r.year || '').trim();
+      const month = Number(r.month);
+      const species = String(r.species || '').trim();
+      const count = toNumberOrNull(r.record_count) || 0;
+      if (!county || !year || !species || !Number.isFinite(month) || month < 1 || month > 12) return;
+      out[year] = out[year] || {};
+      out[year][county] = out[year][county] || {};
+      out[year][county][species] = out[year][county][species] || Array(12).fill(0);
+      out[year][county][species][month - 1] += count;
+    });
+    return out;
+  } catch { return {}; }
+}
+
 export async function loadDashboardData({ source = getDataSource() } = {}) {
   if (source === 'real') {
     const [csvText, arrivalsCsvText, arrivalsAccommodationCsvText, countyAnnual, countyBodi] = await Promise.all([
@@ -517,15 +557,17 @@ function buildRealBirdData(monthlyRows, regionalRows, metadata, images, datasets
 
 export async function loadBirdData({ source = getDataSource() } = {}) {
   if (source === 'real') {
-    const [monthlyText, regionalText, metadataText, imagesText, datasetsText, validationText] = await Promise.all([
+    const [monthlyText, regionalText, metadataText, imagesText, datasetsText, validationText, countySpeciesYear, countyMonthlyExplorer] = await Promise.all([
       fetchText(REAL_BIRD_SPECIES_MONTHLY_CSV),
       fetchText(REAL_BIRD_SPECIES_REGIONAL_CSV),
       fetchText(REAL_GBIF_METADATA),
       fetchText(REAL_BIRD_IMAGES),
       fetchText(REAL_BIRD_DATASETS),
       fetchText(REAL_BIRD_VALIDATION),
+      loadCountySpeciesYear(),
+      loadCountySpeciesMonthlyExplorer(),
     ]);
-    return buildRealBirdData(
+    const data = buildRealBirdData(
       parseCsv(monthlyText),
       parseCsv(regionalText),
       JSON.parse(metadataText),
@@ -533,6 +575,23 @@ export async function loadBirdData({ source = getDataSource() } = {}) {
       parseCsv(datasetsText),
       JSON.parse(validationText)
     );
+    // Attach county-level aggregates for selected-county UI (no rarefaction here)
+    data.countySpeciesYear = countySpeciesYear;
+    // Map monthly explorer by scientific name to species id
+    const bySci = new Map(data.species.map(s => [s.scientific, s.id]));
+    const countyRecords = {};
+    Object.entries(countyMonthlyExplorer || {}).forEach(([year, counties]) => {
+      countyRecords[year] = countyRecords[year] || {};
+      Object.entries(counties).forEach(([county, speciesMap]) => {
+        countyRecords[year][county] = countyRecords[year][county] || {};
+        Object.entries(speciesMap).forEach(([scientific, months]) => {
+          const sid = bySci.get(cleanScientificName(scientific)) || bySci.get(scientific);
+          if (sid) countyRecords[year][county][sid] = months;
+        });
+      });
+    });
+    data.countyRecords = countyRecords;
+    return data;
   }
   return BIRD_DATA;
 }
