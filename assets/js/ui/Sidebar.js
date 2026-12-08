@@ -21,7 +21,6 @@ export class Sidebar {
 
     // Year selector moved to toolbar slider; keep no-op for compatibility.
     this.bindDataSourceSelector();
-    this.bindIndicatorSelector();
   }
 
   bindDataSourceSelector() {
@@ -68,14 +67,6 @@ export class Sidebar {
 
   bindYearSelector() { /* year control moved to toolbar */ }
 
-  bindIndicatorSelector() {
-    const select = this.element.querySelector('#indicatorSelect');
-    if (select) {
-      select.addEventListener('change', (e) => {
-        this.emit('indicatorChange', e.target.value);
-      });
-    }
-  }
 
   setView(view) {
     this.currentView = view;

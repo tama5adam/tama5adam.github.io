@@ -97,13 +97,13 @@ export const CONFIG = {
       key: 'biodiversityIndex',
       label: 'Bird Occurrence Diversity Index',
       description: 'Exploratory occurrence-based BODI (0–100) = 0.70*R_norm + 0.30*H_norm. R = observed species richness; H = Shannon diversity from occurrence records. Normalized within compared units only (never against national aggregate). Minimum 30 records required; otherwise "insufficient data." Occurrence records are not abundance.',
-      unit: 'BODI (0–100, exploratory)',
+      unit: '0–100 (exploratory index)',
       mapTitle: 'Bird Occurrence Diversity Index',
       mapSubtitle: 'Occurrence-based diversity; not abundance or ecosystem health',
-      legendTitle: 'BODI',
+      legendTitle: 'Bird Occurrence Diversity Index (BODI)',
       pages: ['overview', 'biodiversity', 'investment'],
       mapAvailable: true,
-      supportedLevels: ['national', 'nuts2'],
+      supportedLevels: ['national', 'nuts2', 'county'],
       correlation: true,
       dataAccessor: (row) => row?.biodiversityIndex,
       format: (v) => v == null ? 'n/a' : Number(v).toFixed(1)
@@ -225,7 +225,7 @@ export const CONFIG = {
       legendTitle: 'Total Bird Species',
       pages: ['biodiversity'],
       mapAvailable: true,
-      supportedLevels: ['national', 'nuts2'],
+      supportedLevels: ['national', 'nuts2', 'county'],
       dataAccessor: (row, ctx) => {
         const bd = ctx?.birdData; const year = ctx?.year; const level = ctx?.level; const code = ctx?.regionCode;
         if (!bd?.records?.[year]) return null;
@@ -254,7 +254,7 @@ export const CONFIG = {
       legendTitle: 'Bird Observations',
       pages: ['biodiversity'],
       mapAvailable: true,
-      supportedLevels: ['national', 'nuts2'],
+      supportedLevels: ['national', 'nuts2', 'county'],
       dataAccessor: (row, ctx) => {
         const bd = ctx?.birdData; const year = ctx?.year; const level = ctx?.level; const code = ctx?.regionCode;
         if (!bd?.records?.[year]) return null;
@@ -278,7 +278,7 @@ export const CONFIG = {
       legendTitle: 'Species Richness',
       pages: ['biodiversity'],
       mapAvailable: true,
-      supportedLevels: ['national', 'nuts2'],
+      supportedLevels: ['national', 'nuts2', 'county'],
       dataAccessor: (row, ctx) => {
         // Use observation-record-based richness for NUTS2/national only.
         const bd = ctx?.birdData; const year = ctx?.year; const level = ctx?.level; const code = ctx?.regionCode;
@@ -310,7 +310,7 @@ export const CONFIG = {
       legendTitle: 'Avg Length of Stay',
       pages: ['tourism'],
       mapAvailable: true,
-      supportedLevels: ['national', 'nuts2'],
+      supportedLevels: ['national', 'nuts2', 'county'],
       colorScale: 'sequential',
       dataAccessor: (row) => row?.averageLengthOfStay ?? row?.avgStayDuration ?? null,
       format: (v) => v == null ? 'n/a' : Number(v).toFixed(1)

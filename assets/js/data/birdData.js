@@ -188,17 +188,12 @@ export function getBirdKpis(data = BIRD_DATA, year = 2025, level = 'national', r
   const src = data || BIRD_DATA;
   const yearRec = src.records?.[year] || {};
   const speciesList = src.species || SPECIES;
-  // County-level bird observations are not available (bird dataset is NUTS2/national simulated).
-  if (level === 'county') {
-    return {
-      totalSpecies: null,
-      totalObservations: null,
-      topSpecies: 'n/a',
-      regionsWithObservations: null,
-      speciesTotals: {},
-      unavailable: true,
-      reason: 'Bird observation data is not available at county level (simulated NUTS2 dataset).'
-    };
+  // County-level selection: for ALL counties show national aggregate (Romania). For a specific county, show n/a if no county records loaded.
+  if (level === 'county' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO') {
+    const countyYear = src.countyRecords?.[year]?.[regionCode];
+    if (!countyYear) {
+      return { totalSpecies: null, totalObservations: null, topSpecies: 'n/a', regionsWithObservations: null, speciesTotals: {}, unavailable: true, reason: 'Bird observation data is not available at county level for this selection.' };
+    }
   }
   const regionKeys = (level === 'nuts2' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO')
     ? [regionCode]
@@ -238,8 +233,13 @@ export function getSpeciesMonthly(data = BIRD_DATA, year, regionCode, speciesId,
   if (typeof data === 'number') { speciesId = regionCode; regionCode = year; year = data; data = BIRD_DATA; level = 'national'; }
   const src = data || BIRD_DATA;
   const yearRec = src.records?.[year] || {};
-  // County level: no county bird data available.
-  if (level === 'county') return { unavailable: true, months: CONFIG.MONTHS.map(()=>null) };
+  // County level: no county bird data available for a specific county unless county records loaded.
+  if (level === 'county' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO') {
+    // try county records if present
+    const countyRec = src.countyRecords?.[year]?.[regionCode]?.[speciesId];
+    if (countyRec) return countyRec;
+    return { unavailable: true, months: CONFIG.MONTHS.map(()=>null) };
+  }
   const months = CONFIG.MONTHS.map(()=>0);
   const regions = (regionCode === 'national' || regionCode === 'RO' || regionCode === 'ALL')
     ? Object.keys(yearRec)

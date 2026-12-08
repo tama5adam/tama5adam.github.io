@@ -16,6 +16,7 @@ const REAL_BIRD_VALIDATION = 'data/processed/gbif/validation.json';
 const REAL_INSSE_COUNTY_CSV = 'data/processed/insse/tourism_county_monthly.csv';
 
 const REAL_COUNTY_NIGHTS_ANNUAL_CSV = 'data/processed/eurostat/county_tourism_nights_annual.csv';
+const REAL_BODI_COUNTY_CSV = 'data/processed/gbif/bodi_county_annual.csv';
 
 export function getDataSource() {
   const params = new URLSearchParams(window.location.search);
@@ -335,7 +336,7 @@ function buildRealDashboardFromEurostat(csvText, arrivalsCsvText, arrivalsAccomm
       biodiversityIndex: null, // filled after real GBIF bird data loads
       protectedAreaPct: Number.isFinite(mockN.protectedAreaPct) ? mockN.protectedAreaPct : null, // simulated
       tourismGrowth: null,
-      population: (CONFIG.COUNTIES || []).reduce((s,c)=>s + (c.population||0), 0) || mockN.population || null,
+      population: null, // real population comes from Eurostat county annual overlay when available
       months: (rec ? rec.months : CONFIG.MONTHS.map(m => ({ month: m, touristArrivals: null, overnightStays: null, occupancyRate: null }))).map(m => ({
         month: m.month,
         touristArrivals: null,
@@ -391,16 +392,42 @@ async function loadCountyAnnualTourism() {
   } catch { return {}; }
 }
 
+async function loadCountyBodi() {
+  try {
+    const rows = parseCsv(await fetchText(REAL_BODI_COUNTY_CSV));
+    const out = {};
+    rows.forEach(r => {
+      const county = String(r.county_code || '').trim();
+      const year = String(r.year || '').trim();
+      if (!county || !year) return;
+      if (!out[county]) out[county] = {};
+      const insufficient = String(r.insufficient_data).toLowerCase() === 'true';
+      out[county][year] = {
+        biodiversityIndex: insufficient ? null : toNumberOrNull(r.bodi),
+        bodi: toNumberOrNull(r.bodi),
+        bodiRecordCount: toNumberOrNull(r.record_count),
+        bodiObservedRichness: toNumberOrNull(r.observed_richness),
+        bodiRarefiedRichness: toNumberOrNull(r.rarefied_richness),
+        bodiRarefiedShannon: toNumberOrNull(r.rarefied_shannon),
+        bodiInsufficient: insufficient,
+        bodiLowConfidence: String(r.low_confidence).toLowerCase() === 'true',
+        bodiReferenceScope: r.reference_scope || 'all_counties_same_year'
+      };
+    });
+    return out;
+  } catch { return {}; }
+}
+
 export async function loadDashboardData({ source = getDataSource() } = {}) {
   if (source === 'real') {
-    const [csvText, arrivalsCsvText, arrivalsAccommodationCsvText, countyAnnual] = await Promise.all([
+    const [csvText, arrivalsCsvText, arrivalsAccommodationCsvText, countyAnnual, countyBodi] = await Promise.all([
       fetchText(REAL_TOURISM_CSV),
       fetchText(REAL_ARRIVALS_CSV),
       fetchText(REAL_ARRIVALS_ACCOMMODATION_CSV),
       loadCountyAnnualTourism(),
+      loadCountyBodi(),
     ]);
     const data = buildRealDashboardFromEurostat(csvText, arrivalsCsvText, arrivalsAccommodationCsvText);
-    // Overlay county annual tourism (nights, population, nights/1000) for county map
     const counties = { ...(data.counties || {}) };
     Object.entries(countyAnnual).forEach(([code, years]) => {
       counties[code] = counties[code] || {};
@@ -408,8 +435,14 @@ export async function loadDashboardData({ source = getDataSource() } = {}) {
         counties[code][year] = { ...(counties[code][year] || {}), ...v, year: Number(year) };
       });
     });
+    Object.entries(countyBodi).forEach(([code, years]) => {
+      counties[code] = counties[code] || {};
+      Object.entries(years).forEach(([year, v]) => {
+        counties[code][year] = { ...(counties[code][year] || {}), ...v, year: Number(year) };
+      });
+    });
     data.counties = counties;
-    data.sources = { ...(data.sources || {}), countyTourism: 'Eurostat tour_occ_nin3 + demo_r_pjanaggr3 (annual, county)' };
+    data.sources = { ...(data.sources || {}), countyTourism: 'Eurostat tour_occ_nin3 + demo_r_pjanaggr3 (annual, county)', countyBodi: 'Computed from GBIF county species counts (Hurlbert rarefaction n=100)' };
     return data;
   }
   return MOCK_DATA;
