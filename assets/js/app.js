@@ -341,7 +341,7 @@ function applyViewConfig(view) {
 
   const pageCards = {
     overview: ['cardChoropleth','cardScatter','cardMultiLine','cardBubble'],
-    biodiversity: ['cardChoropleth','cardScatter','cardBirdSpecies','cardBirdHeatmap','cardBirdIntel'],
+    biodiversity: ['cardChoropleth','cardScatter','cardBirdSpecies','cardBirdIntel'],
     tourism: ['cardChoropleth','cardMultiLine','cardHorizontalBar','cardAccommodationTypes','cardHeatmap'],
     investment: ['cardChoropleth','cardHorizontalBar','cardBubble','cardCorrelation']
   };
