@@ -865,11 +865,11 @@ function renderBirdKpis() {
     if (context) { context.style.display='block'; context.textContent = `All counties · Romania · ${currentYear}`; }
   }
   strip.innerHTML = cards.map(c => `
-    <div class="bird-kpi">
-      <div class="label">${c.label}</div>
-      <div class="value" style="${c.species ? 'font-family:var(--font-sans, inherit);font-size:20px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;' : ''}">${c.value}</div>
-      ${c.sub ? `<div style="font-size:12px;color:var(--text-secondary);font-style:italic;line-height:1.35;white-space:normal;overflow-wrap:anywhere;margin-top:2px;">${c.sub}</div>` : ''}
-      ${c.note ? `<div class="note" style="white-space:normal;overflow-wrap:anywhere;">${c.note}</div>` : ''}
+    <div class="kpi-card">
+      <div class="kpi-label">${c.label}</div>
+      <div class="kpi-value" style="${c.species ? 'font-family:var(--font-sans, inherit);font-size:24px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:normal;' : 'white-space:normal;overflow-wrap:anywhere;'}">${c.value}</div>
+      ${c.sub ? `<div style="font-size:12px;color:var(--text-secondary);font-style:italic;line-height:1.35;white-space:normal;overflow-wrap:anywhere;margin-top:-2px;">${c.sub}</div>` : ''}
+      ${c.note ? `<div class="kpi-delta" style="color:var(--text-muted);min-height:auto;height:auto;white-space:normal;overflow-wrap:anywhere;">${c.note}</div>` : ''}
     </div>`).join('');
   const quality = document.getElementById('birdQuality');
   if (quality) {
