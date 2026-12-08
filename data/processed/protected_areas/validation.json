@@ -1,0 +1,133 @@
+{
+  "status": "blocked_missing_source_files",
+  "reference_year": 2024,
+  "generated_at": "2026-12-08T15:03:29.245221Z",
+  "message": "Natura 2000 pinned source file not present. Run download script and/or place pinned manual download.",
+  "expected_inputs": {
+    "natura": "data/raw/protected_areas/natura2000_end2024",
+    "natda_optional": "data/raw/protected_areas/natda_2024",
+    "boundaries": "data/boundaries/romania-counties.geojson"
+  },
+  "eurostat_validation_reference": {
+    "pc_latest_year": 2023,
+    "pc_latest": 23.5,
+    "pc_series": [
+      [
+        2011,
+        23.2
+      ],
+      [
+        2012,
+        23.2
+      ],
+      [
+        2013,
+        23.2
+      ],
+      [
+        2014,
+        23.2
+      ],
+      [
+        2015,
+        23.2
+      ],
+      [
+        2016,
+        23.4
+      ],
+      [
+        2017,
+        23.4
+      ],
+      [
+        2018,
+        23.4
+      ],
+      [
+        2019,
+        23.4
+      ],
+      [
+        2020,
+        23.4
+      ],
+      [
+        2021,
+        23.4
+      ],
+      [
+        2022,
+        23.4
+      ],
+      [
+        2023,
+        23.5
+      ]
+    ],
+    "km2_latest_year": 2023,
+    "km2_latest": 55898.0,
+    "km2_series": [
+      [
+        2011,
+        55409.0
+      ],
+      [
+        2012,
+        55409.0
+      ],
+      [
+        2013,
+        55409.0
+      ],
+      [
+        2014,
+        55409.0
+      ],
+      [
+        2015,
+        55409.0
+      ],
+      [
+        2016,
+        55884.0
+      ],
+      [
+        2017,
+        55884.0
+      ],
+      [
+        2018,
+        55884.0
+      ],
+      [
+        2019,
+        55884.0
+      ],
+      [
+        2020,
+        55884.0
+      ],
+      [
+        2021,
+        55884.0
+      ],
+      [
+        2022,
+        55884.0
+      ],
+      [
+        2023,
+        55898.0
+      ]
+    ],
+    "source": "Eurostat sdg_15_20 (RO, TPA, annual)"
+  },
+  "notes": [
+    "Natura 2000 is the required input for the initial protected-area indicator.",
+    "NatDA is optional and reserved for future combined coverage.",
+    "Eurostat sdg_15_20 is validation/reference only; no county values are adjusted to match it.",
+    "No county values were fabricated or adjusted.",
+    "No CSV outputs generated."
+  ]
+}
