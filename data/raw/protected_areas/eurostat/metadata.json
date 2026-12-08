@@ -1,0 +1,36 @@
+{
+  "dataset": "sdg_15_20 Surface of the terrestrial protected areas",
+  "doi": "10.2908/sdg_15_20",
+  "api": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_15_20",
+  "params": {
+    "geo": "RO",
+    "unit": [
+      "PC",
+      "KM2"
+    ],
+    "freq": "A",
+    "areaprot": "TPA"
+  },
+  "extraction_date": "2026-12-08",
+  "files": [
+    "data/raw/protected_areas/eurostat/sdg_15_20_RO_PC_A_TPA.json",
+    "data/raw/protected_areas/eurostat/sdg_15_20_RO_KM2_A_TPA.json"
+  ],
+  "note": "National validation only; never used to adjust county values.",
+  "results": [
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_15_20?geo=RO&unit=PC&freq=A&areaprot=TPA",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 5842,
+      "sha256": "70ec6c717509beb778094dcd4d15ac17dedf2f2fd5fb333444a3161a9ba00b52"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_15_20?geo=RO&unit=KM2&freq=A&areaprot=TPA",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 5863,
+      "sha256": "2f9866dbaea61afb23937de42df8f2fe9f5ddd5bf4267aa5f441f1db09ff7f13"
+    }
+  ]
+}

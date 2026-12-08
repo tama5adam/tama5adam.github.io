@@ -1,18 +1,22 @@
-# Data sources (planned)
+# Data sources
 
-No external data is downloaded in this phase. This document defines the intended production sources and provenance requirements.
+This document defines the production sources and provenance requirements. Real Eurostat tourism extracts are implemented; other sources remain planned.
 
 ## 1. GBIF — bird occurrence data
 - Purpose: bird biodiversity observations for Romania (class Aves), 2022–2025.
-- Expected access: GBIF occurrence API / download API (download key recorded).
+- Status: implemented real dataset. See `docs/data-sources/gbif-birds.md`.
+- Download: GBIF occurrence download API, key `0005290-261203113834103`, DOI `10.15468/dl.b3f34h`.
 - Key fields: gbifID, species/scientificName, decimalLatitude/Longitude, eventDate, license, issues.
-- Geographic resolution: point records; assigned to NUTS2/county by spatial join to GISCO boundaries.
+- Geographic resolution: point records; assigned to NUTS2 by spatial join to `data/boundaries/romania-nuts2.geojson`.
 - Reference period: 2022-01-01 to 2025-12-31 (filter `year`).
-- Provenance: store download key/DOI, query parameters, download timestamp, checksum, license.
+- Provenance: store download key/DOI, query parameters, download timestamp, license.
 
 ## 2. Eurostat — tourism statistics
 - Purpose: arrivals, overnight stays, accommodation capacity, population.
-- Candidate datasets (confirm at download time): `tour_occ_nim` (monthly nights), `tour_occ_arm` (monthly arrivals), `tour_occ_nin2`/`tour_occ_arn2` or NUTS2 equivalents, `tour_cap_nuts2` (capacity), `demo_r_d2jan` (population).
+- Implemented real datasets:
+  - `tour_occ_nin2m` — monthly overnight stays (NUTS 2 + national), 2022–2025. See `docs/data-sources/eurostat-tourism.md`.
+  - `tour_occ_arn2` — annual tourist arrivals by NUTS 2 region and residence (TOTAL/DOM/FOR), 2022–2025. See `docs/data-sources/eurostat-arrivals.md`.
+- Candidate datasets still planned: `tour_occ_nim` (monthly nights), `tour_occ_arm` (monthly arrivals), `tour_cap_nuts2` (capacity), `demo_r_d2jan` (population).
 - Geographic resolution: national / NUTS2 / county where available.
 - Reference period: 2022–2025, monthly and annual.
 - Provenance: dataset code, API URL, filters, extraction date, version/reference period.

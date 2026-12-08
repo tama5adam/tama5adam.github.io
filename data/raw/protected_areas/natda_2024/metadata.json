@@ -1,0 +1,16 @@
+{
+  "dataset": "EEA NatDA (nationally designated areas, former CDDA), Romania-compatible reference release",
+  "record_page": "https://www.eea.europa.eu/en/datahub/datahubitem-view/f60cec02-4cf9-4bf9-a781-3ad10f3e17d2",
+  "direct_download_candidates": [],
+  "expected_reference_year": 2024,
+  "format": "GPKG/SHP/CSV (per release)",
+  "licence": "EEA standard re-use policy (unless otherwise indicated)",
+  "extraction_date": "2026-12-08",
+  "status": "NOT_DOWNLOADED",
+  "errors": [],
+  "manual_download_instructions": [
+    "Open record_page in a browser when EEA services are available.",
+    "Download the pinned reference-year package (vector). Do not use WMS.",
+    "Place file(s) in data/raw/protected_areas/natda_2024/ and update this metadata.json with filename, sha256, source URL, DOI, release, extraction date, licence."
+  ]
+}

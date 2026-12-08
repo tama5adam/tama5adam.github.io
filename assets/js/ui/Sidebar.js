@@ -20,7 +20,21 @@ export class Sidebar {
     this.bindNavigation();
 
     // Year selector moved to toolbar slider; keep no-op for compatibility.
-    this.bindIndicatorSelector();
+    this.bindDataSourceSelector();
+  }
+
+  bindDataSourceSelector() {
+    const select = this.element.querySelector('#dataSourceSelect');
+    if (select) {
+      select.addEventListener('change', (e) => {
+        this.emit('dataSourceChange', e.target.value);
+      });
+    }
+  }
+
+  setDataSource(source) {
+    const select = this.element.querySelector('#dataSourceSelect');
+    if (select) select.value = source === 'real' ? 'real' : 'mock';
   }
 
   createMobileOverlay() {
@@ -53,14 +67,6 @@ export class Sidebar {
 
   bindYearSelector() { /* year control moved to toolbar */ }
 
-  bindIndicatorSelector() {
-    const select = this.element.querySelector('#indicatorSelect');
-    if (select) {
-      select.addEventListener('change', (e) => {
-        this.emit('indicatorChange', e.target.value);
-      });
-    }
-  }
 
   setView(view) {
     this.currentView = view;

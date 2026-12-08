@@ -9,13 +9,26 @@ export class HeatmapCalendar extends ChartBase {
     this.currentLevel = 'nuts2';
     this.currentRegion = 'RO32';
     this.mode = 'year'; // year | avg
+    this.normalized = true;
+    this.birdData = null;
+    this.birdMetric = 'observations';
+    this.birdNormalized = true;
     this._onResize = () => { if (this.data && this.canvas && this.canvas.offsetParent !== null) this.render(this.data, { animate: false }); };
     window.addEventListener('resize', this._onResize);
   }
 
   buildData(data) {
+    if (this.birdData) return this._buildBirdHeatmapData();
     const year = this.currentYear || CONFIG.YEARS[CONFIG.YEARS.length - 1];
-    const regions = (data?.nuts2Metadata || CONFIG.NUTS2_REGIONS);
+    const allRegions = (data?.nuts2Metadata || CONFIG.NUTS2_REGIONS);
+    const selected = this.currentRegion;
+    let regions = allRegions;
+    if (this.currentLevel === 'county' && selected && selected !== 'ALL' && selected !== 'RO') {
+      const county = CONFIG.COUNTIES.find(c => c.code === selected);
+      regions = allRegions.filter(r => r.code === county?.nuts2);
+    } else if (selected && selected !== 'ALL' && selected !== 'RO') {
+      regions = allRegions.filter(r => r.code === selected);
+    }
     const labelsY = regions.map(r => r.name);
     const fullMonths = CONFIG.MONTHS;
     const labelsX = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -24,36 +37,96 @@ export class HeatmapCalendar extends ChartBase {
 
     regions.forEach((r) => {
       const region = data?.nuts2?.[r.code];
-      labelsX.forEach((month, col) => {
+      const rawValues = labelsX.map((month, col) => {
         const fullMonth = fullMonths[col] || month;
-        let v = null;
         if (this.mode === 'avg') {
           const vals = CONFIG.YEARS.map(y => region?.years?.[y]?.months?.[col]?.overnightStays).filter(n => Number.isFinite(n));
-          v = vals.length ? vals.reduce((a,b)=>a+b,0) / vals.length : null;
-        } else {
-          const raw = region?.years?.[year]?.months?.[col]?.overnightStays;
-          v = Number.isFinite(raw) ? raw : null;
+          return vals.length ? vals.reduce((a,b)=>a+b,0) / vals.length : null;
         }
+        const raw = region?.years?.[year]?.months?.[col]?.overnightStays;
+        return Number.isFinite(raw) ? raw : null;
+      });
+      const finite = rawValues.filter(Number.isFinite);
+      const annualMean = finite.length ? finite.reduce((a,b)=>a+b,0) / finite.length : null;
+
+      labelsX.forEach((month, col) => {
+        const fullMonth = fullMonths[col] || month;
+        const raw = rawValues[col];
+        let v = raw;
+        if (this.normalized) v = (raw != null && annualMean != null && annualMean !== 0) ? (raw / annualMean) * 100 : null;
         if (v != null) { if (v < min) min = v; if (v > max) max = v; }
-        matrixData.push({ x: month, y: r.name, v, region: r.name, month, monthFull: fullMonth, year: this.mode==='avg' ? '2022–2025 avg' : year });
+        matrixData.push({
+          x: month,
+          y: r.name,
+          v,
+          raw,
+          annualMean,
+          region: r.name,
+          month,
+          monthFull: fullMonth,
+          year: this.mode==='avg' ? '2022–2025 avg' : year
+        });
       });
     });
     const hasData = matrixData.some(d => d.v != null);
     if (!isFinite(min)) { min = 0; max = 1; }
-    return { matrixData, labelsX, labelsY, min, max, yearLabel: this.mode==='avg' ? '2022–2025 average' : year, hasData };
+    if (this.normalized) { min = 0; max = 200; }
+    return {
+      matrixData,
+      labelsX,
+      labelsY,
+      min,
+      max,
+      normalized: this.normalized,
+      yearLabel: this.mode==='avg' ? '2022–2025 average' : year,
+      hasData
+    };
   }
 
   _hasMatrixController() {
     try { return !!(Chart?.registry?.getController?.('matrix')); } catch { return false; }
   }
 
+  _buildBirdHeatmapData() {
+    const year = this.currentYear || CONFIG.YEARS[CONFIG.YEARS.length - 1];
+    const selected = this.currentRegion;
+    const allRegions = CONFIG.NUTS2_REGIONS;
+    const regions = (selected && selected !== 'ALL' && selected !== 'RO') ? allRegions.filter(r => r.code === selected) : allRegions;
+    const labelsY = regions.map(r => r.name);
+    const labelsX = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const matrixData = [];
+    let min = Infinity, max = -Infinity;
+    const valueLabel = this.birdMetric === 'richness' ? 'Observed species richness' : 'Recorded observations';
+    regions.forEach(r => {
+      const yearRec = this.birdData?.records?.[year]?.[r.code] || {};
+      const rawValues = labelsX.map((month, col) => {
+        if (this.birdMetric === 'richness') return Object.values(yearRec).filter(months => Number(months?.[col]) > 0).length;
+        return Object.values(yearRec).reduce((s, months) => s + (Number(months?.[col]) || 0), 0);
+      });
+      const finite = rawValues.filter(Number.isFinite);
+      const annualMean = finite.length ? finite.reduce((a,b)=>a+b,0) / finite.length : null;
+      labelsX.forEach((month, col) => {
+        const raw = rawValues[col];
+        const v = this.birdNormalized ? (raw != null && annualMean != null && annualMean !== 0 ? (raw / annualMean) * 100 : null) : raw;
+        if (v != null) { if (v < min) min = v; if (v > max) max = v; }
+        matrixData.push({ x: month, y: r.name, v, raw, annualMean, region: r.name, month, monthFull: CONFIG.MONTHS[col] || month, year, valueLabel });
+      });
+    });
+    const hasData = matrixData.some(d => d.v != null);
+    if (!isFinite(min)) { min = 0; max = 1; }
+    if (this.birdNormalized) { min = 0; max = 200; }
+    return { matrixData, labelsX, labelsY, min, max, normalized: this.birdNormalized, yearLabel: year, hasData, valueLabel };
+  }
+
   getChartConfig(chartData) {
-    const { matrixData, labelsX, labelsY, min, max } = chartData;
+    const { matrixData, labelsX, labelsY, min, max, normalized, valueLabel } = chartData;
     const t = this.getTheme(); const c = t.colors;
-    const seq = t.palette.sequential;
+    const seq = normalized ? t.palette.diverging : t.palette.sequential;
     const colorScale = (value) => {
       if (value == null || !isFinite(value)) return c.grid;
-      const tnorm = max === min ? 0.5 : (value - min) / (max - min);
+      const tnorm = normalized
+        ? Math.min(1, Math.max(0, value / 200))
+        : (max === min ? 0.5 : (value - min) / (max - min));
       const idx = Math.min(Math.max(Math.floor(tnorm * (seq.length - 1)), 0), seq.length - 1);
       return seq[idx];
     };
@@ -85,7 +158,12 @@ export class HeatmapCalendar extends ChartBase {
             displayColors: false,
             callbacks: {
               title: (items) => { const r = items[0].raw; return `${r.region} — ${r.monthFull || r.month}`; },
-              label: (ctx) => [`Overnight stays: ${ctx.raw.v == null ? 'n/a' : Math.round(ctx.raw.v).toLocaleString('en-RO')}`, `Year: ${ctx.raw.year}`]
+              label: (ctx) => {
+                const r = ctx.raw;
+                const rawLabel = r.raw == null ? 'n/a' : Math.round(r.raw).toLocaleString('en-RO');
+                if (normalized) return [`Seasonal index: ${r.v == null ? 'n/a' : r.v.toFixed(1)} (100 = region average)`, `${valueLabel || 'Value'}: ${rawLabel}`, `Year: ${r.year}`];
+                return [`${valueLabel || 'Value'}: ${rawLabel}`, `Year: ${r.year}`];
+              }
             }
           }
         },
@@ -139,8 +217,9 @@ export class HeatmapCalendar extends ChartBase {
   _renderCanvasMatrix(chartData, { animate = true } = {}) {
     if (this.chart) { this.chart.destroy(); this.chart = null; } // no Chart.js instance needed
     const canvas = this.canvas; if (!canvas) return;
-    const t = this.getTheme(); const c = t.colors; const seq = t.palette.sequential;
-    const { matrixData, labelsX, labelsY, min, max } = chartData;
+    const t = this.getTheme(); const c = t.colors;
+    const { matrixData, labelsX, labelsY, min, max, normalized, valueLabel } = chartData;
+    const seq = normalized ? t.palette.diverging : t.palette.sequential;
     const dpr = window.devicePixelRatio || 1;
     const w = canvas.clientWidth || 600, h = canvas.clientHeight || 320;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
@@ -155,7 +234,9 @@ export class HeatmapCalendar extends ChartBase {
     const cellH = gh / labelsY.length;
     const colorFor = (v) => {
       if (v == null || !isFinite(v)) return c.grid;
-      const tnorm = max === min ? 0.5 : (v - min) / (max - min);
+      const tnorm = normalized
+        ? Math.min(1, Math.max(0, v / 200))
+        : (max === min ? 0.5 : (v - min) / (max - min));
       const idx = Math.min(Math.max(Math.floor(tnorm * (seq.length - 1)), 0), seq.length - 1);
       return seq[idx];
     };
@@ -217,7 +298,11 @@ export class HeatmapCalendar extends ChartBase {
       const row = Math.floor((my - m.pad.top) / m.cellH);
       const d = m.matrixData.find(x => x.x === m.labelsX[col] && x.y === m.labelsY[row]);
       if (!d) return null;
-      return { x: evt.clientX, y: evt.clientY, html: `<strong>${d.region} — ${d.monthFull || d.month}</strong><br>Overnight stays: ${d.v == null ? 'n/a' : Math.round(d.v).toLocaleString('en-RO')}<br>Year: ${d.year}` };
+      const rawLabel = d.raw == null ? 'n/a' : Math.round(d.raw).toLocaleString('en-RO');
+      const valueHtml = normalized
+        ? `Seasonal index: ${d.v == null ? 'n/a' : d.v.toFixed(1)} (100 = region average)<br>${valueLabel || 'Value'}: ${rawLabel}`
+        : `${valueLabel || 'Value'}: ${rawLabel}`;
+      return { x: evt.clientX, y: evt.clientY, html: `<strong>${d.region} — ${d.monthFull || d.month}</strong><br>${valueHtml}<br>Year: ${d.year}` };
     });
   }
 
@@ -232,5 +317,9 @@ export class HeatmapCalendar extends ChartBase {
 
   setLevel(level) { this.currentLevel = level; }
   setRegion(level, regionCode, { silent = false } = {}) { this.currentLevel = level; this.currentRegion = regionCode; if (!silent && this.data) this.render(this.data, { animate: true }); }
+  setNormalized(normalized) { this.normalized = !!normalized; if (this.data) this.render(this.data, { animate: true }); }
+  setBirdData(data) { this.birdData = data || null; if (this.data) this.render(this.data, { animate: true }); }
+  setBirdMetric(metric) { this.birdMetric = metric === 'richness' ? 'richness' : 'observations'; if (this.data) this.render(this.data, { animate: true }); }
+  setBirdNormalized(normalized) { this.birdNormalized = !!normalized; if (this.data) this.render(this.data, { animate: true }); }
   setYear(year) { this.currentYear = year; if (this.data) this.render(this.data, { animate: true }); }
 }

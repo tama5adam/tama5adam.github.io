@@ -1,6 +1,7 @@
 // SIMULATED bird observation data for frontend demonstration only.
 // NOT real GBIF observations. Clearly labeled MOCK DATA.
 import { CONFIG, createSeededRandom } from '../config.js';
+import { cleanScientificName } from '../utils/speciesNames.js';
 
 const rnd = createSeededRandom(CONFIG.SEED + 7);
 
@@ -188,17 +189,34 @@ export function getBirdKpis(data = BIRD_DATA, year = 2025, level = 'national', r
   const src = data || BIRD_DATA;
   const yearRec = src.records?.[year] || {};
   const speciesList = src.species || SPECIES;
-  // County-level bird observations are not available (bird dataset is NUTS2/national simulated).
-  if (level === 'county') {
-    return {
-      totalSpecies: null,
-      totalObservations: null,
-      topSpecies: 'n/a',
-      regionsWithObservations: null,
-      speciesTotals: {},
-      unavailable: true,
-      reason: 'Bird observation data is not available at county level (simulated NUTS2 dataset).'
-    };
+  // County-level selection: for ALL counties show national aggregate (Romania). For a specific county, use countySpeciesYear aggregates when available.
+  if (level === 'county' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO') {
+    const yearMap = src.countySpeciesYear?.[String(year)] || src.countySpeciesYear?.[year] || {};
+    const countyMap = yearMap[regionCode];
+    if (countyMap) {
+      const speciesTotals = {};
+      speciesList.forEach(sp => { speciesTotals[sp.id] = 0; });
+      let totalObs = 0;
+      // countyMap keyed by scientific name (raw). Match by cleaned name.
+      const bySci = new Map();
+      speciesList.forEach(s => { bySci.set(s.scientific, s.id); bySci.set(cleanScientificName(s.scientific), s.id); });
+      Object.entries(countyMap).forEach(([scientific, count]) => {
+        const cleaned = cleanScientificName(scientific);
+        const sid = bySci.get(cleaned) || bySci.get(scientific);
+        const n = Number(count) || 0;
+        if (sid) speciesTotals[sid] = (speciesTotals[sid] || 0) + n;
+        totalObs += n;
+      });
+      let topId = null;
+      Object.entries(speciesTotals).forEach(([id, v]) => { if (topId == null || v > speciesTotals[topId]) topId = id; });
+      const top = speciesList.find(s => s.id === topId);
+      const totalSpecies = Object.values(speciesTotals).filter(v => v > 0).length;
+      return { totalSpecies, totalObservations: totalObs, topSpecies: totalObs > 0 && top ? top.common : 'n/a', regionsWithObservations: 1, speciesTotals };
+    }
+    const countyYear = src.countyRecords?.[year]?.[regionCode];
+    if (!countyYear) {
+      return { totalSpecies: null, totalObservations: null, topSpecies: 'n/a', regionsWithObservations: null, speciesTotals: {}, unavailable: true, reason: 'Bird observation data is not available at county level for this selection.' };
+    }
   }
   const regionKeys = (level === 'nuts2' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO')
     ? [regionCode]
@@ -238,8 +256,17 @@ export function getSpeciesMonthly(data = BIRD_DATA, year, regionCode, speciesId,
   if (typeof data === 'number') { speciesId = regionCode; regionCode = year; year = data; data = BIRD_DATA; level = 'national'; }
   const src = data || BIRD_DATA;
   const yearRec = src.records?.[year] || {};
-  // County level: no county bird data available.
-  if (level === 'county') return { unavailable: true, months: CONFIG.MONTHS.map(()=>null) };
+  // County level: use monthly explorer table for selected county; if species has no records, return zeros (not unavailable).
+  if (level === 'county' && regionCode && regionCode !== 'ALL' && regionCode !== 'RO' && regionCode !== 'national') {
+    const countyYear = src.countyRecords?.[year]?.[regionCode] || src.countyRecords?.[String(year)]?.[regionCode];
+    if (countyYear) {
+      const arr = countyYear[speciesId];
+      if (Array.isArray(arr) && arr.length === 12) return arr;
+      // species exists in dataset but no records for this county/year
+      return { unavailable: false, months: CONFIG.MONTHS.map(()=>0), noRecords: true };
+    }
+    return { unavailable: true, months: CONFIG.MONTHS.map(()=>null) };
+  }
   const months = CONFIG.MONTHS.map(()=>0);
   const regions = (regionCode === 'national' || regionCode === 'RO' || regionCode === 'ALL')
     ? Object.keys(yearRec)

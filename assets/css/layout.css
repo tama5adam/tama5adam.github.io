@@ -224,7 +224,55 @@ body {
   font-size: 11px; color: var(--text-secondary); cursor: pointer;
 }
 .chart-btn:hover { background: var(--offwhite); border-color: var(--sage); }
+.chart-btn.active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+.chart-btn.active:hover { background: var(--forest); border-color: var(--forest); }
+.heatmap-legend {
+  padding: 8px 20px 12px;
+  border-top: 1px solid var(--border-light);
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.heatmap-legend .legend-title { font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+.heatmap-legend .legend-gradient {
+  height: 8px;
+  border-radius: 4px;
+  margin: 4px 0;
+  background: linear-gradient(90deg, #8C3A2B 0%, #C06A5A 22%, #F2E9E6 44%, #F7F7F2 50%, #D7E6DB 62%, #5E9A83 82%, #1F5A49 100%);
+}
+.heatmap-legend .legend-labels { display: flex; justify-content: space-between; font-size: 9px; }
+.bird-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+}
+.bird-kpi-strip .kpi-card { min-height: 120px; }
+.bird-kpi {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.bird-kpi .label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.bird-kpi .value { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+.bird-kpi .note { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.bird-quality {
+  border-top: 1px solid var(--border-light);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.bird-quality strong { color: var(--text-secondary); }
+.bird-species-card { transition: border-color 0.15s ease, background 0.15s ease; }
+.bird-species-card:hover { border-color: var(--sage) !important; }
+.bird-species-card.selected { border-color: var(--forest) !important; background: color-mix(in srgb, var(--sage) 18%, var(--white)) !important; }
+@media (max-width: 900px) { .bird-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .chart-canvas { flex: 1; position: relative; min-height: 360px; }
+.chart-canvas canvas { display: block; width: 100%; height: 100%; }
+#cardBirdHeatmap .chart-canvas { flex: 0 0 360px; height: 360px; min-height: 360px; }
+@media (max-width: 900px) { #cardBirdHeatmap .chart-canvas { flex-basis: 260px; height: 260px; min-height: 260px; } }
 .chart-loader {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;

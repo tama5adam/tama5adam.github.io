@@ -16,8 +16,11 @@
 - Protected-area coverage is a static snapshot unless a new version is imported; do not imply temporal change without versioned data.
 
 ## Tourism
-- Monthly and annual totals must be reconciled where comparable; discrepancies are flagged in `data_quality`.
+- Monthly and annual totals must be reconciled where comparable; discrepancies are flagged in validation reports.
 - Units and indicator definitions must be preserved (arrivals vs overnight stays vs capacity).
+- Annual arrivals (`tour_occ_arn2`) are validated by region/year/residence coverage, duplicate checks, missing-value reporting, and domestic + foreign = total reconciliation.
+- Annual average length of stay is calculated only as annual overnight stays / annual TOTAL arrivals for the same region/year; never from monthly nights divided by annual arrivals.
+- National aggregate (`RO`) is stored separately and is never added to NUTS2 totals.
 
 ## Aggregation
 - Sums: arrivals, overnight stays, observations, species counts (as defined).

@@ -40,6 +40,7 @@ export class BubbleChart extends ChartBase {
 
     const datasets = items.map(it => {
       const yearData = it.row;
+      if (!Number.isFinite(yearData.protectedAreaPct) || !Number.isFinite(yearData.totalArrivals)) return null;
       const isSelected = hasSelection ? it.code === selected : true;
       const muted = hasSelection && !isSelected;
       const color = muted ? '#9AA7A1' : it.color;
@@ -68,9 +69,10 @@ export class BubbleChart extends ChartBase {
         order: isSelected && hasSelection ? 1 : 2,
         parsing: false
       };
-    });
+    }).filter(Boolean);
 
-    return { datasets, year };
+    if (!datasets.length) return { emptyMessage: 'No data available for this selection (requires arrivals and protected-area values).', datasets: [], year, hasData: false };
+    return { datasets, year, hasData: true };
   }
 
   getChartConfig(chartData) {

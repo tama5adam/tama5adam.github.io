@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [
+    "TUR104F: 3 missing county observations kept as null",
+    "TUR105G: 3 missing county observations kept as null"
+  ],
+  "expected_counties": 42,
+  "actual_counties": 42,
+  "county_rows": 18144,
+  "rows_by_indicator": {
+    "arrivals_total": 2016,
+    "arrivals_domestic": 2016,
+    "arrivals_foreign": 2016,
+    "arrivals_by_establishment_total": 2016,
+    "overnight_stays_total": 2016,
+    "overnight_stays_domestic": 2016,
+    "overnight_stays_foreign": 2016,
+    "overnight_stays_by_establishment_total": 2016,
+    "accommodation_capacity_beds_days_total": 2016
+  },
+  "missing_county_observations": 6,
+  "confidential_county_observations": 0,
+  "duplicate_count": 0,
+  "methodology_note": "Monthly INS data cover accommodation establishments with 10+ bed-places. 2021-2022 revised for apartments and rooms for rent. Do not mix with annual or Eurostat coverage.",
+  "tables": {
+    "TUR104F": {
+      "records": 7344,
+      "county_records": 6048,
+      "missing_county_observations": 3,
+      "duplicates": 0
+    },
+    "TUR104H": {
+      "records": 2064,
+      "county_records": 2016,
+      "missing_county_observations": 0,
+      "duplicates": 0
+    },
+    "TUR105G": {
+      "records": 7344,
+      "county_records": 6048,
+      "missing_county_observations": 3,
+      "duplicates": 0
+    },
+    "TUR105H": {
+      "records": 2064,
+      "county_records": 2016,
+      "missing_county_observations": 0,
+      "duplicates": 0
+    },
+    "TUR103E": {
+      "records": 2448,
+      "county_records": 2016,
+      "missing_county_observations": 0,
+      "duplicates": 0
+    }
+  }
+}

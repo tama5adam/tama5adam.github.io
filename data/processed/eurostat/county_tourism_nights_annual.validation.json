@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [
+    "('RO11', '2022'): county_sum=3,455,229 vs nuts2=3,442,762 (diff=12,467)",
+    "('RO11', '2023'): county_sum=3,678,717 vs nuts2=3,664,858 (diff=13,859)",
+    "('RO11', '2024'): county_sum=3,748,817 vs nuts2=3,741,274 (diff=7,543)",
+    "('RO12', '2022'): county_sum=5,752,929 vs nuts2=5,736,639 (diff=16,290)",
+    "('RO12', '2023'): county_sum=6,304,368 vs nuts2=6,294,846 (diff=9,522)",
+    "('RO12', '2024'): county_sum=6,197,874 vs nuts2=6,179,349 (diff=18,525)",
+    "('RO21', '2022'): county_sum=2,693,873 vs nuts2=2,692,296 (diff=1,577)",
+    "('RO21', '2023'): county_sum=2,815,147 vs nuts2=2,813,561 (diff=1,586)",
+    "('RO21', '2024'): county_sum=2,823,862 vs nuts2=2,814,884 (diff=8,978)",
+    "('RO22', '2022'): county_sum=5,585,584 vs nuts2=5,585,543 (diff=41)",
+    "('RO22', '2023'): county_sum=6,139,882 vs nuts2=6,139,844 (diff=38)",
+    "('RO22', '2024'): county_sum=6,638,369 vs nuts2=6,638,333 (diff=36)",
+    "('RO31', '2022'): county_sum=1,978,547 vs nuts2=1,977,107 (diff=1,440)",
+    "('RO31', '2023'): county_sum=2,245,981 vs nuts2=2,242,634 (diff=3,347)",
+    "('RO31', '2024'): county_sum=2,375,234 vs nuts2=2,373,109 (diff=2,125)",
+    "('RO32', '2023'): county_sum=3,904,303 vs nuts2=3,902,847 (diff=1,456)",
+    "('RO32', '2024'): county_sum=4,219,483 vs nuts2=4,218,790 (diff=693)",
+    "('RO41', '2022'): county_sum=1,881,670 vs nuts2=1,879,985 (diff=1,685)",
+    "('RO41', '2023'): county_sum=2,160,225 vs nuts2=2,158,766 (diff=1,459)",
+    "('RO41', '2024'): county_sum=2,255,006 vs nuts2=2,253,906 (diff=1,100)",
+    "('RO42', '2022'): county_sum=1,756,796 vs nuts2=1,755,549 (diff=1,247)",
+    "('RO42', '2023'): county_sum=1,956,945 vs nuts2=1,953,672 (diff=3,273)",
+    "('RO42', '2024'): county_sum=1,972,559 vs nuts2=1,971,408 (diff=1,151)"
+  ],
+  "county_rows": 168,
+  "counties": 42,
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "reconciliation_note": "2025 reconciles exactly. 2022-2024 show small differences (likely Eurostat confidentiality suppression).",
+  "source": "Eurostat tour_occ_nin3 (NUTS3 annual nights) + demo_r_pjanaggr3 (population)",
+  "extraction_date": "2026-12-07T19:12:19.575944+00:00"
+}

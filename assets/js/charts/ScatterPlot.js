@@ -37,19 +37,30 @@ export class ScatterPlot extends ChartBase {
     const items = this._items(data);
     const selected = this.currentRegion;
     const hasSelection = this.currentLevel === 'county' && selected && selected !== 'ALL';
+    const useCountyTourism = this.currentLevel === 'county';
 
-    const points = items.map(it => ({
-      x: Number.isFinite(it.row.biodiversityIndex) ? it.row.biodiversityIndex : null,
-      y: it.row.totalArrivals / 1000,
-      year,
-      region: it.code,
-      name: it.name,
-      protectedArea: it.row.protectedAreaPct,
-      growth: it.row.tourismGrowth,
-      arrivals: it.row.totalArrivals,
-      _color: hasSelection && it.code === selected ? '#D97745' : it.color,
-      _selected: hasSelection ? it.code === selected : true
-    })).filter(p => p.x != null && Number.isFinite(p.y));
+    const points = items.map(it => {
+      const x = Number.isFinite(it.row.biodiversityIndex) ? it.row.biodiversityIndex : null;
+      // County real data has nightsPer1000/overnightStays but not arrivals; fall back gracefully.
+      const yRaw = useCountyTourism
+        ? (Number.isFinite(it.row.nightsPer1000) ? it.row.nightsPer1000 : (Number.isFinite(it.row.totalOvernightStays) ? it.row.totalOvernightStays / 1000 : (Number.isFinite(it.row.totalArrivals) ? it.row.totalArrivals / 1000 : null)))
+        : (Number.isFinite(it.row.totalArrivals) ? it.row.totalArrivals / 1000 : (Number.isFinite(it.row.totalOvernightStays) ? it.row.totalOvernightStays / 1000 : null));
+      return {
+        x,
+        y: yRaw,
+        year,
+        region: it.code,
+        name: it.name,
+        protectedArea: it.row.protectedAreaPct,
+        growth: it.row.tourismGrowth,
+        arrivals: it.row.totalArrivals,
+        nightsPer1000: it.row.nightsPer1000,
+        overnightStays: it.row.totalOvernightStays,
+        _yMode: useCountyTourism ? (Number.isFinite(it.row.nightsPer1000) ? 'nightsPer1000' : 'nightsK') : (Number.isFinite(it.row.totalArrivals) ? 'arrivalsK' : 'nightsK'),
+        _color: hasSelection && it.code === selected ? '#D97745' : it.color,
+        _selected: hasSelection ? it.code === selected : true
+      };
+    }).filter(p => p.x != null && p.y != null && Number.isFinite(p.y));
 
     // Subtle trendline (linear regression) for analytical context.
     let trend = [];
@@ -103,7 +114,9 @@ export class ScatterPlot extends ChartBase {
       });
     }
 
-    return { datasets, year };
+    const hasData = datasets.some(ds => (ds.data||[]).length && ds.label !== 'Trend');
+    if (!hasData) return { emptyMessage: 'No data available for this selection (requires biodiversity and tourism values).', datasets: [], year, hasData: false };
+    return { datasets, year, hasData: true };
   }
 
   getChartConfig(chartData) {
@@ -128,9 +141,14 @@ export class ScatterPlot extends ChartBase {
               title: (items) => items[0]?.raw?.name || '',
               label: (context) => {
                 const d = context.raw;
+                const yLabel = d._yMode === 'nightsPer1000'
+                  ? `Nights per 1,000 inhabitants: ${Number(d.nightsPer1000).toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+                  : (d._yMode === 'arrivalsK'
+                    ? `Tourist Arrivals: ${Number(d.arrivals ?? d.y * 1000).toLocaleString('en-US')}`
+                    : `Overnight stays: ${d.overnightStays == null ? 'n/a' : Number(d.overnightStays).toLocaleString('en-US')}`);
                 return [
-                  `Biodiversity Index: ${Number(d.x).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`,
-                  `Tourist Arrivals: ${Number(d.arrivals ?? d.y * 1000).toLocaleString('en-US')}`,
+                  `BODI: ${Number(d.x).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`,
+                  yLabel,
                   `Year: ${d.year ?? year}`
                 ];
               }
@@ -148,7 +166,7 @@ export class ScatterPlot extends ChartBase {
           },
           y: {
             ...this.options.scales.y,
-            title: { display: true, text: 'Tourist arrivals (thousands)', color: c.textSecondary, font: t.typography.axisTitle },
+            title: { display: true, text: (this.currentLevel === 'county' ? 'Nights per 1,000 inhabitants' : 'Tourist arrivals (thousands)'), color: c.textSecondary, font: t.typography.axisTitle },
             beginAtZero: true,
             grid: { color: c.grid },
             ticks: { ...this.options.scales.y.ticks, color: c.textMuted, callback: formatAxisNumber }

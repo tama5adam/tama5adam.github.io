@@ -1,0 +1,648 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "expected_nuts2_observations": 384,
+  "actual_nuts2_observations": 384,
+  "expected_national_observations": 48,
+  "actual_national_observations": 48,
+  "missing_nuts2_keys": [],
+  "missing_national_keys": [],
+  "missing_value_rows_count": 0,
+  "missing_value_rows": [],
+  "regional_totals_by_year": [
+    {
+      "year": 2022,
+      "overnight_stays_sum": 26579474,
+      "observations": 96,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "overnight_stays_sum": 29171028,
+      "observations": 96,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "overnight_stays_sum": 30191053,
+      "observations": 96,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "overnight_stays_sum": 29719596,
+      "observations": 96,
+      "missing_observations": 0
+    }
+  ],
+  "national_totals_by_year": [
+    {
+      "year": 2022,
+      "overnight_stays_sum": 26579474,
+      "observations": 12,
+      "missing_observations": 0
+    },
+    {
+      "year": 2023,
+      "overnight_stays_sum": 29171028,
+      "observations": 12,
+      "missing_observations": 0
+    },
+    {
+      "year": 2024,
+      "overnight_stays_sum": 30191053,
+      "observations": 12,
+      "missing_observations": 0
+    },
+    {
+      "year": 2025,
+      "overnight_stays_sum": 29719596,
+      "observations": 12,
+      "missing_observations": 0
+    }
+  ],
+  "annual_reconciliation_regional_vs_national": [
+    {
+      "year": 2022,
+      "regional_sum": 26579474,
+      "national_sum": 26579474,
+      "regional_observations": 96,
+      "national_observations": 12,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "regional_sum": 29171028,
+      "national_sum": 29171028,
+      "regional_observations": 96,
+      "national_observations": 12,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "regional_sum": 30191053,
+      "national_sum": 30191053,
+      "regional_observations": 96,
+      "national_observations": 12,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "regional_sum": 29719596,
+      "national_sum": 29719596,
+      "regional_observations": 96,
+      "national_observations": 12,
+      "regional_missing_count": 0,
+      "national_missing_count": 0,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    }
+  ],
+  "monthly_reconciliation_regional_vs_national": [
+    {
+      "year": 2022,
+      "month": "M01",
+      "regional_sum": 1200265,
+      "regional_missing_count": 0,
+      "national": 1200265,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M02",
+      "regional_sum": 1174161,
+      "regional_missing_count": 0,
+      "national": 1174161,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M03",
+      "regional_sum": 1302736,
+      "regional_missing_count": 0,
+      "national": 1302736,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M04",
+      "regional_sum": 1453736,
+      "regional_missing_count": 0,
+      "national": 1453736,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M05",
+      "regional_sum": 1827484,
+      "regional_missing_count": 0,
+      "national": 1827484,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M06",
+      "regional_sum": 2542415,
+      "regional_missing_count": 0,
+      "national": 2542415,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M07",
+      "regional_sum": 4067797,
+      "regional_missing_count": 0,
+      "national": 4067797,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M08",
+      "regional_sum": 4792238,
+      "regional_missing_count": 0,
+      "national": 4792238,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M09",
+      "regional_sum": 2555672,
+      "regional_missing_count": 0,
+      "national": 2555672,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M10",
+      "regional_sum": 2186416,
+      "regional_missing_count": 0,
+      "national": 2186416,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M11",
+      "regional_sum": 1771389,
+      "regional_missing_count": 0,
+      "national": 1771389,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2022,
+      "month": "M12",
+      "regional_sum": 1705165,
+      "regional_missing_count": 0,
+      "national": 1705165,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M01",
+      "regional_sum": 1488682,
+      "regional_missing_count": 0,
+      "national": 1488682,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M02",
+      "regional_sum": 1548947,
+      "regional_missing_count": 0,
+      "national": 1548947,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M03",
+      "regional_sum": 1523968,
+      "regional_missing_count": 0,
+      "national": 1523968,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M04",
+      "regional_sum": 1726117,
+      "regional_missing_count": 0,
+      "national": 1726117,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M05",
+      "regional_sum": 2011420,
+      "regional_missing_count": 0,
+      "national": 2011420,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M06",
+      "regional_sum": 2779650,
+      "regional_missing_count": 0,
+      "national": 2779650,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M07",
+      "regional_sum": 4367748,
+      "regional_missing_count": 0,
+      "national": 4367748,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M08",
+      "regional_sum": 5041244,
+      "regional_missing_count": 0,
+      "national": 5041244,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M09",
+      "regional_sum": 2836342,
+      "regional_missing_count": 0,
+      "national": 2836342,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M10",
+      "regional_sum": 2222375,
+      "regional_missing_count": 0,
+      "national": 2222375,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M11",
+      "regional_sum": 1889114,
+      "regional_missing_count": 0,
+      "national": 1889114,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2023,
+      "month": "M12",
+      "regional_sum": 1735421,
+      "regional_missing_count": 0,
+      "national": 1735421,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M01",
+      "regional_sum": 1441231,
+      "regional_missing_count": 0,
+      "national": 1441231,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M02",
+      "regional_sum": 1629662,
+      "regional_missing_count": 0,
+      "national": 1629662,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M03",
+      "regional_sum": 1600952,
+      "regional_missing_count": 0,
+      "national": 1600952,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M04",
+      "regional_sum": 1697965,
+      "regional_missing_count": 0,
+      "national": 1697965,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M05",
+      "regional_sum": 2115929,
+      "regional_missing_count": 0,
+      "national": 2115929,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M06",
+      "regional_sum": 2830292,
+      "regional_missing_count": 0,
+      "national": 2830292,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M07",
+      "regional_sum": 4659749,
+      "regional_missing_count": 0,
+      "national": 4659749,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M08",
+      "regional_sum": 5346209,
+      "regional_missing_count": 0,
+      "national": 5346209,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M09",
+      "regional_sum": 2777616,
+      "regional_missing_count": 0,
+      "national": 2777616,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M10",
+      "regional_sum": 2323091,
+      "regional_missing_count": 0,
+      "national": 2323091,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M11",
+      "regional_sum": 1948306,
+      "regional_missing_count": 0,
+      "national": 1948306,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2024,
+      "month": "M12",
+      "regional_sum": 1820051,
+      "regional_missing_count": 0,
+      "national": 1820051,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M01",
+      "regional_sum": 1623804,
+      "regional_missing_count": 0,
+      "national": 1623804,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M02",
+      "regional_sum": 1575013,
+      "regional_missing_count": 0,
+      "national": 1575013,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M03",
+      "regional_sum": 1574341,
+      "regional_missing_count": 0,
+      "national": 1574341,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M04",
+      "regional_sum": 1715650,
+      "regional_missing_count": 0,
+      "national": 1715650,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M05",
+      "regional_sum": 2255777,
+      "regional_missing_count": 0,
+      "national": 2255777,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M06",
+      "regional_sum": 2836192,
+      "regional_missing_count": 0,
+      "national": 2836192,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M07",
+      "regional_sum": 4467222,
+      "regional_missing_count": 0,
+      "national": 4467222,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M08",
+      "regional_sum": 5117421,
+      "regional_missing_count": 0,
+      "national": 5117421,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M09",
+      "regional_sum": 2709793,
+      "regional_missing_count": 0,
+      "national": 2709793,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M10",
+      "regional_sum": 2262346,
+      "regional_missing_count": 0,
+      "national": 2262346,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M11",
+      "regional_sum": 1840323,
+      "regional_missing_count": 0,
+      "national": 1840323,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    },
+    {
+      "year": 2025,
+      "month": "M12",
+      "regional_sum": 1741714,
+      "regional_missing_count": 0,
+      "national": 1741714,
+      "difference_regional_minus_national": 0,
+      "difference_pct_of_national": 0.0,
+      "comparable": true
+    }
+  ],
+  "dataset": "tour_occ_nin2m",
+  "source": "Eurostat",
+  "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nin2m",
+  "filters": {
+    "format": "JSON",
+    "lang": "EN",
+    "freq": "A",
+    "c_resid": "TOTAL",
+    "nace_r2": "I551-I553",
+    "unit": "NR",
+    "geo": [
+      "RO11",
+      "RO12",
+      "RO21",
+      "RO22",
+      "RO31",
+      "RO32",
+      "RO41",
+      "RO42",
+      "RO"
+    ],
+    "time": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "month": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12"
+    ]
+  },
+  "extraction_date": "2026-12-06T17:54:16.958506+00:00",
+  "regional_duplicates_removed": 0,
+  "national_duplicates_removed": 0,
+  "notes": [
+    "Overnight stays only (tour_occ_nin2m). Tourist arrivals are not included.",
+    "National aggregate (RO) is stored separately and must not be added to NUTS2 totals.",
+    "Missing values are preserved as null; never converted to zero.",
+    "Regional-vs-national differences are reported, not force-reconciled."
+  ]
+}

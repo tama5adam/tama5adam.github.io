@@ -1,0 +1,48 @@
+{
+  "dataset": "Natura 2000 end 2024 (vector) - Romania subset",
+  "record_page": "https://www.eea.europa.eu/en/datahub/datahubitem-view/6fc8ad2d-195d-40f4-bdec-576e7d1268e4",
+  "doi": "https://doi.org/10.2909/95e717d4-81dc-415d-a8f0-fecdf7e686b0",
+  "expected_reference_year": 2024,
+  "source_type": "EEA ArcGIS REST API (polygon geometries)",
+  "licence": "EEA standard re-use policy (unless otherwise indicated)",
+  "extraction_date": "2026-12-08",
+  "extraction_started_at": "2026-12-08T14:59:31Z",
+  "country_filter": "RO",
+  "service_candidates": [
+    "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_end2024_Dyna_WM/MapServer",
+    "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_end2024_Dyna_WGS84/MapServer",
+    "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_Dyna_WM/MapServer",
+    "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_Dyna_WGS84/MapServer"
+  ],
+  "services_root": "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites",
+  "services_root_error": "HTTP Error 503: Service Temporarily Unavailable",
+  "status": "NOT_DOWNLOADED",
+  "errors": [
+    {
+      "stage": "list_services",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    {
+      "service": "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_end2024_Dyna_WM/MapServer",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    {
+      "service": "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_end2024_Dyna_WGS84/MapServer",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    {
+      "service": "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_Dyna_WM/MapServer",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    {
+      "service": "https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000_Dyna_WGS84/MapServer",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    }
+  ],
+  "extraction_finished_at": "2026-12-08T14:59:32Z",
+  "notes": [
+    "EEA ArcGIS REST service endpoints were unavailable at extraction time (maintenance/disruption page or HTTP error).",
+    "No Natura 2000 geometries were fabricated or downloaded from unofficial mirrors.",
+    "Re-run this script when EEA discomap services are available."
+  ]
+}

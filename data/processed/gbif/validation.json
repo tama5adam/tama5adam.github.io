@@ -1,0 +1,54 @@
+{
+  "downloaded_records": 433836,
+  "processed_records": 433836,
+  "valid_assigned_records": 420285,
+  "assigned_to_nuts2": 420285,
+  "excluded_or_flagged": {
+    "unassigned_nuts2": 13538,
+    "missing_coordinates": 13
+  },
+  "assignment_rate": 0.9688,
+  "by_region": {
+    "RO12": 92137,
+    "RO32": 34673,
+    "RO11": 49442,
+    "RO31": 74420,
+    "RO22": 133970,
+    "RO42": 10109,
+    "RO21": 17824,
+    "RO41": 7710
+  },
+  "by_year": {
+    "2022": 45562,
+    "2023": 89155,
+    "2024": 125173,
+    "2025": 160395
+  },
+  "by_month": {
+    "8": 51572,
+    "4": 49271,
+    "3": 25445,
+    "5": 77182,
+    "1": 21889,
+    "7": 34590,
+    "9": 41225,
+    "12": 19833,
+    "6": 37656,
+    "2": 17201,
+    "10": 23825,
+    "11": 19946,
+    "": 650
+  },
+  "basis_of_record": {
+    "HUMAN_OBSERVATION": 433128,
+    "MACHINE_OBSERVATION": 707,
+    "PRESERVED_SPECIMEN": 1
+  },
+  "duplicate_gbif_ids": 0,
+  "missing_coordinates": 13,
+  "invalid_coordinates": 0,
+  "outside_romania": 0,
+  "unassigned_nuts2": 13538,
+  "filtering_decisions": "No records silently discarded. Unassigned and invalid records remain in bird_observations.csv with data_status and in nuts2_assignment_quality.csv. Analytical datasets use only valid assigned records.",
+  "scientific_limitations": "Occurrence counts are recording effort, not abundance or population. Richness is observed richness, not complete species richness."
+}
