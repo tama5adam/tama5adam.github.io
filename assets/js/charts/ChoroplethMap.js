@@ -340,6 +340,17 @@ export class ChoroplethMap {
       };
       p.addEventListener('mouseleave', clearHover);
       p.addEventListener('pointerleave', clearHover);
+      p.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = p.dataset.id;
+        if (!id) return;
+        // Map feature id: county NUTS3 id; map to county code when in county level
+        let code = id;
+        if (this.level === 'county') {
+          code = COUNTY_BY_NUTS3[id] || id;
+        }
+        if (typeof this.onRegionSelect === 'function') this.onRegionSelect(code);
+      });
     });
     container.addEventListener('mouseleave', () => {
       container.querySelectorAll('path[data-id]').forEach(p => {

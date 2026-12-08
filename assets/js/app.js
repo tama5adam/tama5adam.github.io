@@ -171,6 +171,28 @@ async function initApp() {
   console.log('[ECOINTELLIGENCE] Ready');
 }
 
+function setRegion(region, { source = 'app' } = {}) {
+  const next = region || 'ALL';
+  const prev = currentRegion;
+  const same = next === prev;
+  currentRegion = next;
+  const isNuts2 = CONFIG.NUTS2_REGIONS.some(r => r.code === next);
+  currentLevel = (next !== 'ALL' && isNuts2) ? 'nuts2' : 'county';
+  // Keep dropdown in sync when change came from map/reset/etc.
+  if (source !== 'toolbar') {
+    const regionSelect = document.getElementById('regionSelect');
+    if (regionSelect && regionSelect.value !== next) regionSelect.value = next;
+  }
+  if (charts.choropleth) {
+    charts.choropleth.setGeographicLevel('county');
+    charts.choropleth.setSelectedRegion(next === 'ALL' ? null : next);
+  }
+  // Avoid redundant full render if nothing changed (prevents loops)
+  if (same && source !== 'init') return;
+  // setSelectedRegion already renders map; render other components
+  renderAll({ skipMap: true });
+}
+
 function wireEvents() {
   sidebar.on('viewChange', (view) => {
     currentView = view;
@@ -191,13 +213,7 @@ function wireEvents() {
   });
 
   toolbar.on('regionChange', (region) => {
-    currentRegion = region;
-    // Derive level from selection: NUTS2 code → nuts2, county code → county, ALL → county (national aggregate internally)
-    const isNuts2 = CONFIG.NUTS2_REGIONS.some(r => r.code === region);
-    currentLevel = (region !== 'ALL' && isNuts2) ? 'nuts2' : 'county';
-    if (charts.choropleth) charts.choropleth.setGeographicLevel('county');
-    if (charts.choropleth) charts.choropleth.setSelectedRegion(region === 'ALL' ? null : region);
-    renderAll();
+    setRegion(region, { source: 'toolbar' });
   });
   toolbar.on('export', () => exportDashboard());
   sidebar.on('dataSourceChange', (src) => {
@@ -229,18 +245,12 @@ function wireEvents() {
   const resetBtn = document.getElementById('resetFiltersBtn');
   if (resetBtn) resetBtn.addEventListener('click', () => {
     // Restore exact startup defaults (view stays).
-    currentLevel = 'county';
-    currentRegion = 'ALL';
     currentYear = (dashboardData?.metadata?.coverage?.yearsList || CONFIG.YEARS).slice(-1)[0] || CONFIG.YEARS[CONFIG.YEARS.length - 1];
     currentIndicator = getIndicatorForView(currentView);
-
     updateRegionSelector();
-    const regionSelect = document.getElementById('regionSelect');
-    if (regionSelect) regionSelect.value = 'ALL';
-    if (charts.choropleth) { charts.choropleth.setGeographicLevel('county'); charts.choropleth.setSelectedRegion(null); }
     toolbar.setYear(currentYear, { emit: false });
     applyViewConfig(currentView);
-    renderAll();
+    setRegion('ALL', { source: 'reset' });
   });
 }
 
@@ -277,6 +287,10 @@ function getDefaultRegionForLevel(level) {
 
 async function initCharts() {
   charts.choropleth = new ChoroplethMap('choroplethMap');
+  charts.choropleth.onRegionSelect = (code) => {
+    const next = (currentRegion === code) ? 'ALL' : code;
+    setRegion(next, { source: 'map' });
+  };
   await charts.choropleth.init('/data/boundaries/romania-counties.geojson');
   charts.choropleth.setGeographicLevel('county');
   if (birdData) {
@@ -518,7 +532,7 @@ function renderForYearChange(year) {
   if (isCardVisible('reportCardHorizontalBar')) safeRender('reportHorizontalBar', () => { if (!charts.reportHorizontalBar) return; charts.reportHorizontalBar.setView(currentLevel, currentRegion); charts.reportHorizontalBar.setYear(year); });
 }
 
-function renderAll() {
+function renderAll({ skipMap = false } = {}) {
   // Full render (view/level/region/filter change): no blanket loader flash; charts update in place.
   // Only render charts whose cards are currently visible to avoid 0-size canvas initialization.
   const birdKpis = getBirdKpis(birdData, currentYear, currentLevel, currentRegion);
@@ -526,7 +540,7 @@ function renderAll() {
 
   if (currentView !== 'report') syncMapHeader(currentIndicator || getIndicatorForView(currentView), currentYear);
   else syncChartSubtitles(currentYear);
-  if (isCardVisible('cardChoropleth')) safeRender('choropleth', () => { if (charts.choropleth) { charts.choropleth.setYear(currentYear); charts.choropleth.render(dashboardData); } });
+  if (!skipMap && isCardVisible('cardChoropleth')) safeRender('choropleth', () => { if (charts.choropleth) { charts.choropleth.setYear(currentYear); charts.choropleth.render(dashboardData); } });
   if (isCardVisible('cardScatter')) safeRender('scatter', () => { if (charts.scatter) { charts.scatter.setYear(currentYear); charts.scatter.setView(currentLevel, currentRegion); charts.scatter.render(dashboardData); } });
   if (isCardVisible('cardMultiLine')) safeRender('multiLine', () => {
     if (!charts.multiLine) return;
