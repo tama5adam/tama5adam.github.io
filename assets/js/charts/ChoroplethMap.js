@@ -47,6 +47,13 @@ function boundsOf(geojson){
   geojson.features.forEach(f=>walk(f.geometry.coordinates));
   return {minLon,minLat,maxLon,maxLat};
 }
+function centroidOfGeom(geom, b, w, h, pad){
+  // rough centroid of first ring
+  const poly = geom.type==='Polygon' ? geom.coordinates[0] : geom.coordinates[0][0];
+  let sx=0, sy=0, n=0;
+  for (const pt of poly){ const [x,y]=project(pt,b,w,h,pad); sx+=x; sy+=y; n++; }
+  return n?[sx/n,sy/n]:[w/2,h/2];
+}
 
 export class ChoroplethMap {
   constructor(containerId, options = {}) {
@@ -133,11 +140,26 @@ export class ChoroplethMap {
     const ctx = { year: this.currentYear, level: this.level, regionCode: this.getRegionIdForFeature(feature), birdData: this.birdData, dashboardData: this.data };
     if (meta && typeof meta.dataAccessor === 'function') {
       const v = meta.dataAccessor(row, ctx);
-      return (v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+      if (v != null && Number.isFinite(Number(v))) return { value: Number(v), fallback: false };
     }
-    if (!row) return null;
-    const v = row[this.currentIndicator];
-    return (v == null || !Number.isFinite(Number(v))) ? null : Number(v);
+    if (row) {
+      const v = row[this.currentIndicator];
+      if (v != null && Number.isFinite(Number(v))) return { value: Number(v), fallback: false };
+    }
+    // Fallback: county -> parent NUTS2 value when indicator not available at county
+    if (this.level === 'county') {
+      const p = feature.properties;
+      const countyCode = COUNTY_BY_NUTS3[p.NUTS_ID] || p.CNTR_CODE;
+      const parent = (CONFIG.COUNTIES || []).find(c => c.code === countyCode)?.nuts2 || (p.NUTS_ID || '').slice(0,4);
+      const parentRow = this.data?.nuts2?.[parent]?.years?.[this.currentYear] || null;
+      if (meta && typeof meta.dataAccessor === 'function') {
+        const v = meta.dataAccessor(parentRow, { ...ctx, level:'nuts2', regionCode: parent });
+        if (v != null && Number.isFinite(Number(v))) return { value: Number(v), fallback: true, fallbackLevel: 'NUTS2 regional value' };
+      }
+      const v = parentRow?.[this.currentIndicator];
+      if (v != null && Number.isFinite(Number(v))) return { value: Number(v), fallback: true, fallbackLevel: 'NUTS2 regional value' };
+    }
+    return { value: null, fallback: false };
   }
 
   getRowForFeature(feature) {
@@ -183,15 +205,24 @@ export class ChoroplethMap {
     } else {
       Object.entries(this.data?.counties||{}).forEach(([code,c])=>CONFIG.YEARS.forEach(y=>{ const v=read(c[y], 'county', code, y); if(v!=null) vals.push(v); }));
     }
-    if(!vals.length) return {min:0,max:1, hasData:false};
-    return {min:Math.min(...vals), max:Math.max(...vals), hasData:true};
+    if(!vals.length) return {min:0,max:1, hasData:false, values:[]};
+    return {min:Math.min(...vals), max:Math.max(...vals), hasData:true, values:vals};
   }
   colorFor(v){
-    const {min,max,hasData}=this.getColorScale();
+    const {min,max,hasData,values}=this.getColorScale();
     if (!hasData || v == null || !Number.isFinite(v)) return 'url(#nodata-hatch)';
-    const t = max===min?0.5:(v-min)/(max-min);
-    const seq = ['#EDF3EC','#D8E6D6','#BDD3B8','#98BC9A','#72A282','#4E876C','#2F6A56','#173D32'];
-    const idx=Math.min(Math.max(Math.floor(t*(seq.length-1)),0),seq.length-1);
+    // Quantile classes (5)
+    const vals = (values || []).slice().sort((a,b)=>a-b);
+    if (vals.length < 5) {
+      const t = max===min?0.5:(v-min)/(max-min);
+      const seq = ['#EDF3EC','#D8E6D6','#BDD3B8','#98BC9A','#72A282','#4E876C','#2F6A56','#173D32'];
+      return seq[Math.min(Math.max(Math.floor(t*(seq.length-1)),0),seq.length-1)];
+    }
+    const q = (p) => vals[Math.min(vals.length-1, Math.floor(p*(vals.length-1)))];
+    const breaks = [q(0.2), q(0.4), q(0.6), q(0.8)];
+    const seq = ['#EDF3EC','#BDD3B8','#72A282','#2F6A56','#173D32'];
+    let idx = 0;
+    while (idx < breaks.length && v > breaks[idx]) idx++;
     return seq[idx];
   }
 
@@ -204,9 +235,11 @@ export class ChoroplethMap {
       const id = p.getAttribute('data-id');
       const f = this.geojson.features.find(ff => (ff.properties.NUTS_ID || ff.properties.NAME_LATN) === id);
       if (!f) return;
-      const val = this.getValueForFeature(f);
+      const info = this.getValueForFeature(f);
+      const val = info?.value ?? null;
       p.setAttribute('fill', this.colorFor(val));
       p.setAttribute('data-val', val == null ? '' : String(val));
+      p.setAttribute('data-fallback', info?.fallback ? '1' : '');
     });
     this.renderLegend();
   }
@@ -221,7 +254,9 @@ export class ChoroplethMap {
     const b = boundsOf(this.geojson);
     const pad = 30;
     const paths = this.geojson.features.map(f=>{
-      const val=this.getValueForFeature(f);
+      const info=this.getValueForFeature(f);
+      const val=info?.value ?? null;
+      const fallback=info?.fallback ? '1' : '';
       const name=this.getNameForFeature(f);
       const id = f.properties.NUTS_ID || name;
       const d = geomToPath(f.geometry,b,w,h,pad);
@@ -231,7 +266,11 @@ export class ChoroplethMap {
       const stroke = sel ? 'var(--forest-dark)' : 'var(--white)';
       const sw = sel ? 2.2 : 1;
       const op = (this.selectedRegion && !sel && this.level!=='national') ? '0.72' : '1';
-      return `<path d="${d}" data-id="${id}" data-name="${name}" data-val="${val}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}" style="cursor:pointer;transition:fill .8s ease, opacity .2s ease, stroke-width .2s ease"></path>`;
+      const row = this.getRowForFeature(f);
+      const lowConf = (row?.bodiLowConfidence === true) ? '1' : '';
+      const insufficient = (row?.bodiInsufficient === true) ? '1' : '';
+      const marker = lowConf ? (() => { const c = centroidOfGeom(f.geometry,b,w,h,pad); return `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3" fill="#F0D58C" stroke="#8A6A1A" stroke-width="0.6" opacity="0.9"></circle>`; })() : '';
+      return `<g><path d="${d}" data-id="${id}" data-name="${name}" data-val="${val==null?'':val}" data-fallback="${fallback}" data-lowconf="${lowConf}" data-insufficient="${insufficient}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}" style="cursor:pointer;transition:fill .8s ease, opacity .2s ease, stroke-width .2s ease"></path>${marker}</g>`;
     }).join('');
     container.innerHTML = `
       <div style="position:relative;width:100%;height:100%;background:linear-gradient(180deg,var(--offwhite),var(--beige));border-radius:8px;overflow:hidden;">
@@ -255,16 +294,24 @@ export class ChoroplethMap {
     const svg=container.querySelector('svg');
     const tip=container.querySelector(`#${this.canvasId}-tip`);
     const g=container.querySelector(`#${this.canvasId}-g`);
-    container.querySelectorAll('path').forEach(p=>{
+    container.querySelectorAll('path[data-id]').forEach(p=>{
       p.addEventListener('mouseenter',(e)=>{
         p.dataset.prevOpacity = p.style.opacity || p.getAttribute('opacity') || '1';
-        p.style.opacity='0.75';
+        p.dataset.prevStroke = p.getAttribute('stroke') || 'var(--white)';
+        p.dataset.prevStrokeWidth = p.getAttribute('stroke-width') || '1';
+        p.style.opacity='1';
+        p.setAttribute('stroke','var(--forest-dark)');
+        p.setAttribute('stroke-width','2.2');
       });
       p.addEventListener('mousemove',(e)=>{
         if (p.dataset.prevOpacity === undefined) {
           p.dataset.prevOpacity = p.style.opacity || p.getAttribute('opacity') || '1';
+          p.dataset.prevStroke = p.getAttribute('stroke') || 'var(--white)';
+          p.dataset.prevStrokeWidth = p.getAttribute('stroke-width') || '1';
         }
-        p.style.opacity='0.75';
+        p.style.opacity='1';
+        p.setAttribute('stroke','var(--forest-dark)');
+        p.setAttribute('stroke-width','2.2');
         const r=container.getBoundingClientRect();
         tip.style.display='block';
         tip.style.left=(e.clientX-r.left+12)+'px';
@@ -272,15 +319,13 @@ export class ChoroplethMap {
         const meta = this.getIndicatorMeta();
         const raw = p.dataset.val;
         const value = raw === '' ? null : Number(raw);
-        const birdStats = ['totalBirdSpecies', 'birdObservations', 'speciesRichness', 'biodiversityIndex'].includes(this.currentIndicator) ? this.birdRegionStats(p.dataset.id) : null;
-        const bbiTooltip = this.currentIndicator === 'biodiversityIndex' && birdStats
-          ? `<strong>${p.dataset.name}</strong><br>Exploratory Bird Biodiversity Index: ${birdStats.bbi == null ? 'n/a' : birdStats.bbi.toFixed(1)}<br>Observed richness: ${birdStats.richness == null ? 'n/a' : birdStats.richness}<br>Shannon H: ${birdStats.shannon == null ? 'n/a' : birdStats.shannon.toFixed(3)}<br>R_norm: ${birdStats.rNorm == null ? 'n/a' : birdStats.rNorm.toFixed(3)} · H_norm: ${birdStats.hNorm == null ? 'n/a' : birdStats.hNorm.toFixed(3)}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br><span style="color:#C4D4B8">BBI = (0.70×R_norm + 0.30×H_norm)×100; occurrences ≠ abundance.</span>`
-          : null;
-        const levelLabel = {national:'National', nuts2:'NUTS-2 region', county:'County'}[this.level] || this.level;
-        const source = (this.level==='county' ? (this.getRowForFeature(f)?.source || (this.data?.sources?.countyTourism || '')) : (this.level==='nuts2' ? (this.data?.metadata?.source || '') : (this.data?.metadata?.source || '')));
-        tip.innerHTML = bbiTooltip || (birdStats
-          ? `<strong>${p.dataset.name}</strong><br>Observed species richness: ${birdStats.species == null ? 'n/a' : birdStats.species}<br>Occurrence records: ${birdStats.records == null ? 'n/a' : birdStats.records.toLocaleString()}<br>Contributing datasets: ${birdStats.datasets == null ? 'n/a' : birdStats.datasets}<br><span style="color:#C4D4B8">${levelLabel} · ${this.currentYear}</span>`
-          : `<strong>${p.dataset.name}</strong><br>${meta.label}: ${this.formatValue(value)}${meta.unit ? ' ' + meta.unit : ''}<br><span style="color:#C4D4B8">${levelLabel} · ${this.currentYear}${source ? ' · ' + source : ''}</span>`);
+        const formatted = this.formatValue(value);
+        const name = p.dataset.name || 'Unknown';
+        const unit = meta.unit ? ` ${meta.unit}` : '';
+        const line = (value == null || formatted === 'n/a')
+          ? 'No data'
+          : `${formatted}${unit}`;
+        tip.innerHTML = `<div style="font-weight:700;margin-bottom:4px;color:var(--offwhite);">${name}</div><div style="color:var(--offwhite);">${line}</div><div style="margin-top:4px;color:#C4D4B8;font-size:11px;">${this.currentYear}</div>`;
       });
       const clearHover = () => {
         if (p.dataset.prevOpacity !== undefined) {
@@ -289,6 +334,8 @@ export class ChoroplethMap {
         } else {
           p.style.opacity = '';
         }
+        if (p.dataset.prevStroke !== undefined) { p.setAttribute('stroke', p.dataset.prevStroke); delete p.dataset.prevStroke; } else { p.setAttribute('stroke','var(--white)'); }
+        if (p.dataset.prevStrokeWidth !== undefined) { p.setAttribute('stroke-width', p.dataset.prevStrokeWidth); delete p.dataset.prevStrokeWidth; } else { p.setAttribute('stroke-width','1'); }
         tip.style.display='none';
       };
       p.addEventListener('mouseleave', clearHover);
@@ -302,6 +349,8 @@ export class ChoroplethMap {
         } else {
           p.style.opacity = '';
         }
+        if (p.dataset.prevStroke !== undefined) { p.setAttribute('stroke', p.dataset.prevStroke); delete p.dataset.prevStroke; } else { p.setAttribute('stroke','var(--white)'); }
+        if (p.dataset.prevStrokeWidth !== undefined) { p.setAttribute('stroke-width', p.dataset.prevStrokeWidth); delete p.dataset.prevStrokeWidth; } else { p.setAttribute('stroke-width','1'); }
       });
       tip.style.display='none';
     });
@@ -327,7 +376,7 @@ export class ChoroplethMap {
   renderLegend(){
     const el=document.getElementById(`${this.canvasId}-legend`);
     if(!el) return;
-    const {min,max,hasData}=this.getColorScale();
+    const {min,max,hasData,values}=this.getColorScale();
     const meta = this.getIndicatorMeta();
     const label = meta.legendTitle || meta.label || this.currentIndicator;
     const unit = meta.unit ? ` <span style="font-weight:400;color:var(--text-muted)">(${meta.unit})</span>` : '';
@@ -336,14 +385,19 @@ export class ChoroplethMap {
       el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.6;color:#6A7A72">${reason}</div><div style="margin-top:6px"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#ECEAE4,#ECEAE4 2px,#D8D8D2 2px,#D8D8D2 4px);display:inline-block;border-radius:2px;border:1px solid #CFCFC8"></span>No data</span></div>`;
       return;
     }
-    const steps=5;
-    const items=[];
-    for(let i=0;i<steps;i++){
-      const v=min + (max-min)*i/(steps-1);
-      items.push(`<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><span style="width:12px;height:12px;background:${this.colorFor(v)};display:inline-block;border-radius:2px"></span>${this.formatValue(v)}</span>`);
-    }
+    const vals=(values||[]).slice().sort((a,b)=>a-b);
+    const q=(p)=>vals[Math.min(vals.length-1, Math.floor(p*(vals.length-1)))];
+    const breaks = vals.length>=5 ? [q(0.2),q(0.4),q(0.6),q(0.8)] : [min,max];
+    const seq = vals.length>=5 ? ['#EDF3EC','#BDD3B8','#72A282','#2F6A56','#173D32'] : ['#EDF3EC','#D8E6D6','#BDD3B8','#98BC9A','#72A282','#4E876C','#2F6A56','#173D32'];
+    const items = vals.length>=5
+      ? seq.map((c,i)=>{
+          const lo = i===0 ? min : breaks[i-1];
+          const hi = i===seq.length-1 ? max : breaks[i];
+          return `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><span style="width:12px;height:12px;background:${c};display:inline-block;border-radius:2px"></span>${this.formatValue(lo)}–${this.formatValue(hi)}</span>`;
+        })
+      : (()=>{ const out=[]; for(let i=0;i<5;i++){ const v=min+(max-min)*i/4; out.push(`<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><span style="width:12px;height:12px;background:${this.colorFor(v)};display:inline-block;border-radius:2px"></span>${this.formatValue(v)}</span>`);} return out; })();
     const note = (meta.supportedLevels && !meta.supportedLevels.includes(this.level)) ? '<div style="margin-top:6px;color:#6A7A72">County level not supported for this indicator.</div>' : '';
-    el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="line-height:1.7">${items.join('')}<span style="display:inline-flex;align-items:center;gap:4px;margin-left:4px"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#ECEAE4,#ECEAE4 2px,#D8D8D2 2px,#D8D8D2 4px);display:inline-block;border-radius:2px;border:1px solid #CFCFC8"></span>No data</span></div>${note}`;
+    el.innerHTML = `<div style="margin-bottom:4px;font-weight:600">${label}${unit}</div><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">Quantile classes</div><div style="line-height:1.7">${items.join('')}<span style="display:inline-flex;align-items:center;gap:4px;margin-left:4px"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#ECEAE4,#ECEAE4 2px,#D8D8D2 2px,#D8D8D2 4px);display:inline-block;border-radius:2px;border:1px solid #CFCFC8"></span>No data</span></div>${note}`;
   }
 
   showLoader(){ const l=document.getElementById(`${this.canvasId}-loader`); if(l) l.classList.remove('hidden'); }
