@@ -288,7 +288,7 @@ export class ChoroplethMap {
           </defs>
           <g id="${this.canvasId}-g" transform="translate(${this.pan.x},${this.pan.y}) scale(${this.zoom})">${paths}</g>
         </svg>
-        <div id="${this.canvasId}-tip" style="position:absolute;pointer-events:none;background:var(--forest-dark);color:var(--offwhite);padding:8px 10px;border-radius:6px;font-size:12px;display:none;z-index:10;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.2)"></div>
+        <div id="${this.canvasId}-tip" style="position:absolute;pointer-events:none;background:#173D32;color:#F7F7F2;padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.45;display:none;z-index:10;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.2)"></div>
         <div id="${this.canvasId}-legend" class="map-legend" style="position:absolute;left:12px;bottom:12px;background:color-mix(in srgb, var(--white) 92%, transparent);padding:8px 10px;border-radius:6px;font-size:11px;color:var(--text-primary);border:1px solid var(--border-light);z-index:10;max-width:calc(100% - 24px)"></div>
       </div>`;
     const svg=container.querySelector('svg');
@@ -325,7 +325,7 @@ export class ChoroplethMap {
         const line = (value == null || formatted === 'n/a')
           ? 'No data'
           : `${formatted}${unit}`;
-        tip.innerHTML = `<div style="font-weight:700;margin-bottom:4px;color:var(--offwhite);">${name}</div><div style="color:var(--offwhite);">${line}</div><div style="margin-top:4px;color:#C4D4B8;font-size:11px;">${this.currentYear}</div>`;
+        tip.innerHTML = `<div style="font-weight:700;margin-bottom:4px;color:#F7F7F2;">${name}</div><div style="color:#F7F7F2;">${line}</div><div style="margin-top:4px;color:#C4D4B8;font-size:11px;">${this.currentYear}</div>`;
       });
       const clearHover = () => {
         if (p.dataset.prevOpacity !== undefined) {
