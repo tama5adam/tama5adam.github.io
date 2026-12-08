@@ -117,6 +117,14 @@ function updateDataSourceBanner() {
     const kpi = document.getElementById('kpiStrip');
     if (kpi && kpi.parentNode) kpi.parentNode.insertBefore(el, kpi);
   }
+  const badge = document.getElementById('modeBadge');
+  if (badge) {
+    const real = dataSource === 'real';
+    badge.textContent = real ? 'REAL DATA' : 'SIMULATED';
+    badge.style.background = real ? '#EAF3EA' : '#F7F3E8';
+    badge.style.color = real ? '#2F6A56' : '#7A5A1A';
+    badge.style.borderColor = real ? '#B7D4BF' : '#E6D7A8';
+  }
   if (dataSource === 'real') {
     const ds = dashboardData?.metadata?.dataset ? ` (${dashboardData.metadata.dataset})` : '';
     el.innerHTML = `<strong style="color:var(--text-primary)">REAL DATA mode:</strong> Tourist arrivals and overnight stays show real Eurostat data${ds}, 2022–2025, NUTS2 + national. Annual average length of stay is derived from annual overnight stays / annual TOTAL arrivals. Biodiversity/investment indicators remain <strong>simulated</strong> and are labeled as such. No simulated values are used for unavailable real-mode indicators.`;
@@ -136,6 +144,7 @@ async function initApp() {
 
   wireEvents();
   sidebar.setDataSource(dataSource);
+  updateDataSourceBanner();
   await initCharts();
   try {
     dashboardData = await loadDashboardData({ source: dataSource });
@@ -283,7 +292,7 @@ function populateSelectors() {
   const years = (dashboardData?.metadata?.coverage?.yearsList) || CONFIG.YEARS;
   sidebar.updateYearOptions(years);
   toolbar.setYears(years, currentYear);
-  sidebar.updateIndicatorOptions(getIndicatorOptionsForView(currentView), currentIndicator);
+
   updateRegionSelector();
   const regionSelect = document.getElementById('regionSelect');
   if (regionSelect) regionSelect.value = currentRegion;
@@ -343,9 +352,6 @@ function applyViewConfig(view) {
   dashboardEls.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = isReport ? 'none' : ''; });
   if (reportPage) { if (isReport) reportPage.show(); else reportPage.hide(); }
 
-  // Report view keeps existing dashboard state/filters; hide map indicator controls (not used).
-  const indicatorControl = document.getElementById('indicatorSelect')?.closest('.sidebar-section');
-  if (indicatorControl) indicatorControl.style.display = isReport ? 'none' : '';
 
   if (isReport) {
     // Build/reuse report-embedded charts (existing components) once DOM exists.
@@ -356,14 +362,13 @@ function applyViewConfig(view) {
 
   const indicator = getIndicatorForView(view);
   currentIndicator = indicator;
-  mapIndicatorByView[view] = currentIndicator;
+
   if (charts.choropleth) charts.choropleth.setIndicator(currentIndicator);
-  sidebar.updateIndicatorOptions(getIndicatorOptionsForView(view), currentIndicator);
   syncMapHeader(currentIndicator, currentYear);
 
   const pageCards = {
     overview: ['cardChoropleth','cardScatter','cardMultiLine','cardBubble'],
-    biodiversity: ['cardChoropleth','cardBirdHeatmap','cardScatter','cardBirdSpecies','cardBirdIntel'],
+    biodiversity: ['cardChoropleth','cardScatter','cardBirdSpecies','cardBirdHeatmap','cardBirdIntel'],
     tourism: ['cardChoropleth','cardMultiLine','cardHorizontalBar','cardAccommodationTypes','cardHeatmap'],
     investment: ['cardChoropleth','cardHorizontalBar','cardBubble','cardCorrelation']
   };
@@ -849,7 +854,7 @@ function renderBirdIntel() {
   const region = (currentLevel === 'nuts2' && currentRegion !== 'ALL') ? currentRegion : 'national';
   const kpis = getBirdKpis(birdData, year, currentLevel, currentRegion);
   const totals = kpis.speciesTotals || {};
-  const isCounty = currentLevel === 'county';
+  const isCounty = currentLevel === 'county' && currentRegion !== 'ALL';
 
   const isReal = String(birdData.metadata?.source || '').startsWith('REAL GBIF');
   const filtered = birdData.species
@@ -861,11 +866,11 @@ function renderBirdIntel() {
   if (searchCount) searchCount.textContent = `${filtered.length} matching species`;
 
   if (note) {
-    note.textContent = isCounty
-      ? 'County-level bird observations are not available (NUTS2 only). Showing n/a for county selection; national/NUTS2 values are not used as a county substitute.'
+    note.textContent = (isCounty && currentRegion !== 'ALL')
+      ? 'County-level bird observations are not available for this selection (NUTS2/county aggregate only where available).'
       : (isReal
-        ? 'Real GBIF bird occurrences (recorded observations, not abundance). Observed richness is not complete species richness.'
-        : 'Simulated bird observation records (demo only; not GBIF). Observations ≠ population size.');
+        ? 'Real GBIF bird occurrences (recorded observations, not abundance). Observed richness is not complete species richness. "All counties" shows Romania aggregate from county-assigned records (unassigned shown separately).'
+        : 'Simulated bird observation records (demo only; not GBIF). "All counties" shows Romania aggregate.');
   }
 
   const footer = document.getElementById('birdDataFooter');
